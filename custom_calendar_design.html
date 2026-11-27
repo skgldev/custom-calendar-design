@@ -1,0 +1,5171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 A3 Wall Calendar Studio</title>
+
+  <!-- Load Inter, Playfair Display, and Caveat fonts with Latin-Extended support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. PHYSICAL A3 PORTRAIT PRINT PAGE CONFIGURATION (297mm x 420mm)
+       ========================================================================== */
+    @page {
+      size: A3 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1f2937;
+      min-height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body.fit-mode {
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. TOP STUDIO HEADER & GLOBAL THEME BAR (.no-print)
+       ========================================================================== */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .studio-bar-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .studio-bar-secondary {
+      background: #1e293b;
+      border-top: 1px solid #334155;
+    }
+
+    .studio-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .studio-spec-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* Language & Country Switchers */
+    .segmented-dark {
+      display: inline-flex;
+      align-items: center;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .studio-bar-secondary .segmented-dark {
+      background: #0f172a;
+    }
+
+    .seg-dark-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .seg-dark-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-dark-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Month Quick-Jump Pills */
+    .month-jump-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .jump-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 6.5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .jump-pill:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .jump-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .jump-pill.excluded-dot {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+
+    /* Global Theme Select & Action Buttons */
+    .studio-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .studio-select {
+      appearance: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 26px 5px 9px;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    .studio-select:focus {
+      border-color: #3b82f6;
+    }
+
+    .studio-btn {
+      appearance: none;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .studio-btn:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .studio-btn.accent-teal {
+      background: #0d9488;
+      border-color: #14b8a6;
+      color: #ffffff;
+    }
+
+    .studio-btn.accent-teal:hover {
+      background: #0f766e;
+    }
+
+    .export-counter {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: #1e293b;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      white-space: nowrap;
+    }
+
+    .export-counter strong {
+      color: #34d399;
+    }
+
+    .btn-export-pdf {
+      appearance: none;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+      transition: background-color 0.14s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-export-pdf:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-export-pdf:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       3. WORKSPACE & PER-MONTH ARTBOARD DECKS
+       ========================================================================== */
+    .studio-workspace {
+      width: 100%;
+      padding: 24px 16px 76px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .month-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-margin-top: 106px;
+      transition: opacity 0.2s ease;
+    }
+
+    .month-unit.excluded-page .scale-wrapper {
+      opacity: 0.4;
+      filter: grayscale(70%);
+    }
+
+    /* Per-Month Control Deck (.no-print) */
+    .month-control-bar {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .month-control-bar.bar-drag-over {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-row-secondary {
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .control-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .month-index-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .include-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      transition: background-color 0.14s ease;
+    }
+
+    .include-checkbox-label:hover {
+      background: #e2e8f0;
+    }
+
+    .include-checkbox-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .excluded-pill {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+
+    .month-unit.excluded-page .excluded-pill {
+      display: inline-block;
+    }
+
+    /* Per-Month Theme Controls */
+    .month-theme-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+
+    .month-theme-select {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 20px 3px 6px;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+    }
+
+    .btn-month-mini {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-month-mini:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-month-mini.primary {
+      background: #0f766e;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-month-mini.primary:hover {
+      background: #115e59;
+    }
+
+    /* Photo Count Selector (1 - 10) */
+    .count-selector-box {
+      display: inline-flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .count-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      padding: 0 5px;
+    }
+
+    .btn-step {
+      appearance: none;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 23px;
+      height: 23px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-step:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-step:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .count-pills-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .count-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      width: 21px;
+      height: 23px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .count-pill:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .count-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-upload-month {
+      appearance: none;
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-upload-month:hover {
+      background: #dbeafe;
+      border-color: #60a5fa;
+    }
+
+    /* Layout Preset Thumbnail Strip + Custom Arrange Toggle */
+    .preset-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-strip-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 3px 6px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: #64748b;
+      background: #f8fafc;
+    }
+
+    .preset-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    .preset-btn svg {
+      display: block;
+    }
+
+    .preset-btn-name {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #334155;
+      max-width: 78px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preset-btn.active .preset-btn-name {
+      color: #1d4ed8;
+    }
+
+    .btn-custom-arrange {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .btn-custom-arrange:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-custom-arrange.active {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Gap & Corner Style Controls */
+    .style-mini-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 2px 5px;
+    }
+
+    .style-mini-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .style-chip {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .style-chip:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .style-chip.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-apply-style-all {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .btn-apply-style-all:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .scale-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* ==========================================================================
+       4. EXACT A3 PORTRAIT SHEET CONTAINER (297mm WIDE x 420mm HIGH)
+       ========================================================================== */
+    .a3-page {
+      width: 297mm;
+      height: 420mm;
+      padding: 13mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+
+    .month-unit.last-selected-page .a3-page {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ==========================================================================
+       5. TOP HALF (.photo-stage, 48% HEIGHT): 60-COL x 12-ROW SNAP GRID
+       ========================================================================== */
+    .photo-stage {
+      height: 48%;
+      display: grid;
+      grid-template-columns: repeat(60, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+      gap: var(--photo-gap, 4mm);
+      position: relative;
+      user-select: none;
+    }
+
+    .photo-stage.custom-arrange-active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(124, 58, 237, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.16) 1px, transparent 1px);
+      background-size: calc(100% / 60) calc(100% / 12);
+      border: 1.5px dashed rgba(124, 58, 237, 0.45);
+      border-radius: 3mm;
+    }
+
+    .photo-slot {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      background-color: #f8fafc;
+      border-radius: var(--photo-radius, 3mm);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .photo-stage.custom-arrange-active .photo-slot {
+      outline: 2px solid rgba(124, 58, 237, 0.65);
+      outline-offset: -2px;
+      cursor: grab;
+    }
+
+    .photo-stage.custom-arrange-active .photo-slot.is-manipulating {
+      outline: 2.5px solid #2563eb;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+      z-index: 50 !important;
+      cursor: grabbing;
+    }
+
+    .photo-slot.swap-target {
+      outline: 3px solid #10b981 !important;
+      outline-offset: -3px;
+    }
+
+    .photo-slot.drag-over {
+      outline: 3px dashed #2563eb !important;
+      outline-offset: -4px;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Slot Hover Overlay (.no-print) */
+    .photo-slot-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.8) 0%,
+        rgba(15, 23, 42, 0.1) 48%,
+        rgba(15, 23, 42, 0.68) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7px;
+      z-index: 15;
+    }
+
+    .photo-slot:hover .photo-slot-overlay,
+    .photo-slot:focus-within .photo-slot-overlay,
+    .photo-slot.popover-open .photo-slot-overlay {
+      opacity: 1;
+    }
+
+    .overlay-top-row,
+    .overlay-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .overlay-actions-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .slot-badge {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    .slot-badge.hero-badge {
+      background: rgba(245, 158, 11, 0.95);
+      color: #0f172a;
+    }
+
+    .slot-action-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3.5px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.12s ease;
+    }
+
+    .slot-action-btn:hover {
+      background: #ffffff;
+    }
+
+    .slot-action-btn.dark-btn {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .slot-action-btn.dark-btn:hover {
+      background: #0f172a;
+    }
+
+    .slot-action-btn.danger-btn {
+      background: rgba(220, 38, 38, 0.92);
+      color: #ffffff;
+    }
+
+    .slot-action-btn.danger-btn:hover {
+      background: #b91c1c;
+    }
+
+    /* Custom Arrange Move Pill & Resize Handles (.no-print) */
+    .custom-move-pill {
+      display: none;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      cursor: grab;
+      white-space: nowrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .photo-stage.custom-arrange-active .custom-move-pill {
+      display: inline-flex;
+    }
+
+    .resize-handle {
+      display: none;
+      position: absolute;
+      z-index: 28;
+      background: #2563eb;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-stage.custom-arrange-active .resize-handle {
+      display: block;
+    }
+
+    .resize-handle-right {
+      top: 50%;
+      right: 2px;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 28px;
+      border-radius: 4px;
+      cursor: ew-resize;
+    }
+
+    .resize-handle-bottom {
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 7px;
+      border-radius: 4px;
+      cursor: ns-resize;
+    }
+
+    .resize-handle-corner {
+      bottom: 2px;
+      right: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      cursor: nwse-resize;
+      background: #7c3aed;
+    }
+
+    .snap-readout-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.92);
+      color: #93c5fd;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    /* Framing Popover Inside Photo Slot (.no-print) */
+    .framing-popover {
+      position: absolute;
+      inset: 6px;
+      margin: auto;
+      width: min(244px, calc(100% - 10px));
+      height: fit-content;
+      max-height: calc(100% - 10px);
+      overflow-y: auto;
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 9px 11px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      cursor: default;
+    }
+
+    .framing-popover.open {
+      display: flex;
+    }
+
+    .framing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 4px;
+    }
+
+    .framing-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .framing-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .framing-slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .framing-slider-row input[type="range"] {
+      width: 100%;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .framing-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 2px;
+    }
+
+    .framing-reset-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .framing-reset-btn:hover {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    /* ==========================================================================
+       6. BOTTOM HALF (.calendar-wrapper, 49% HEIGHT): MONDAY-FIRST CALENDAR
+       ========================================================================== */
+    .calendar-wrapper {
+      height: 49%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 0.6mm solid #111827;
+      padding-bottom: 3mm;
+      margin-bottom: 3.5mm;
+    }
+
+    .month-title {
+      font-size: 28pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111827;
+      line-height: 1;
+    }
+
+    .year-title {
+      font-size: 24pt;
+      font-weight: 300;
+      color: #6b7280;
+      line-height: 1;
+    }
+
+    .calendar-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2mm;
+    }
+
+    .weekday-header {
+      text-align: center;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #4b5563;
+      padding-bottom: 1.5mm;
+    }
+
+    .weekday-header.weekend {
+      color: #b91c1c;
+    }
+
+    .day-cell {
+      border: 0.3mm solid #e5e7eb;
+      border-radius: 2mm;
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #ffffff;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .day-cell:hover {
+      border-color: #3b82f6;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+
+    .day-cell.empty {
+      background-color: #f9fafb;
+      border-color: #f3f4f6;
+      cursor: default;
+    }
+
+    .day-cell.empty:hover {
+      border-color: #f3f4f6;
+      box-shadow: none;
+    }
+
+    .day-cell.weekend {
+      background-color: #fef2f2;
+    }
+
+    /* Dedicated Day Cell Background Layer (Repeating SVG Pattern or Custom Image) */
+    .day-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-position: center;
+    }
+
+    .day-bg-layer.bg-image-mode {
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .day-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .day-number {
+      font-size: 14pt;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.1;
+      transition: background-color 0.14s ease;
+    }
+
+    .day-cell.weekend .day-number {
+      color: #b91c1c;
+    }
+
+    /* Subtle readability halo behind day number when cell background opacity is high */
+    .day-cell.has-high-opacity-bg .day-number {
+      background: rgba(255, 255, 255, 0.86);
+      padding: 0.4mm 1.5mm;
+      border-radius: 1.2mm;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .day-edit-hint {
+      opacity: 0;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #2563eb;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 0.4mm 1.4mm;
+      border-radius: 1mm;
+      transition: opacity 0.12s ease;
+    }
+
+    .day-cell:hover .day-edit-hint {
+      opacity: 1;
+    }
+
+    .day-events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1mm;
+      margin-top: 1mm;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Customizable Event Title Display Styles */
+    .event-badge {
+      --ev-color: #3b82f6;
+      --ev-bg: #dbeafe;
+      --ev-text: #1e3a8a;
+      font-size: 7.8pt;
+      font-weight: 600;
+      line-height: 1.2;
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+    }
+
+    .event-icon-span {
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .event-text-span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    /* 1. Classic Pill (Left Accent Bar + Soft Tint) */
+    .event-style-pill {
+      background-color: var(--ev-bg);
+      color: var(--ev-text);
+      border-left: 1mm solid var(--ev-color);
+      padding: 1mm 1.6mm;
+      border-radius: 1.4mm;
+    }
+
+    /* 2. Full-Width Ribbon Banner */
+    .event-style-banner {
+      background-color: var(--ev-color);
+      color: #ffffff;
+      padding: 1.1mm 1.8mm;
+      border-radius: 1.4mm;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    /* 3. Floating Clean Typography (Soft White Frosted Backdrop over Pattern/Image) */
+    .event-style-overlay {
+      background-color: rgba(255, 255, 255, 0.86);
+      color: var(--ev-color);
+      padding: 1mm 1.7mm;
+      border-radius: 1.4mm;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 4. Outlined Tag */
+    .event-style-outline {
+      background-color: rgba(255, 255, 255, 0.78);
+      border: 0.45mm solid var(--ev-color);
+      color: var(--ev-color);
+      padding: 0.9mm 1.5mm;
+      border-radius: 1.4mm;
+    }
+
+    /* 5. Minimal Dot + Clean Label */
+    .event-style-minimal {
+      background-color: rgba(255, 255, 255, 0.76);
+      color: #111827;
+      padding: 0.7mm 1.4mm;
+      border-radius: 1.2mm;
+    }
+
+    .event-style-minimal::before {
+      content: "";
+      width: 1.8mm;
+      height: 1.8mm;
+      border-radius: 9999px;
+      background-color: var(--ev-color);
+      flex-shrink: 0;
+    }
+
+    /* Event Title Font Families */
+    .event-font-sans {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .event-font-serif {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+    }
+
+    .event-font-script {
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .event-font-caps {
+      font-family: "Inter", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    /* Event Title Sizes */
+    .event-size-sm {
+      font-size: 7pt;
+    }
+
+    .event-size-md {
+      font-size: 8pt;
+    }
+
+    .event-size-lg {
+      font-size: 9.2pt;
+    }
+
+    .event-font-script.event-size-sm {
+      font-size: 8.6pt;
+    }
+
+    .event-font-script.event-size-md {
+      font-size: 10pt;
+    }
+
+    .event-font-script.event-size-lg {
+      font-size: 11.5pt;
+    }
+
+    /* Legacy fallbacks */
+    .event-birthday {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-left: 1mm solid #f59e0b;
+    }
+
+    .event-holiday {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-left: 1mm solid #ef4444;
+    }
+
+    .event-special {
+      background-color: #dbeafe;
+      color: #1e40af;
+      border-left: 1mm solid #3b82f6;
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE EVENT & CELL BACKGROUND EDITOR MODAL (.no-print)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-subtitle {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .btn-modal-close {
+      appearance: none;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 15px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      overflow-y: auto;
+    }
+
+    /* Live Day Cell Preview Box inside Modal */
+    .live-preview-wrapper {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .live-preview-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .live-preview-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+
+    .live-preview-hint {
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    .live-preview-cell {
+      width: 156px;
+      min-height: 86px;
+      flex-shrink: 0;
+      cursor: default !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .live-preview-cell:hover {
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .modal-section-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+
+    .emoji-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .emoji-btn {
+      appearance: none;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 28px;
+      height: 27px;
+      padding: 0 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .emoji-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .emoji-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+      box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.2);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .live-preview-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .live-preview-cell {
+        width: 100%;
+      }
+    }
+
+    .modal-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .modal-select:focus {
+      border-color: #2563eb;
+    }
+
+    .modal-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .modal-seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .modal-seg-btn:hover {
+      color: #0f172a;
+    }
+
+    .modal-seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Color Swatches Row */
+    .color-swatches-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-swatch-btn {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .color-swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch-btn.active {
+      box-shadow: 0 0 0 2px #0f172a;
+      transform: scale(1.1);
+    }
+
+    .color-picker-input {
+      width: 26px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* 8 Repeating SVG Pattern Grid */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .pattern-card-btn {
+      appearance: none;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
+    }
+
+    .pattern-card-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .pattern-card-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    .pattern-thumb {
+      width: 100%;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      background-repeat: repeat;
+      background-position: center;
+    }
+
+    .pattern-card-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #334155;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .opacity-slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .opacity-slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .opacity-slider-box input[type="range"] {
+      width: 100%;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .cell-image-upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cell-img-thumb {
+      width: 44px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .existing-events-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .existing-events-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .existing-event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .existing-event-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .dot-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .dot-birthday { background: #f59e0b; }
+    .dot-holiday { background: #ef4444; }
+    .dot-special { background: #3b82f6; }
+
+    .builtin-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .existing-event-actions {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .btn-mini {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-mini.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .btn-mini.danger:hover {
+      background: #fee2e2;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .category-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cat-option {
+      position: relative;
+    }
+
+    .cat-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #ffffff;
+      color: #334155;
+    }
+
+    .cat-option input:checked + .cat-pill.cat-birthday {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .cat-option input:checked + .cat-pill.cat-holiday {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .cat-option input:checked + .cat-pill.cat-special {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+
+    .modal-footer {
+      padding: 13px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-footer-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn-modal-cancel {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-modal-cancel:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-modal-save {
+      appearance: none;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-modal-save:hover {
+      background: #1d4ed8;
+    }
+
+    /* Non-blocking Toast Banner (.no-print) */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3000;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       8. EXACT A3 PORTRAIT PRINT MEDIA OVERRIDES
+       ========================================================================== */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        width: 297mm !important;
+        display: block !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .excluded-page {
+        display: none !important;
+      }
+
+      .studio-workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .month-unit {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      .scale-wrapper {
+        width: 297mm !important;
+        height: 420mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+
+      .a3-page {
+        width: 297mm !important;
+        height: 420mm !important;
+        padding: 13mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+        overflow: hidden !important;
+      }
+
+      .photo-stage.custom-arrange-active::before {
+        display: none !important;
+      }
+
+      .photo-slot {
+        outline: none !important;
+        box-shadow: none !important;
+        cursor: default !important;
+      }
+
+      .day-cell {
+        cursor: default !important;
+      }
+    }
+  </style>
+</head>
+<body class="fit-mode">
+
+  <!-- ========================================================================
+       TOP STUDIO BAR & GLOBAL THEME BAR (.no-print)
+       ======================================================================== -->
+  <header class="studio-bar no-print" id="studioHeader" role="toolbar" aria-label="2027 A3 Wall Calendar Studio Controls">
+    <!-- Dynamically rendered by renderStudioHeader() so switching EN/PL/TR translates every control -->
+  </header>
+
+  <!-- ========================================================================
+       MAIN STUDIO WORKSPACE: 12 A3 PORTRAIT MONTH ARTBOARDS
+       ======================================================================== -->
+  <main class="studio-workspace" id="studioWorkspace">
+    <!-- Dynamically populated with January - December 2027 A3 pages -->
+  </main>
+
+  <!-- ========================================================================
+       INTERACTIVE DATE EVENT & CELL BACKGROUND EDITOR MODAL (.no-print)
+       ======================================================================== -->
+  <div class="modal-backdrop no-print" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Edit Date Events &amp; Cell Style</h2>
+          <p class="modal-subtitle" id="modalDateLabel">January 12, 2027</p>
+        </div>
+        <button type="button" class="btn-modal-close" id="btnCloseModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live Day Cell Preview -->
+        <div class="live-preview-wrapper">
+          <div class="live-preview-meta">
+            <span class="live-preview-title" id="livePreviewHeading">Live Day Cell Preview</span>
+            <span class="live-preview-hint" id="livePreviewSubtext">Preview how this calendar box and title look in print.</span>
+          </div>
+          <div class="day-cell live-preview-cell" id="modalLivePreviewCell">
+            <div class="day-bg-layer" id="modalLivePreviewBg"></div>
+            <div class="day-top-row">
+              <div class="day-number" id="modalLivePreviewDayNum">12</div>
+            </div>
+            <div class="day-events-list" id="modalLivePreviewEvents"></div>
+          </div>
+        </div>
+
+        <!-- Existing Scheduled Events on This Date -->
+        <div class="existing-events-box" id="existingEventsBox" style="display: none;">
+          <div class="existing-events-label" id="existingEventsLabel">Scheduled on this day</div>
+          <div id="existingEventsList"></div>
+        </div>
+
+        <!-- SECTION 1: Event Title & Typography Customization -->
+        <div class="modal-section-card">
+          <div class="modal-section-header">
+            <span id="eventFormHeading">Add / Customize Event Title</span>
+          </div>
+
+          <div class="form-field">
+            <input
+              type="text"
+              id="eventTitleInput"
+              class="form-input"
+              placeholder="e.g., Mom's Birthday, Family Trip, Anniversary..."
+              maxlength="64"
+            />
+          </div>
+
+          <!-- Quick Emoji / Icon Selector -->
+          <div class="form-field">
+            <label id="iconPickerLabel">Icon / Emoji</label>
+            <div class="emoji-picker-row" id="emojiPickerRow">
+              <button type="button" class="emoji-btn active" data-emoji="">None</button>
+              <button type="button" class="emoji-btn" data-emoji="🎂">🎂</button>
+              <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+              <button type="button" class="emoji-btn" data-emoji="🎉">🎉</button>
+              <button type="button" class="emoji-btn" data-emoji="🥂">🥂</button>
+              <button type="button" class="emoji-btn" data-emoji="🎁">🎁</button>
+              <button type="button" class="emoji-btn" data-emoji="⭐">⭐</button>
+              <button type="button" class="emoji-btn" data-emoji="🌸">🌸</button>
+              <button type="button" class="emoji-btn" data-emoji="🕯️">🕯️</button>
+            </div>
+          </div>
+
+          <!-- Quick Category Presets -->
+          <div class="form-field">
+            <label id="badgeCategoryLabel">Quick Preset</label>
+            <div class="category-pills">
+              <label class="cat-option">
+                <input type="radio" name="eventCategory" value="birthday" checked />
+                <span class="cat-pill cat-birthday">
+                  <span class="dot-indicator dot-birthday"></span>
+                  <span id="catLabelBirthday">Birthday</span>
+                </span>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="eventCategory" value="holiday" />
+                <span class="cat-pill cat-holiday">
+                  <span class="dot-indicator dot-holiday"></span>
+                  <span id="catLabelHoliday">Holiday</span>
+                </span>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="eventCategory" value="special" />
+                <span class="cat-pill cat-special">
+                  <span class="dot-indicator dot-special"></span>
+                  <span id="catLabelSpecial">Special</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Display Style & Font Family -->
+          <div class="two-col-grid">
+            <div class="form-field">
+              <label for="eventStyleSelect" id="titleStyleLabel">Title Display Style</label>
+              <select id="eventStyleSelect" class="modal-select">
+                <option value="pill">Classic Pill</option>
+                <option value="banner">Ribbon Banner</option>
+                <option value="overlay">Floating Clean</option>
+                <option value="outline">Outlined Tag</option>
+                <option value="minimal">Minimal Dot</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="eventFontSelect" id="titleFontLabel">Font Style</label>
+              <select id="eventFontSelect" class="modal-select">
+                <option value="sans">Modern Sans</option>
+                <option value="serif">Editorial Serif</option>
+                <option value="script">Festive Script</option>
+                <option value="caps">Bold Uppercase</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Text Size & Accent Color Swatches -->
+          <div class="two-col-grid">
+            <div class="form-field">
+              <label id="titleSizeLabel">Text Size</label>
+              <div class="modal-segmented" id="eventSizeGroup">
+                <button type="button" class="modal-seg-btn" data-size="sm" id="sizeBtnSm">Small</button>
+                <button type="button" class="modal-seg-btn active" data-size="md" id="sizeBtnMd">Medium</button>
+                <button type="button" class="modal-seg-btn" data-size="lg" id="sizeBtnLg">Large</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label id="titleColorLabel">Title Color</label>
+              <div class="color-swatches-row" id="eventColorSwatches">
+                <button type="button" class="color-swatch-btn active" data-color="#d97706" style="background:#d97706;" title="Amber"></button>
+                <button type="button" class="color-swatch-btn" data-color="#dc2626" style="background:#dc2626;" title="Red"></button>
+                <button type="button" class="color-swatch-btn" data-color="#db2777" style="background:#db2777;" title="Rose Pink"></button>
+                <button type="button" class="color-swatch-btn" data-color="#7c3aed" style="background:#7c3aed;" title="Violet"></button>
+                <button type="button" class="color-swatch-btn" data-color="#2563eb" style="background:#2563eb;" title="Royal Blue"></button>
+                <button type="button" class="color-swatch-btn" data-color="#059669" style="background:#059669;" title="Emerald"></button>
+                <button type="button" class="color-swatch-btn" data-color="#0f766e" style="background:#0f766e;" title="Teal"></button>
+                <button type="button" class="color-swatch-btn" data-color="#1e293b" style="background:#1e293b;" title="Slate"></button>
+                <input type="color" id="eventCustomColorInput" class="color-picker-input" value="#d97706" title="Custom color" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Day Cell Background (Patterns or Custom Image + Transparency) -->
+        <div class="modal-section-card">
+          <div class="modal-section-header">
+            <span id="cellBgSectionTitle">Day Cell Background</span>
+            <button type="button" class="btn-mini" id="btnResetCellBg">Reset</button>
+          </div>
+
+          <!-- Mode Selector: None | Repeating Pattern | Custom Image -->
+          <div class="modal-segmented" id="cellBgModeGroup">
+            <button type="button" class="modal-seg-btn active" data-bg-mode="none" id="bgModeNoneBtn">None</button>
+            <button type="button" class="modal-seg-btn" data-bg-mode="pattern" id="bgModePatternBtn">Repeating Pattern</button>
+            <button type="button" class="modal-seg-btn" data-bg-mode="image" id="bgModeImageBtn">Custom Image</button>
+          </div>
+
+          <!-- Pattern Controls (Visible when mode === 'pattern') -->
+          <div id="patternControlsBox" style="display: none; flex-direction: column; gap: 10px;">
+            <div class="pattern-grid" id="patternGrid">
+              <!-- Populated with 8 repeating SVG pattern cards -->
+            </div>
+
+            <div class="two-col-grid">
+              <div class="form-field">
+                <label id="patternColorLabel">Pattern Color</label>
+                <div class="color-swatches-row" id="patternColorSwatches">
+                  <button type="button" class="color-swatch-btn active" data-pcolor="#ec4899" style="background:#ec4899;" title="Pink"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#ef4444" style="background:#ef4444;" title="Red"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#f59e0b" style="background:#f59e0b;" title="Gold"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#8b5cf6" style="background:#8b5cf6;" title="Purple"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#3b82f6" style="background:#3b82f6;" title="Blue"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#10b981" style="background:#10b981;" title="Green"></button>
+                  <button type="button" class="color-swatch-btn" data-pcolor="#64748b" style="background:#64748b;" title="Neutral"></button>
+                  <input type="color" id="patternCustomColorInput" class="color-picker-input" value="#ec4899" title="Custom pattern color" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label id="patternScaleLabel">Pattern Scale</label>
+                <div class="modal-segmented" id="patternScaleGroup">
+                  <button type="button" class="modal-seg-btn" data-pscale="sm" id="pscaleSmBtn">Fine</button>
+                  <button type="button" class="modal-seg-btn active" data-pscale="md" id="pscaleMdBtn">Medium</button>
+                  <button type="button" class="modal-seg-btn" data-pscale="lg" id="pscaleLgBtn">Large</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Image Controls (Visible when mode === 'image') -->
+          <div id="imageBgControlsBox" style="display: none; flex-direction: column; gap: 8px;">
+            <div class="cell-image-upload-row">
+              <button type="button" class="btn-upload-month" id="btnUploadCellBgImg">
+                + Upload Cell Image from PC
+              </button>
+              <input type="file" id="inputCellBgImg" accept="image/*" style="display: none;" />
+              <img id="cellBgImgThumb" class="cell-img-thumb" alt="Cell background preview" style="display: none;" />
+              <button type="button" class="btn-mini danger" id="btnRemoveCellBgImg" style="display: none;">Remove</button>
+            </div>
+          </div>
+
+          <!-- Transparency / Opacity Slider (Visible when mode === 'pattern' or 'image') -->
+          <div class="opacity-slider-box" id="bgOpacityBox" style="display: none;">
+            <div class="opacity-slider-header">
+              <span id="bgOpacityLabel">Background Transparency / Opacity</span>
+              <span id="bgOpacityValue">25%</span>
+            </div>
+            <input type="range" id="bgOpacitySlider" min="5" max="100" step="1" value="25" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-mini danger" id="btnCancelEditMode" style="display: none;">
+          Cancel Edit
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn-modal-cancel" id="btnModalCancel">Close</button>
+          <button type="button" class="btn-modal-save" id="btnModalSave">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner (.no-print) -->
+  <div class="toast-banner no-print" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. MULTI-LANGUAGE DICTIONARY (EN / PL / TR)
+       ========================================================================== */
+    const YEAR = 2027;
+
+    const I18N = {
+      en: {
+        appTitle: "2027 A3 Wall Calendar Studio",
+        a3Badge: "A3 Portrait · 297×420mm",
+        langLabel: "Language:",
+        countryLabel: "Holidays:",
+        countryPL: "Poland",
+        countryTR: "Turkey",
+        fitBtn: "Fit",
+        selectAll: "Select All",
+        selectNone: "Select None",
+        pagesSelected: "{n} of 12 pages selected",
+        exportPdf: "Export Selected to A3 PDF",
+        globalThemeLabel: "Global Theme:",
+        fillAllMonths: "Fill All 12 Months",
+        resetAllArt: "Reset All to Default Drawing",
+        projectFilesBtn: "Project Files",
+        downloadZipBtn: "Download Project (.ZIP)",
+        includeInPdf: "Include in PDF",
+        excludedBadge: "Excluded",
+        photosLabel: "Photos:",
+        uploadPhotos: "+ Upload Photos",
+        fillMonth: "Fill Month",
+        defaultDrawing: "Default Drawing",
+        layoutLabel: "Layout:",
+        customArrange: "Custom Arrange",
+        gapLabel: "Gap:",
+        cornersLabel: "Corners:",
+        cornerSharp: "Sharp",
+        cornerSoft: "Soft",
+        cornerRound: "Round",
+        applyStyleAll: "Apply Style to All Months",
+        heroBadge: "#1 ★ Hero",
+        makeHero: "★ Hero",
+        frontBtn: "Front ↑",
+        backBtn: "Back ↓",
+        replaceBtn: "Replace",
+        framingBtn: "Framing",
+        artBtn: "Art",
+        movePill: "Move #{n}",
+        zoomLabel: "Zoom",
+        panXLabel: "Pan X",
+        panYLabel: "Pan Y",
+        resetFraming: "Reset",
+        editHint: "Edit",
+        modalTitle: "Edit Date Events",
+        scheduledLabel: "Scheduled on this day",
+        builtinHolidayTag: "Official Holiday",
+        addEventHeading: "Add Event",
+        editEventHeading: "Edit Event",
+        addAnotherHeading: "Add Another Event",
+        eventPlaceholder: "e.g., Mom's Birthday, Family Trip, Anniversary...",
+        categoryLabel: "Badge Category",
+        catBirthday: "Birthday",
+        catHoliday: "Holiday",
+        catSpecial: "Special",
+        cancelEdit: "Cancel Edit",
+        closeBtn: "Close",
+        saveEvent: "Save Changes",
+        updateEvent: "Update Event",
+        editBtn: "Edit",
+        deleteBtn: "Delete",
+        livePreviewHeading: "Live Day Cell Preview",
+        livePreviewSubtext: "Preview how this calendar box and title look in print.",
+        iconPickerLabel: "Icon / Emoji",
+        emojiNone: "None",
+        titleStyleLabel: "Title Display Style",
+        titleFontLabel: "Font Style",
+        titleSizeLabel: "Text Size",
+        titleColorLabel: "Title Color",
+        sizeSm: "Small",
+        sizeMd: "Medium",
+        sizeLg: "Large",
+        styleNames: {
+          pill: "Classic Pill",
+          banner: "Ribbon Banner",
+          overlay: "Floating Clean",
+          outline: "Outlined Tag",
+          minimal: "Minimal Dot"
+        },
+        fontNames: {
+          sans: "Modern Sans",
+          serif: "Editorial Serif",
+          script: "Festive Script",
+          caps: "Bold Uppercase"
+        },
+        cellBgSectionTitle: "Day Cell Background",
+        bgModeNone: "None",
+        bgModePattern: "Repeating Pattern",
+        bgModeImage: "Custom Image",
+        patternColorLabel: "Pattern Color",
+        patternScaleLabel: "Pattern Scale",
+        pscaleSm: "Fine",
+        pscaleMd: "Medium",
+        pscaleLg: "Large",
+        uploadCellBgImg: "+ Upload Cell Image from PC",
+        removeBtn: "Remove",
+        bgOpacityLabel: "Background Opacity",
+        patternNames: {
+          hearts: "Hearts",
+          birthday: "Birthday",
+          balloons: "Balloons",
+          sparkles: "Sparkles",
+          floral: "Floral",
+          gifts: "Gifts",
+          rings: "Rings",
+          dots: "Confetti Dots"
+        },
+        months: [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ],
+        monthsUpper: [
+          "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+          "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+        ],
+        monthsShort: [
+          "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ],
+        weekdaysShort: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+        weekdaysFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        presetNames: {
+          fullPanorama: "Full Panorama",
+          sideBySide: "Side-by-Side",
+          heroLeft23: "Hero Left 2/3",
+          topBottom: "Top & Bottom",
+          heroLeft2: "Hero Left + 2",
+          wideTop2: "Wide Top + 2",
+          threeCols: "3 Columns",
+          grid2x2: "2×2 Grid",
+          heroLeft3: "Hero Left + 3",
+          wideTop3: "Wide Top + 3",
+          hero2x2: "Hero + 2×2",
+          top2Bot3: "2 Top + 3 Bot",
+          top3Bot2: "3 Top + 2 Bot",
+          grid3x2: "3×2 Grid",
+          hero5Mosaic: "Hero + 5 Mosaic",
+          top2Bot4: "2 Top + 4 Bot",
+          hero6Grid: "Hero + 6 Grid",
+          top3Bot4: "3 Top + 4 Bot",
+          center6: "Center + 6",
+          grid4x2: "4×2 Grid",
+          twoHero6Bot: "2 Hero + 6 Bot",
+          grid3x3: "3×3 Grid",
+          hero8Grid: "Hero + 8 Grid",
+          wideTop8: "Wide Top + 8",
+          filmstrip5x2: "5×2 Filmstrip",
+          top4Bot6: "4 Top + 6 Bot",
+          hero9Grid: "Hero + 9 Grid"
+        },
+        toasts: {
+          countrySwitched: "Switched official 2027 holiday calendar to {country}.",
+          allSelected: "All 12 months selected for A3 PDF export.",
+          noneSelected: "All months deselected.",
+          selectAtLeastOne: "Select at least 1 month before exporting to A3 PDF.",
+          filledAllTheme: "Filled all 12 months with the \"{theme}\" theme.",
+          resetAllArt: "Reset all 12 months to the default scenic drawing.",
+          filledMonthTheme: "Filled {month} 2027 with \"{theme}\" photos.",
+          resetMonthArt: "Reset {month} 2027 to the default scenic drawing.",
+          customArrangeOn: "Custom Arrange active: drag tiles to move or drag edges/corners to resize on the 60×12 grid.",
+          appliedStyleAll: "Applied {gap}mm gap and {radius}mm corners to all 12 months.",
+          movedToHero: "Promoted photo #{n} to #1 ★ Hero.",
+          swappedPhotos: "Swapped photo #{a} and photo #{b}.",
+          loadedPhotos: "Loaded {n} photo(s) into {month} 2027.",
+          invalidFiles: "Please choose valid image files (JPG, PNG, WebP, SVG).",
+          enterTitle: "Please enter an event title before saving.",
+          savedEvent: "Saved \"{title}\" on {date}.",
+          savedCellStyle: "Updated day cell style for {date}.",
+          deletedEvent: "Removed event from calendar.",
+          downloadedZip: "Downloaded modular project: 2027-a3-calendar-studio.zip"
+        }
+      },
+
+      pl: {
+        appTitle: "Kreator Kalendarza A3 2027",
+        a3Badge: "A3 Pionowo · 297×420mm",
+        langLabel: "Język:",
+        countryLabel: "Święta:",
+        countryPL: "Polska",
+        countryTR: "Turcja",
+        fitBtn: "Dopasuj",
+        selectAll: "Zaznacz wszystkie",
+        selectNone: "Odznacz wszystkie",
+        pagesSelected: "Wybrano {n} z 12 stron",
+        exportPdf: "Eksportuj wybrane do PDF A3",
+        globalThemeLabel: "Motyw globalny:",
+        fillAllMonths: "Wypełnij 12 miesięcy",
+        resetAllArt: "Przywróć domyślny rysunek",
+        projectFilesBtn: "Pliki projektu",
+        downloadZipBtn: "Pobierz projekt (.ZIP)",
+        includeInPdf: "Drukuj w PDF",
+        excludedBadge: "Pominięty",
+        photosLabel: "Zdjęcia:",
+        uploadPhotos: "+ Wgraj zdjęcia",
+        fillMonth: "Wypełnij miesiąc",
+        defaultDrawing: "Domyślny rysunek",
+        layoutLabel: "Układ:",
+        customArrange: "Własny układ",
+        gapLabel: "Odstęp:",
+        cornersLabel: "Narożniki:",
+        cornerSharp: "Ostre",
+        cornerSoft: "Lekkie",
+        cornerRound: "Okrągłe",
+        applyStyleAll: "Zastosuj styl do wszystkich",
+        heroBadge: "#1 ★ Główne",
+        makeHero: "★ Główne",
+        frontBtn: "Przód ↑",
+        backBtn: "Tył ↓",
+        replaceBtn: "Zmień",
+        framingBtn: "Kadr",
+        artBtn: "Rysunek",
+        movePill: "Przesuń #{n}",
+        zoomLabel: "Powiększenie",
+        panXLabel: "Przesunięcie X",
+        panYLabel: "Przesunięcie Y",
+        resetFraming: "Resetuj",
+        editHint: "Edytuj",
+        modalTitle: "Wydarzenia w tym dniu",
+        scheduledLabel: "Zaplanowane wydarzenia",
+        builtinHolidayTag: "Święto państwowe",
+        addEventHeading: "Dodaj wydarzenie",
+        editEventHeading: "Edytuj wydarzenie",
+        addAnotherHeading: "Dodaj kolejne wydarzenie",
+        eventPlaceholder: "np. Urodziny Mamy, Rocznica, Wyjazd...",
+        categoryLabel: "Kategoria",
+        catBirthday: "Urodziny",
+        catHoliday: "Święto",
+        catSpecial: "Ważne",
+        cancelEdit: "Anuluj edycję",
+        closeBtn: "Zamknij",
+        saveEvent: "Zapisz zmiany",
+        updateEvent: "Aktualizuj",
+        editBtn: "Edytuj",
+        deleteBtn: "Usuń",
+        livePreviewHeading: "Podgląd kratki dnia",
+        livePreviewSubtext: "Zobacz, jak kratka kalendarza i tytuł będą wyglądać w druku.",
+        iconPickerLabel: "Ikona / Emoji",
+        emojiNone: "Brak",
+        titleStyleLabel: "Styl tytułu",
+        titleFontLabel: "Czcionka",
+        titleSizeLabel: "Rozmiar tekstu",
+        titleColorLabel: "Kolor tytułu",
+        sizeSm: "Mały",
+        sizeMd: "Średni",
+        sizeLg: "Duży",
+        styleNames: {
+          pill: "Klasyczna pigułka",
+          banner: "Pełny baner",
+          overlay: "Czysty napis",
+          outline: "Ramka",
+          minimal: "Kropka + tekst"
+        },
+        fontNames: {
+          sans: "Nowoczesna Sans",
+          serif: "Elegancka Serif",
+          script: "Ozdobna kaligrafia",
+          caps: "Wersaliki"
+        },
+        cellBgSectionTitle: "Tło kratki dnia",
+        bgModeNone: "Brak",
+        bgModePattern: "Wzór powtarzalny",
+        bgModeImage: "Własne zdjęcie",
+        patternColorLabel: "Kolor wzoru",
+        patternScaleLabel: "Skala wzoru",
+        pscaleSm: "Drobny",
+        pscaleMd: "Średni",
+        pscaleLg: "Duży",
+        uploadCellBgImg: "+ Wgraj zdjęcie tła z PC",
+        removeBtn: "Usuń",
+        bgOpacityLabel: "Widoczność tła (krycie)",
+        patternNames: {
+          hearts: "Serduszka",
+          birthday: "Urodziny",
+          balloons: "Balony",
+          sparkles: "Gwiazdki",
+          floral: "Kwiaty",
+          gifts: "Prezenty",
+          rings: "Obrączki",
+          dots: "Konfetti"
+        },
+        months: [
+          "Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec",
+          "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"
+        ],
+        monthsUpper: [
+          "STYCZEŃ", "LUTY", "MARZEC", "KWIECIEŃ", "MAJ", "CZERWIEC",
+          "LIPIEC", "SIERPIEŃ", "WRZESIEŃ", "PAŹDZIERNIK", "LISTOPAD", "GRUDZIEŃ"
+        ],
+        monthsShort: [
+          "Sty", "Lut", "Mar", "Kwi", "Maj", "Cze",
+          "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"
+        ],
+        weekdaysShort: ["PON", "WTO", "ŚRO", "CZW", "PIĄ", "SOB", "NDZ"],
+        weekdaysFull: ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"],
+        presetNames: {
+          fullPanorama: "Pełna panorama",
+          sideBySide: "Obok siebie",
+          heroLeft23: "Główne 2/3 lewo",
+          topBottom: "Góra i dół",
+          heroLeft2: "Główne + 2",
+          wideTop2: "Szeroka góra + 2",
+          threeCols: "3 kolumny",
+          grid2x2: "Siatka 2×2",
+          heroLeft3: "Główne + 3",
+          wideTop3: "Szeroka góra + 3",
+          hero2x2: "Główne + 2×2",
+          top2Bot3: "2 góra + 3 dół",
+          top3Bot2: "3 góra + 2 dół",
+          grid3x2: "Siatka 3×2",
+          hero5Mosaic: "Główne + 5",
+          top2Bot4: "2 góra + 4 dół",
+          hero6Grid: "Główne + 6",
+          top3Bot4: "3 góra + 4 dół",
+          center6: "Środek + 6",
+          grid4x2: "Siatka 4×2",
+          twoHero6Bot: "2 główne + 6",
+          grid3x3: "Siatka 3×3",
+          hero8Grid: "Główne + 8",
+          wideTop8: "Szeroka góra + 8",
+          filmstrip5x2: "Taśma 5×2",
+          top4Bot6: "4 góra + 6 dół",
+          hero9Grid: "Główne + 9"
+        },
+        toasts: {
+          countrySwitched: "Zmieniono kalendarz świąt 2027 na: {country}.",
+          allSelected: "Zaznaczono wszystkie 12 miesięcy do eksportu PDF A3.",
+          noneSelected: "Odznaczono wszystkie miesiące.",
+          selectAtLeastOne: "Zaznacz co najmniej 1 miesiąc przed eksportem do PDF.",
+          filledAllTheme: "Wypełniono wszystkie 12 miesięcy motywem „{theme}”.",
+          resetAllArt: "Przywrócono domyślny rysunek we wszystkich 12 miesiącach.",
+          filledMonthTheme: "Wypełniono {month} 2027 zdjęciami z motywu „{theme}”.",
+          resetMonthArt: "Przywrócono domyślny rysunek dla: {month} 2027.",
+          customArrangeOn: "Własny układ włączony: przeciągaj kafelki lub zmieniaj ich rozmiar na siatce 60×12.",
+          appliedStyleAll: "Zastosowano odstęp {gap}mm i narożniki {radius}mm we wszystkich miesiącach.",
+          movedToHero: "Ustawiono zdjęcie #{n} jako #1 ★ Główne.",
+          swappedPhotos: "Zamieniono miejscami zdjęcia #{a} i #{b}.",
+          loadedPhotos: "Wczytano {n} zdjęć do miesiąca {month} 2027.",
+          invalidFiles: "Wybierz poprawne pliki graficzne (JPG, PNG, WebP, SVG).",
+          enterTitle: "Wpisz nazwę wydarzenia przed zapisaniem.",
+          savedEvent: "Zapisano „{title}” ({date}).",
+          savedCellStyle: "Zaktualizowano wygląd dnia ({date}).",
+          deletedEvent: "Usunięto wydarzenie z kalendarza.",
+          downloadedZip: "Pobrano wieloplikowy projekt: 2027-a3-calendar-studio.zip"
+        }
+      },
+
+      tr: {
+        appTitle: "2027 A3 Duvar Takvimi Stüdyosu",
+        a3Badge: "A3 Dikey · 297×420mm",
+        langLabel: "Dil:",
+        countryLabel: "Tatiller:",
+        countryPL: "Polonya",
+        countryTR: "Türkiye",
+        fitBtn: "Sığdır",
+        selectAll: "Tümünü Seç",
+        selectNone: "Seçimi Temizle",
+        pagesSelected: "12 sayfadan {n} tanesi seçili",
+        exportPdf: "Seçilenleri A3 PDF Olarak Aktar",
+        globalThemeLabel: "Genel Tema:",
+        fillAllMonths: "12 Ayı Doldur",
+        resetAllArt: "Tümünü Varsayılan Çizime Sıfırla",
+        projectFilesBtn: "Proje Dosyaları",
+        downloadZipBtn: "Projeyi İndir (.ZIP)",
+        includeInPdf: "PDF'e Dahil Et",
+        excludedBadge: "Hariç",
+        photosLabel: "Fotoğraf:",
+        uploadPhotos: "+ Fotoğraf Yükle",
+        fillMonth: "Ayı Doldur",
+        defaultDrawing: "Varsayılan Çizim",
+        layoutLabel: "Yerleşim:",
+        customArrange: "Özel Düzenle",
+        gapLabel: "Boşluk:",
+        cornersLabel: "Köşeler:",
+        cornerSharp: "Keskin",
+        cornerSoft: "Yumuşak",
+        cornerRound: "Yuvarlak",
+        applyStyleAll: "Stili Tüm Aylara Uygula",
+        heroBadge: "#1 ★ Ana",
+        makeHero: "★ Ana Yap",
+        frontBtn: "Öne ↑",
+        backBtn: "Arkaya ↓",
+        replaceBtn: "Değiştir",
+        framingBtn: "Kadraj",
+        artBtn: "Çizim",
+        movePill: "Taşı #{n}",
+        zoomLabel: "Yakınlaştır",
+        panXLabel: "Yatay Kaydır",
+        panYLabel: "Dikey Kaydır",
+        resetFraming: "Sıfırla",
+        editHint: "Düzenle",
+        modalTitle: "Gün Etkinliklerini Düzenle",
+        scheduledLabel: "Bu güne kayıtlı etkinlikler",
+        builtinHolidayTag: "Resmi Tatil",
+        addEventHeading: "Etkinlik Ekle",
+        editEventHeading: "Etkinliği Düzenle",
+        addAnotherHeading: "Başka Etkinlik Ekle",
+        eventPlaceholder: "örn. Annemin Doğum Günü, Yıl dönümü, Tatil...",
+        categoryLabel: "Etiket Kategorisi",
+        catBirthday: "Doğum Günü",
+        catHoliday: "Tatil",
+        catSpecial: "Özel Gün",
+        cancelEdit: "Düzenlemeyi İptal Et",
+        closeBtn: "Kapat",
+        saveEvent: "Değişiklikleri Kaydet",
+        updateEvent: "Güncelle",
+        editBtn: "Düzenle",
+        deleteBtn: "Sil",
+        livePreviewHeading: "Canlı Gün Kutusu Önizlemesi",
+        livePreviewSubtext: "Takvim kutusunun ve başlığın baskıda nasıl görüneceğini inceleyin.",
+        iconPickerLabel: "Simge / Emoji",
+        emojiNone: "Yok",
+        titleStyleLabel: "Başlık Görünüm Stili",
+        titleFontLabel: "Yazı Tipi",
+        titleSizeLabel: "Metin Boyutu",
+        titleColorLabel: "Başlık Rengi",
+        sizeSm: "Küçük",
+        sizeMd: "Orta",
+        sizeLg: "Büyük",
+        styleNames: {
+          pill: "Klasik Etiket",
+          banner: "Şerit Afiş",
+          overlay: "Yüzen Temiz Yazı",
+          outline: "Çerçeveli Etiket",
+          minimal: "Nokta + Metin"
+        },
+        fontNames: {
+          sans: "Modern Sans",
+          serif: "Zarif Serif",
+          script: "El Yazısı",
+          caps: "Büyük Harf"
+        },
+        cellBgSectionTitle: "Gün Kutusu Arka Planı",
+        bgModeNone: "Yok",
+        bgModePattern: "Tekrarlayan Desen",
+        bgModeImage: "Özel Resim",
+        patternColorLabel: "Desen Rengi",
+        patternScaleLabel: "Desen Ölçeği",
+        pscaleSm: "İnce",
+        pscaleMd: "Orta",
+        pscaleLg: "Büyük",
+        uploadCellBgImg: "+ Bilgisayardan Arka Plan Resmi Yükle",
+        removeBtn: "Kaldır",
+        bgOpacityLabel: "Arka Plan Opaklığı",
+        patternNames: {
+          hearts: "Kalpler",
+          birthday: "Doğum Günü",
+          balloons: "Balonlar",
+          sparkles: "Yıldızlar",
+          floral: "Çiçekler",
+          gifts: "Hediyeler",
+          rings: "Yüzükler",
+          dots: "Konfeti"
+        },
+        months: [
+          "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+        ],
+        monthsUpper: [
+          "OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN",
+          "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"
+        ],
+        monthsShort: [
+          "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+          "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"
+        ],
+        weekdaysShort: ["PZT", "SAL", "ÇAR", "PER", "CUM", "CMT", "PAZ"],
+        weekdaysFull: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"],
+        presetNames: {
+          fullPanorama: "Tam Panorama",
+          sideBySide: "Yan Yana",
+          heroLeft23: "Sol Ana 2/3",
+          topBottom: "Üst ve Alt",
+          heroLeft2: "Sol Ana + 2",
+          wideTop2: "Geniş Üst + 2",
+          threeCols: "3 Sütun",
+          grid2x2: "2×2 Izgara",
+          heroLeft3: "Sol Ana + 3",
+          wideTop3: "Geniş Üst + 3",
+          hero2x2: "Ana + 2×2",
+          top2Bot3: "2 Üst + 3 Alt",
+          top3Bot2: "3 Üst + 2 Alt",
+          grid3x2: "3×2 Izgara",
+          hero5Mosaic: "Ana + 5 Mozaik",
+          top2Bot4: "2 Üst + 4 Alt",
+          hero6Grid: "Ana + 6 Izgara",
+          top3Bot4: "3 Üst + 4 Alt",
+          center6: "Merkez + 6",
+          grid4x2: "4×2 Izgara",
+          twoHero6Bot: "2 Ana + 6 Alt",
+          grid3x3: "3×3 Izgara",
+          hero8Grid: "Ana + 8 Izgara",
+          wideTop8: "Geniş Üst + 8",
+          filmstrip5x2: "5×2 Film Şeridi",
+          top4Bot6: "4 Üst + 6 Alt",
+          hero9Grid: "Ana + 9 Izgara"
+        },
+        toasts: {
+          countrySwitched: "2027 resmi tatil takvimi değiştirildi: {country}.",
+          allSelected: "A3 PDF aktarımı için 12 ayın tümü seçildi.",
+          noneSelected: "Tüm ayların seçimi kaldırıldı.",
+          selectAtLeastOne: "PDF aktarmadan önce en az 1 ay seçin.",
+          filledAllTheme: "Tüm 12 ay \"{theme}\" temasıyla dolduruldu.",
+          resetAllArt: "Tüm 12 ay varsayılan manzara çizimine sıfırlandı.",
+          filledMonthTheme: "{month} 2027 \"{theme}\" fotoğraflarıyla dolduruldu.",
+          resetMonthArt: "{month} 2027 varsayılan çizime sıfırlandı.",
+          customArrangeOn: "Özel Düzenle etkin: 60×12 ızgarada kareleri sürükleyin veya kenarlardan boyutlandırın.",
+          appliedStyleAll: "{gap}mm boşluk ve {radius}mm köşe stili tüm aylara uygulandı.",
+          movedToHero: "#{n} numaralı fotoğraf #1 ★ Ana kareye taşındı.",
+          swappedPhotos: "#{a} ve #{b} numaralı fotoğraflar yer değiştirdi.",
+          loadedPhotos: "{month} 2027 için {n} fotoğraf yüklendi.",
+          invalidFiles: "Lütfen geçerli resim dosyaları seçin (JPG, PNG, WebP, SVG).",
+          enterTitle: "Kaydetmeden önce lütfen bir etkinlik başlığı girin.",
+          savedEvent: "\"{title}\" ({date}) kaydedildi.",
+          savedCellStyle: "{date} gün kutusu stili güncellendi.",
+          deletedEvent: "Etkinlik takvimden silindi."
+        }
+      }
+    };
+
+    const COUNTRY_HOLIDAYS_2027 = {
+      PL: {
+        "2027-01-01": { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
+        "2027-01-06": { en: "Epiphany", pl: "Trzech Króli", tr: "Epifani" },
+        "2027-03-28": { en: "Easter Sunday", pl: "Wielkanoc", tr: "Paskalya Pazarı" },
+        "2027-03-29": { en: "Easter Monday", pl: "Poniedziałek Wielkanocny", tr: "Paskalya Pazartesisi" },
+        "2027-05-01": { en: "Labour Day", pl: "Święto Pracy", tr: "Emek ve Dayanışma Günü" },
+        "2027-05-03": { en: "Constitution Day", pl: "Święto Konstytucji 3 Maja", tr: "3 Mayıs Anayasa Günü" },
+        "2027-05-16": { en: "Whit Sunday (Pentecost)", pl: "Zesłanie Ducha Świętego (Zielone Świątki)", tr: "Hamsin Yortusu" },
+        "2027-05-27": { en: "Corpus Christi", pl: "Boże Ciało", tr: "Boże Cismi Yortusu" },
+        "2027-08-15": { en: "Assumption of Mary", pl: "Wniebowzięcie NMP", tr: "Meryem'in Göğe Kabulü" },
+        "2027-11-01": { en: "All Saints' Day", pl: "Wszystkich Świętych", tr: "Azizler Günü" },
+        "2027-11-11": { en: "Independence Day", pl: "Narodowe Święto Niepodległości", tr: "Bağımsızlık Günü" },
+        "2027-12-25": { en: "Christmas Day", pl: "Boże Narodzenie (pierwszy dzień)", tr: "Noel" },
+        "2027-12-26": { en: "St. Stephen's Day", pl: "Boże Narodzenie (drugi dzień)", tr: "Noel 2. Gün" }
+      },
+      TR: {
+        "2027-01-01": { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
+        "2027-03-08": { en: "Ramadan Feast Eve (Half Day)", pl: "Wigilia Ramadan Bajramu", tr: "Ramazan Bayramı Arifesi" },
+        "2027-03-09": { en: "Ramadan Feast (Day 1)", pl: "Ramadan Bajram (1. dzień)", tr: "Ramazan Bayramı 1. Gün" },
+        "2027-03-10": { en: "Ramadan Feast (Day 2)", pl: "Ramadan Bajram (2. dzień)", tr: "Ramazan Bayramı 2. Gün" },
+        "2027-03-11": { en: "Ramadan Feast (Day 3)", pl: "Ramadan Bajram (3. dzień)", tr: "Ramazan Bayramı 3. Gün" },
+        "2027-04-23": { en: "National Sovereignty & Children's Day", pl: "Dzień Suwerenności i Dziecka", tr: "Ulusal Egemenlik ve Çocuk Bayramı" },
+        "2027-05-01": { en: "Labour and Solidarity Day", pl: "Święto Pracy i Solidarności", tr: "Emek ve Dayanışma Günü" },
+        "2027-05-15": { en: "Feast of the Sacrifice Eve (Half Day)", pl: "Wigilia Święta Ofiarowania", tr: "Kurban Bayramı Arifesi" },
+        "2027-05-16": { en: "Feast of the Sacrifice (Day 1)", pl: "Święto Ofiarowania (1. dzień)", tr: "Kurban Bayramı 1. Gün" },
+        "2027-05-17": { en: "Feast of the Sacrifice (Day 2)", pl: "Święto Ofiarowania (2. dzień)", tr: "Kurban Bayramı 2. Gün" },
+        "2027-05-18": { en: "Feast of the Sacrifice (Day 3)", pl: "Święto Ofiarowania (3. dzień)", tr: "Kurban Bayramı 3. Gün" },
+        "2027-05-19": { en: "Commemoration of Atatürk, Youth & Sports Day", pl: "Dzień Pamięci Atatürka, Młodzieży i Sportu", tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı" },
+        "2027-07-15": { en: "Democracy and National Unity Day", pl: "Dzień Demokracji i Jedności Narodowej", tr: "Demokrasi ve Millî Birlik Günü" },
+        "2027-08-30": { en: "Victory Day", pl: "Dzień Zwycięstwa", tr: "Zafer Bayramı" },
+        "2027-10-29": { en: "Republic Day", pl: "Święto Republiki", tr: "Cumhuriyet Bayramı" }
+      }
+    };
+
+    const DEFAULT_CUSTOM_EVENTS = {
+      "2027-01-12": [{
+        id: "ev-default-1",
+        title: "Mom's Birthday",
+        type: "birthday",
+        icon: "🎂",
+        style: "pill",
+        font: "sans",
+        size: "md",
+        color: "#d97706"
+      }],
+      "2027-01-24": [{
+        id: "ev-default-2",
+        title: "Wedding Anniversary",
+        type: "special",
+        icon: "❤️",
+        style: "overlay",
+        font: "script",
+        size: "lg",
+        color: "#db2777"
+      }],
+      "2027-04-18": [{
+        id: "ev-default-3",
+        title: "Dad's Birthday",
+        type: "birthday",
+        icon: "🎂",
+        style: "pill",
+        font: "sans",
+        size: "md",
+        color: "#d97706"
+      }],
+      "2027-09-09": [{
+        id: "ev-default-4",
+        title: "Emma's Birthday",
+        type: "birthday",
+        icon: "🎉",
+        style: "banner",
+        font: "sans",
+        size: "md",
+        color: "#7c3aed"
+      }]
+    };
+
+    const LAYOUT_PRESETS = {
+      1: [{ name: "fullPanorama", rects: [[1, 61, 1, 13]] }],
+      2: [
+        { name: "sideBySide", rects: [[1, 31, 1, 13], [31, 61, 1, 13]] },
+        { name: "heroLeft23", rects: [[1, 41, 1, 13], [41, 61, 1, 13]] },
+        { name: "topBottom", rects: [[1, 61, 1, 7], [1, 61, 7, 13]] }
+      ],
+      3: [
+        { name: "heroLeft2", rects: [[1, 37, 1, 13], [37, 61, 1, 7], [37, 61, 7, 13]] },
+        { name: "wideTop2", rects: [[1, 61, 1, 7], [1, 31, 7, 13], [31, 61, 7, 13]] },
+        { name: "threeCols", rects: [[1, 21, 1, 13], [21, 41, 1, 13], [41, 61, 1, 13]] }
+      ],
+      4: [
+        { name: "grid2x2", rects: [[1, 31, 1, 7], [31, 61, 1, 7], [1, 31, 7, 13], [31, 61, 7, 13]] },
+        { name: "heroLeft3", rects: [[1, 37, 1, 13], [37, 61, 1, 5], [37, 61, 5, 9], [37, 61, 9, 13]] },
+        { name: "wideTop3", rects: [[1, 61, 1, 7], [1, 21, 7, 13], [21, 41, 7, 13], [41, 61, 7, 13]] }
+      ],
+      5: [
+        { name: "hero2x2", rects: [[1, 31, 1, 13], [31, 46, 1, 7], [46, 61, 1, 7], [31, 46, 7, 13], [46, 61, 7, 13]] },
+        { name: "top2Bot3", rects: [[1, 31, 1, 7], [31, 61, 1, 7], [1, 21, 7, 13], [21, 41, 7, 13], [41, 61, 7, 13]] },
+        { name: "top3Bot2", rects: [[1, 21, 1, 7], [21, 41, 1, 7], [41, 61, 1, 7], [1, 31, 7, 13], [31, 61, 7, 13]] }
+      ],
+      6: [
+        { name: "grid3x2", rects: [[1, 21, 1, 7], [21, 41, 1, 7], [41, 61, 1, 7], [1, 21, 7, 13], [21, 41, 7, 13], [41, 61, 7, 13]] },
+        { name: "hero5Mosaic", rects: [[1, 31, 1, 13], [31, 61, 1, 5], [31, 46, 5, 9], [46, 61, 5, 9], [31, 46, 9, 13], [46, 61, 9, 13]] },
+        { name: "top2Bot4", rects: [[1, 31, 1, 8], [31, 61, 1, 8], [1, 16, 8, 13], [16, 31, 8, 13], [31, 46, 8, 13], [46, 61, 8, 13]] }
+      ],
+      7: [
+        { name: "hero6Grid", rects: [[1, 31, 1, 13], [31, 46, 1, 5], [46, 61, 1, 5], [31, 46, 5, 9], [46, 61, 5, 9], [31, 46, 9, 13], [46, 61, 9, 13]] },
+        { name: "top3Bot4", rects: [[1, 21, 1, 7], [21, 41, 1, 7], [41, 61, 1, 7], [1, 16, 7, 13], [16, 31, 7, 13], [31, 46, 7, 13], [46, 61, 7, 13]] },
+        { name: "center6", rects: [[21, 41, 1, 13], [1, 21, 1, 5], [41, 61, 1, 5], [1, 21, 5, 9], [41, 61, 5, 9], [1, 21, 9, 13], [41, 61, 9, 13]] }
+      ],
+      8: [
+        { name: "grid4x2", rects: [[1, 16, 1, 7], [16, 31, 1, 7], [31, 46, 1, 7], [46, 61, 1, 7], [1, 16, 7, 13], [16, 31, 7, 13], [31, 46, 7, 13], [46, 61, 7, 13]] },
+        { name: "twoHero6Bot", rects: [[1, 31, 1, 8], [31, 61, 1, 8], [1, 11, 8, 13], [11, 21, 8, 13], [21, 31, 8, 13], [31, 41, 8, 13], [41, 51, 8, 13], [51, 61, 8, 13]] }
+      ],
+      9: [
+        { name: "grid3x3", rects: [[1, 21, 1, 5], [21, 41, 1, 5], [41, 61, 1, 5], [1, 21, 5, 9], [21, 41, 5, 9], [41, 61, 5, 9], [1, 21, 9, 13], [21, 41, 9, 13], [41, 61, 9, 13]] },
+        { name: "hero8Grid", rects: [[1, 21, 1, 13], [21, 31, 1, 7], [31, 41, 1, 7], [41, 51, 1, 7], [51, 61, 1, 7], [21, 31, 7, 13], [31, 41, 7, 13], [41, 51, 7, 13], [51, 61, 7, 13]] },
+        { name: "wideTop8", rects: [[1, 61, 1, 5], [1, 16, 5, 9], [16, 31, 5, 9], [31, 46, 5, 9], [46, 61, 5, 9], [1, 16, 9, 13], [16, 31, 9, 13], [31, 46, 9, 13], [46, 61, 9, 13]] }
+      ],
+      10: [
+        { name: "filmstrip5x2", rects: [[1, 13, 1, 7], [13, 25, 1, 7], [25, 37, 1, 7], [37, 49, 1, 7], [49, 61, 1, 7], [1, 13, 7, 13], [13, 25, 7, 13], [25, 37, 7, 13], [37, 49, 7, 13], [49, 61, 7, 13]] },
+        { name: "top4Bot6", rects: [[1, 16, 1, 7], [16, 31, 1, 7], [31, 46, 1, 7], [46, 61, 1, 7], [1, 11, 7, 13], [11, 21, 7, 13], [21, 31, 7, 13], [31, 41, 7, 13], [41, 51, 7, 13], [51, 61, 7, 13]] },
+        { name: "hero9Grid", rects: [[1, 25, 1, 13], [25, 37, 1, 5], [37, 49, 1, 5], [49, 61, 1, 5], [25, 37, 5, 9], [37, 49, 5, 9], [49, 61, 5, 9], [25, 37, 9, 13], [37, 49, 9, 13], [49, 61, 9, 13]] }
+      ]
+    };
+
+    const PATTERN_KEYS = ["hearts", "birthday", "balloons", "sparkles", "floral", "gifts", "rings", "dots"];
+
+    const PATTERN_SCALES = {
+      sm: { tilePx: 20, svgSize: 20 },
+      md: { tilePx: 30, svgSize: 30 },
+      lg: { tilePx: 42, svgSize: 42 }
+    };
+
+    function buildPatternDataUri(patternKey, hexColor, scaleKey = "md") {
+      const safeColor = /^#[0-9a-fA-F]{3,8}$/.test(hexColor) ? hexColor : "#ec4899";
+      const { svgSize } = PATTERN_SCALES[scaleKey] || PATTERN_SCALES.md;
+      let innerSvg = "";
+
+      switch (patternKey) {
+        case "hearts":
+          innerSvg = `<path d="M15 24.5 C15 24.5 5 18.2 5 11.5 C5 8.2 7.6 5.8 10.6 5.8 C12.6 5.8 14.2 6.9 15 8.5 C15.8 6.9 17.4 5.8 19.4 5.8 C22.4 5.8 25 8.2 25 11.5 C25 18.2 15 24.5 15 24.5 Z" fill="${safeColor}"/>`;
+          break;
+        case "birthday":
+          innerSvg = `
+            <rect x="9" y="14" width="12" height="10" rx="2" fill="${safeColor}" opacity="0.85"/>
+            <path d="M9 18 Q12 16 15 18 Q18 20 21 18" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="15" y1="8" x2="15" y2="14" stroke="${safeColor}" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="15" cy="6" r="2.2" fill="${safeColor}"/>
+          `;
+          break;
+        case "balloons":
+          innerSvg = `
+            <ellipse cx="12" cy="12" rx="5" ry="6.5" fill="${safeColor}"/>
+            <path d="M12 18.5 Q10.5 22 12.5 25" fill="none" stroke="${safeColor}" stroke-width="1.3"/>
+            <circle cx="21" cy="15" r="3.6" fill="${safeColor}" opacity="0.72"/>
+            <line x1="21" y1="18.6" x2="21" y2="25" stroke="${safeColor}" stroke-width="1.1"/>
+          `;
+          break;
+        case "sparkles":
+          innerSvg = `
+            <path d="M15 4 L17.3 12.7 L26 15 L17.3 17.3 L15 26 L12.7 17.3 L4 15 L12.7 12.7 Z" fill="${safeColor}"/>
+            <circle cx="24" cy="6" r="1.6" fill="${safeColor}" opacity="0.7"/>
+          `;
+          break;
+        case "floral":
+          innerSvg = `
+            <circle cx="15" cy="9.5" r="3.6" fill="${safeColor}" opacity="0.82"/>
+            <circle cx="20.2" cy="13.3" r="3.6" fill="${safeColor}" opacity="0.82"/>
+            <circle cx="18.2" cy="19.5" r="3.6" fill="${safeColor}" opacity="0.82"/>
+            <circle cx="11.8" cy="19.5" r="3.6" fill="${safeColor}" opacity="0.82"/>
+            <circle cx="9.8" cy="13.3" r="3.6" fill="${safeColor}" opacity="0.82"/>
+            <circle cx="15" cy="15" r="2.8" fill="#ffffff"/>
+          `;
+          break;
+        case "gifts":
+          innerSvg = `
+            <rect x="7" y="13" width="16" height="12" rx="1.8" fill="${safeColor}" opacity="0.85"/>
+            <rect x="6" y="10" width="18" height="4" rx="1.2" fill="${safeColor}"/>
+            <line x1="15" y1="10" x2="15" y2="25" stroke="#ffffff" stroke-width="2"/>
+            <path d="M15 10 C12 6 8 7 10 10 C12 10 15 10 15 10 Z" fill="none" stroke="${safeColor}" stroke-width="1.6"/>
+            <path d="M15 10 C18 6 22 7 20 10 C18 10 15 10 15 10 Z" fill="none" stroke="${safeColor}" stroke-width="1.6"/>
+          `;
+          break;
+        case "rings":
+          innerSvg = `
+            <circle cx="12.5" cy="15.5" r="5.5" fill="none" stroke="${safeColor}" stroke-width="2.1"/>
+            <circle cx="17.5" cy="15.5" r="5.5" fill="none" stroke="${safeColor}" stroke-width="2.1" opacity="0.75"/>
+          `;
+          break;
+        case "dots":
+        default:
+          innerSvg = `
+            <circle cx="8" cy="9" r="2.4" fill="${safeColor}"/>
+            <circle cx="22" cy="10" r="1.8" fill="${safeColor}" opacity="0.75"/>
+            <circle cx="15" cy="17" r="2.6" fill="${safeColor}" opacity="0.85"/>
+            <circle cx="9" cy="23" r="1.7" fill="${safeColor}" opacity="0.65"/>
+            <circle cx="22" cy="22" r="2.2" fill="${safeColor}"/>
+          `;
+          break;
+      }
+
+      const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgSize}" height="${svgSize}" viewBox="0 0 30 30">${innerSvg}</svg>`;
+      return `url("data:image/svg+xml,${encodeURIComponent(rawSvg)}")`;
+    }
+
+    function buildThemedIllustrationUri(themeKey, index = 0) {
+      const palettes = {
+        dogs: ["#fde68a", "#f59e0b", "#78350f", "#d97706"],
+        cats: ["#fbcfe8", "#ec4899", "#831843", "#f472b6"],
+        pets: ["#fed7aa", "#ea580c", "#7c2d12", "#fb923c"],
+        nature: ["#bbf7d0", "#16a34a", "#14532d", "#4ade80"],
+        nightLights: ["#c7d2fe", "#4f46e5", "#1e1b4b", "#facc15"],
+        cityViews: ["#bae6fd", "#0284c7", "#0c4a6e", "#38bdf8"],
+        mountains: ["#ddd6fe", "#7c3aed", "#3b0764", "#a78bfa"],
+        ocean: ["#a5f3fc", "#0891b2", "#164e63", "#22d3ee"],
+        botanicals: ["#d9f99d", "#65a30d", "#365314", "#a3e635"],
+        wildlife: ["#fde047", "#ca8a04", "#422006", "#eab308"],
+        architecture: ["#e2e8f0", "#475569", "#0f172a", "#94a3b8"],
+        seasons: ["#fecdd3", "#e11d48", "#4c0519", "#fb7185"]
+      };
+      const [sky, hill, accent, sun] = palettes[themeKey] || palettes.nature;
+      const shift = (index % 5) * 28;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${sky}"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="900" fill="url(#g${index})"/>
+          <circle cx="${260 + shift * 2}" cy="210" r="85" fill="${sun}" opacity="0.85"/>
+          <path d="M0 610 Q320 430 640 590 T1200 540 L1200 900 L0 900 Z" fill="${hill}" opacity="0.85"/>
+          <path d="M0 700 Q410 560 820 710 T1200 660 L1200 900 L0 900 Z" fill="${accent}"/>
+          <text x="60" y="835" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#ffffff" opacity="0.9">${themeKey.toUpperCase()} · #${index + 1}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
+    }
+
+    const DEFAULT_DRAWING_URI = buildThemedIllustrationUri("nature", 0);
+
+    const PHOTO_THEMES = [
+      { id: "dogs", labels: { en: "Dogs", pl: "Psy", tr: "Köpekler" }, ids: ["1025", "169", "237", "582", "837", "1062", "433", "599", "659", "718"] },
+      { id: "cats", labels: { en: "Cats", pl: "Koty", tr: "Kediler" }, ids: ["127", "219", "40", "577", "611", "777", "823", "910", "976", "1074"] },
+      { id: "pets", labels: { en: "Pets", pl: "Zwierzęta domowe", tr: "Evcil Hayvanlar" }, ids: ["1025", "237", "169", "219", "582", "837", "40", "577", "659", "718"] },
+      { id: "nature", labels: { en: "Nature", pl: "Natura", tr: "Doğa" }, ids: ["1015", "1016", "1018", "1019", "1020", "1039", "1043", "1044", "1050", "1051"] },
+      { id: "nightLights", labels: { en: "Night Lights", pl: "Światła nocy", tr: "Gece Işıkları" }, ids: ["1022", "1026", "1029", "1031", "1032", "1033", "1037", "1041", "1042", "1045"] },
+      { id: "cityViews", labels: { en: "City Views", pl: "Widoki miast", tr: "Şehir Manzaraları" }, ids: ["1031", "1033", "1038", "1040", "1048", "1060", "1063", "1064", "1065", "1066"] },
+      { id: "mountains", labels: { en: "Mountains", pl: "Góry", tr: "Dağlar" }, ids: ["1018", "1036", "1039", "1043", "1053", "1054", "1055", "1056", "1057", "1058"] },
+      { id: "ocean", labels: { en: "Ocean & Beaches", pl: "Ocean i plaże", tr: "Okyanus ve Plajlar" }, ids: ["1011", "1015", "1051", "1061", "1067", "1068", "1069", "1070", "1071", "1072"] },
+      { id: "botanicals", labels: { en: "Botanicals", pl: "Rośliny i kwiaty", tr: "Bitkiler ve Çiçekler" }, ids: ["106", "112", "118", "126", "133", "134", "135", "136", "140", "146"] },
+      { id: "wildlife", labels: { en: "Wildlife", pl: "Dzika przyroda", tr: "Vahşi Yaşam" }, ids: ["1024", "1074", "1084", "219", "237", "582", "599", "659", "718", "837"] },
+      { id: "architecture", labels: { en: "Architecture", pl: "Architektura", tr: "Mimari" }, ids: ["1031", "1040", "1048", "1060", "1063", "1064", "1065", "1066", "1076", "1078"] },
+      { id: "seasons", labels: { en: "Seasons", pl: "Pory roku", tr: "Mevsimler" }, ids: ["1016", "1019", "1020", "1029", "1035", "1036", "1044", "1050", "1053", "1057"] }
+    ];
+
+    let currentLang = "en";
+    let currentCountry = "PL";
+    let globalThemeId = "nature";
+    let customEventsByDate = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_EVENTS));
+    let cellBgByDate = {};
+    let previewZoomMode = "fit";
+    let activeModalDateKey = null;
+    let editingEventId = null;
+    let openFramingSlot = null;
+    let draggedSwapSource = null;
+    let toastTimer = null;
+
+    let modalDraftEvent = {
+      icon: "🎂",
+      style: "pill",
+      font: "sans",
+      size: "md",
+      color: "#d97706"
+    };
+
+    let modalDraftBg = {
+      mode: "none",
+      pattern: "hearts",
+      color: "#ec4899",
+      scale: "md",
+      opacity: 25,
+      imageUrl: ""
+    };
+
+    const monthsState = Array.from({ length: 12 }, (_, mIndex) => ({
+      included: true,
+      themeId: "nature",
+      photoCount: 3,
+      layoutIndex: 0,
+      customRects: LAYOUT_PRESETS[3][0].rects.map((r) => [...r]),
+      gapMm: 4,
+      radiusMm: 3,
+      photos: Array.from({ length: 10 }, (__, slotIdx) => ({
+        id: `m${mIndex}-p${slotIdx}`,
+        src: DEFAULT_DRAWING_URI,
+        fallbackSrc: buildThemedIllustrationUri("nature", slotIdx),
+        objectUrl: null,
+        alt: `Default illustration ${slotIdx + 1}`,
+        objectPosX: 50,
+        objectPosY: 50,
+        zoom: 100,
+        isCustom: false,
+        zIndex: slotIdx + 1
+      }))
+    }));
+
+    function t(key, vars = {}) {
+      const dict = I18N[currentLang] || I18N.en;
+      const parts = key.split(".");
+      let val = dict;
+      for (const p of parts) {
+        val = val && val[p];
+      }
+      if (typeof val !== "string") {
+        let fb = I18N.en;
+        for (const p of parts) {
+          fb = fb && fb[p];
+        }
+        val = typeof fb === "string" ? fb : key;
+      }
+      return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    function getThemeObj(themeId) {
+      return PHOTO_THEMES.find((th) => th.id === themeId) || PHOTO_THEMES[3];
+    }
+
+    function getThemeLabel(themeObj) {
+      return themeObj.labels[currentLang] || themeObj.labels.en;
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove("visible");
+      }, 3200);
+    }
+
+    function formatDateKey(year, monthIndex, day) {
+      return `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function parseHumanDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const dict = I18N[currentLang] || I18N.en;
+      const dayName = dict.weekdaysFull[dateObj.getDay()];
+      const monthName = dict.months[m - 1];
+      if (currentLang === "pl") return `${dayName}, ${d} ${monthName.toLowerCase()} ${y}`;
+      if (currentLang === "tr") return `${d} ${monthName} ${y}, ${dayName}`;
+      return `${dayName}, ${monthName} ${d}, ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function hexToSoftTint(hex) {
+      const clean = (hex || "#3b82f6").replace("#", "");
+      if (clean.length !== 6) return "#dbeafe";
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const mix = (c) => Math.round(c * 0.16 + 255 * 0.84);
+      return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+    }
+
+    function buildEventBadgeElement(ev) {
+      const badge = document.createElement("div");
+      const styleKey = ev.style || "pill";
+      const fontKey = ev.font || "sans";
+      const sizeKey = ev.size || "md";
+      const color = ev.color || (ev.type === "birthday" ? "#d97706" : ev.type === "holiday" ? "#dc2626" : "#2563eb");
+
+      badge.className = `event-badge event-style-${styleKey} event-font-${fontKey} event-size-${sizeKey}`;
+      badge.style.setProperty("--ev-color", color);
+      badge.style.setProperty("--ev-bg", hexToSoftTint(color));
+      badge.style.setProperty("--ev-text", color);
+
+      if (ev.icon) {
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "event-icon-span";
+        iconSpan.textContent = ev.icon;
+        badge.appendChild(iconSpan);
+      }
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "event-text-span";
+      textSpan.textContent = ev.title;
+      badge.appendChild(textSpan);
+
+      return badge;
+    }
+
+    function applyCellBackgroundToLayer(bgLayerEl, cellEl, bgCfg) {
+      if (!bgLayerEl) return;
+      bgLayerEl.className = "day-bg-layer";
+      bgLayerEl.style.backgroundImage = "none";
+      bgLayerEl.style.backgroundSize = "";
+      bgLayerEl.style.opacity = "0";
+      if (cellEl) cellEl.classList.remove("has-high-opacity-bg");
+
+      if (!bgCfg || bgCfg.mode === "none") return;
+
+      const opacityVal = Math.max(0.05, Math.min(1, (Number(bgCfg.opacity) || 25) / 100));
+      bgLayerEl.style.opacity = String(opacityVal);
+
+      if (bgCfg.mode === "pattern") {
+        const scaleKey = bgCfg.scale || "md";
+        const pColor = bgCfg.color || "#ec4899";
+        const pKey = bgCfg.pattern || "hearts";
+        const tilePx = (PATTERN_SCALES[scaleKey] || PATTERN_SCALES.md).tilePx;
+        bgLayerEl.style.backgroundImage = buildPatternDataUri(pKey, pColor, scaleKey);
+        bgLayerEl.style.backgroundSize = `${tilePx}px ${tilePx}px`;
+      } else if (bgCfg.mode === "image" && bgCfg.imageUrl) {
+        bgLayerEl.classList.add("bg-image-mode");
+        bgLayerEl.style.backgroundImage = `url("${bgCfg.imageUrl}")`;
+      }
+
+      if (cellEl && opacityVal >= 0.45) {
+        cellEl.classList.add("has-high-opacity-bg");
+      }
+    }
+
+    function getEventsForDateKey(dateKey) {
+      const list = [];
+      const countryMap = COUNTRY_HOLIDAYS_2027[currentCountry] || {};
+      if (countryMap[dateKey]) {
+        const hTitle = countryMap[dateKey][currentLang] || countryMap[dateKey].en;
+        list.push({
+          id: `builtin-${currentCountry}-${dateKey}`,
+          title: hTitle,
+          type: "holiday",
+          icon: "",
+          style: "pill",
+          font: "sans",
+          size: "md",
+          color: "#dc2626",
+          isBuiltin: true
+        });
+      }
+      const customList = customEventsByDate[dateKey] || [];
+      customList.forEach((ev) => {
+        list.push({
+          ...ev,
+          icon: ev.icon || "",
+          style: ev.style || "pill",
+          font: ev.font || "sans",
+          size: ev.size || "md",
+          color: ev.color || (ev.type === "birthday" ? "#d97706" : ev.type === "holiday" ? "#dc2626" : "#2563eb"),
+          isBuiltin: false
+        });
+      });
+      return list;
+    }
+
+    function buildLayoutThumbnailSvg(rects) {
+      const svgW = 54;
+      const svgH = 24;
+      const shapes = rects
+        .map(([c1, c2, r1, r2]) => {
+          const x = ((c1 - 1) / 60) * svgW + 0.7;
+          const w = Math.max(1.5, ((c2 - c1) / 60) * svgW - 1.4);
+          const y = ((r1 - 1) / 12) * svgH + 0.7;
+          const h = Math.max(1.5, ((r2 - r1) / 12) * svgH - 1.4);
+          return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="1.2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.9" />`;
+        })
+        .join("");
+      return `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" aria-hidden="true">${shapes}</svg>`;
+    }
+
+    function getActiveRectsForMonth(monthIndex) {
+      const state = monthsState[monthIndex];
+      const count = state.photoCount;
+
+      if (state.layoutIndex === "custom") {
+        while (state.customRects.length < count) {
+          const idx = state.customRects.length;
+          const colStart = 1 + ((idx * 6) % 42);
+          const rowStart = 1 + ((idx * 2) % 8);
+          state.customRects.push([colStart, colStart + 18, rowStart, rowStart + 4]);
+        }
+        return state.customRects.slice(0, count);
+      }
+
+      const presets = LAYOUT_PRESETS[count] || LAYOUT_PRESETS[1];
+      const safeIdx = Math.min(Number(state.layoutIndex) || 0, presets.length - 1);
+      return presets[safeIdx].rects;
+    }
+
+    function renderStudioHeader() {
+      document.title = t("appTitle");
+      document.documentElement.lang = currentLang;
+
+      const header = document.getElementById("studioHeader");
+      if (!header) return;
+
+      const shortMonths = I18N[currentLang].monthsShort;
+      const jumpPillsHtml = shortMonths
+        .map(
+          (shortName, mIndex) =>
+            `<button type="button" class="jump-pill ${mIndex === 0 ? "active" : ""}" id="jump-pill-${mIndex}" title="${escapeHtml(I18N[currentLang].months[mIndex])} ${YEAR}">${escapeHtml(shortName)}</button>`
+        )
+        .join("");
+
+      const themeOptionsHtml = PHOTO_THEMES.map(
+        (th) => `<option value="${th.id}" ${globalThemeId === th.id ? "selected" : ""}>${escapeHtml(getThemeLabel(th))}</option>`
+      ).join("");
+
+      header.innerHTML = `
+        <div class="studio-bar-inner">
+          <div class="studio-group">
+            <div class="studio-brand">
+              <span>${escapeHtml(t("appTitle"))}</span>
+              <span class="studio-spec-pill">${escapeHtml(t("a3Badge"))}</span>
+            </div>
+
+            <nav class="month-jump-pills" id="monthJumpPills" aria-label="Jump to month">
+              ${jumpPillsHtml}
+            </nav>
+          </div>
+
+          <div class="studio-group">
+            <div class="studio-group">
+              <span class="studio-label">${escapeHtml(t("langLabel"))}</span>
+              <div class="segmented-dark" role="group" aria-label="Language">
+                <button type="button" class="seg-dark-btn ${currentLang === "en" ? "active" : ""}" data-lang="en">EN</button>
+                <button type="button" class="seg-dark-btn ${currentLang === "pl" ? "active" : ""}" data-lang="pl">PL</button>
+                <button type="button" class="seg-dark-btn ${currentLang === "tr" ? "active" : ""}" data-lang="tr">TR</button>
+              </div>
+            </div>
+
+            <div class="studio-group">
+              <span class="studio-label">${escapeHtml(t("countryLabel"))}</span>
+              <div class="segmented-dark" role="group" aria-label="Holiday country">
+                <button type="button" class="seg-dark-btn ${currentCountry === "PL" ? "active" : ""}" data-country="PL">🇵🇱 ${escapeHtml(t("countryPL"))}</button>
+                <button type="button" class="seg-dark-btn ${currentCountry === "TR" ? "active" : ""}" data-country="TR">🇹🇷 ${escapeHtml(t("countryTR"))}</button>
+              </div>
+            </div>
+
+            <div class="segmented-dark" role="group" aria-label="Preview zoom">
+              <button type="button" class="seg-dark-btn ${previewZoomMode === "fit" ? "active" : ""}" data-zoom="fit">${escapeHtml(t("fitBtn"))}</button>
+              <button type="button" class="seg-dark-btn ${previewZoomMode === "0.55" ? "active" : ""}" data-zoom="0.55">55%</button>
+              <button type="button" class="seg-dark-btn ${previewZoomMode === "0.75" ? "active" : ""}" data-zoom="0.75">75%</button>
+              <button type="button" class="seg-dark-btn ${previewZoomMode === "1" ? "active" : ""}" data-zoom="1">100%</button>
+            </div>
+
+            <button type="button" id="btnSelectAll" class="studio-btn">${escapeHtml(t("selectAll"))}</button>
+            <button type="button" id="btnSelectNone" class="studio-btn">${escapeHtml(t("selectNone"))}</button>
+
+            <span class="export-counter" id="exportCounter">
+              ${escapeHtml(t("pagesSelected", { n: 12 }))}
+            </span>
+
+            <button type="button" id="btnExportPdf" class="btn-export-pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              ${escapeHtml(t("exportPdf"))}
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-bar-secondary">
+          <div class="studio-bar-inner" style="padding-top:6px;padding-bottom:6px;">
+            <div class="studio-group">
+              <span class="studio-label">${escapeHtml(t("globalThemeLabel"))}</span>
+              <select id="globalThemeSelect" class="studio-select" aria-label="Global photo theme">
+                ${themeOptionsHtml}
+              </select>
+              <button type="button" id="btnFillAllMonths" class="studio-btn accent-teal">
+                ${escapeHtml(t("fillAllMonths"))}
+              </button>
+              <button type="button" id="btnResetAllArt" class="studio-btn">
+                ${escapeHtml(t("resetAllArt"))}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      header.querySelectorAll(".jump-pill").forEach((btn, mIndex) => {
+        btn.addEventListener("click", () => {
+          header.querySelectorAll(".jump-pill").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(`month-unit-${mIndex}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      header.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLang = btn.dataset.lang;
+          renderStudioHeader();
+          updateModalStaticTranslations();
+          for (let m = 0; m < 12; m++) {
+            renderMonthControlBar(m);
+            renderMonthPhotos(m);
+            renderMonthCalendar(m);
+          }
+          updateExportSelectionState();
+          updateAllScales();
+        });
+      });
+
+      header.querySelectorAll("[data-country]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentCountry = btn.dataset.country;
+          renderStudioHeader();
+          for (let m = 0; m < 12; m++) {
+            renderMonthCalendar(m);
+          }
+          updateExportSelectionState();
+          const cName = currentCountry === "PL" ? t("countryPL") : t("countryTR");
+          showToast(t("toasts.countrySwitched", { country: cName }));
+        });
+      });
+
+      header.querySelectorAll("[data-zoom]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          previewZoomMode = btn.dataset.zoom;
+          if (previewZoomMode === "fit") {
+            document.body.classList.add("fit-mode");
+          } else {
+            document.body.classList.remove("fit-mode");
+          }
+          renderStudioHeader();
+          updateExportSelectionState();
+          updateAllScales();
+        });
+      });
+
+      document.getElementById("btnSelectAll").addEventListener("click", () => {
+        monthsState.forEach((m) => (m.included = true));
+        updateExportSelectionState();
+        showToast(t("toasts.allSelected"));
+      });
+
+      document.getElementById("btnSelectNone").addEventListener("click", () => {
+        monthsState.forEach((m) => (m.included = false));
+        updateExportSelectionState();
+        showToast(t("toasts.noneSelected"));
+      });
+
+      document.getElementById("btnExportPdf").addEventListener("click", () => {
+        const selected = updateExportSelectionState();
+        if (selected === 0) {
+          showToast(t("toasts.selectAtLeastOne"));
+          return;
+        }
+        openFramingSlot = null;
+        document.querySelectorAll(".framing-popover.open").forEach((el) => el.classList.remove("open"));
+        window.print();
+      });
+
+      document.getElementById("globalThemeSelect").addEventListener("change", (e) => {
+        globalThemeId = e.target.value;
+      });
+
+      document.getElementById("btnFillAllMonths").addEventListener("click", () => {
+        const chosenTheme = document.getElementById("globalThemeSelect").value || globalThemeId;
+        globalThemeId = chosenTheme;
+        fillAllMonthsWithTheme(chosenTheme);
+      });
+
+      document.getElementById("btnResetAllArt").addEventListener("click", () => {
+        resetAllMonthsToDefaultArt();
+      });
+    }
+
+    function applyThemeToMonth(monthIndex, themeId, staggerOffset = 0) {
+      const state = monthsState[monthIndex];
+      const themeObj = getThemeObj(themeId);
+      state.themeId = themeObj.id;
+
+      for (let slotIdx = 0; slotIdx < 10; slotIdx++) {
+        const photo = state.photos[slotIdx];
+        if (photo.objectUrl) {
+          URL.revokeObjectURL(photo.objectUrl);
+          photo.objectUrl = null;
+        }
+        const poolIdx = (staggerOffset + slotIdx) % themeObj.ids.length;
+        const picId = themeObj.ids[poolIdx];
+        const fallbackUri = buildThemedIllustrationUri(themeObj.id, poolIdx);
+        photo.src = `https://picsum.photos/id/${picId}/1200/1000`;
+        photo.fallbackSrc = fallbackUri;
+        photo.alt = `${getThemeLabel(themeObj)} #${poolIdx + 1}`;
+        photo.objectPosX = 50;
+        photo.objectPosY = 50;
+        photo.zoom = 100;
+        photo.isCustom = false;
+      }
+
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+    }
+
+    function fillAllMonthsWithTheme(themeId) {
+      const themeObj = getThemeObj(themeId);
+      for (let m = 0; m < 12; m++) {
+        applyThemeToMonth(m, themeObj.id, m);
+      }
+      showToast(t("toasts.filledAllTheme", { theme: getThemeLabel(themeObj) }));
+    }
+
+    function resetMonthToDefaultArt(monthIndex) {
+      const state = monthsState[monthIndex];
+      for (let slotIdx = 0; slotIdx < 10; slotIdx++) {
+        const photo = state.photos[slotIdx];
+        if (photo.objectUrl) {
+          URL.revokeObjectURL(photo.objectUrl);
+          photo.objectUrl = null;
+        }
+        photo.src = DEFAULT_DRAWING_URI;
+        photo.fallbackSrc = DEFAULT_DRAWING_URI;
+        photo.alt = `${t("defaultDrawing")} #${slotIdx + 1}`;
+        photo.objectPosX = 50;
+        photo.objectPosY = 50;
+        photo.zoom = 100;
+        photo.isCustom = false;
+      }
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+    }
+
+    function resetAllMonthsToDefaultArt() {
+      for (let m = 0; m < 12; m++) {
+        resetMonthToDefaultArt(m);
+      }
+      showToast(t("toasts.resetAllArt"));
+    }
+
+    function renderAllMonths() {
+      const workspace = document.getElementById("studioWorkspace");
+      workspace.innerHTML = "";
+
+      for (let m = 0; m < 12; m++) {
+        const unit = createMonthUnitElement(m);
+        workspace.appendChild(unit);
+        renderMonthControlBar(m);
+        renderMonthPhotos(m);
+        renderMonthCalendar(m);
+      }
+
+      updateExportSelectionState();
+      updateAllScales();
+    }
+
+    function createMonthUnitElement(monthIndex) {
+      const monthUpper = I18N[currentLang].monthsUpper[monthIndex];
+      const monthTitle = I18N[currentLang].months[monthIndex];
+
+      const unit = document.createElement("section");
+      unit.className = "month-unit";
+      unit.id = `month-unit-${monthIndex}`;
+      unit.dataset.month = String(monthIndex);
+
+      const controlBar = document.createElement("div");
+      controlBar.className = "month-control-bar no-print";
+      controlBar.id = `month-bar-${monthIndex}`;
+
+      controlBar.addEventListener("dragover", (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files")) {
+          e.preventDefault();
+          controlBar.classList.add("bar-drag-over");
+        }
+      });
+
+      controlBar.addEventListener("dragleave", (e) => {
+        if (!controlBar.contains(e.relatedTarget)) {
+          controlBar.classList.remove("bar-drag-over");
+        }
+      });
+
+      controlBar.addEventListener("drop", (e) => {
+        controlBar.classList.remove("bar-drag-over");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          e.preventDefault();
+          handleMultiUploadForMonth(monthIndex, e.dataTransfer.files);
+        }
+      });
+
+      const scaleWrapper = document.createElement("div");
+      scaleWrapper.className = "scale-wrapper";
+      scaleWrapper.id = `scale-wrapper-${monthIndex}`;
+
+      const a3Page = document.createElement("article");
+      a3Page.className = "a3-page";
+      a3Page.id = `a3-page-${monthIndex}`;
+      a3Page.setAttribute("aria-label", `${monthTitle} ${YEAR} A3 Calendar Page`);
+
+      a3Page.innerHTML = `
+        <div class="photo-stage" id="photo-stage-${monthIndex}"></div>
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <div class="month-title">${escapeHtml(monthUpper)}</div>
+            <div class="year-title">${YEAR}</div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid-${monthIndex}"></div>
+        </div>
+      `;
+
+      scaleWrapper.appendChild(a3Page);
+      unit.appendChild(controlBar);
+      unit.appendChild(scaleWrapper);
+      return unit;
+    }
+
+    function renderMonthControlBar(monthIndex) {
+      const bar = document.getElementById(`month-bar-${monthIndex}`);
+      if (!bar) return;
+
+      const state = monthsState[monthIndex];
+      const monthNumStr = String(monthIndex + 1).padStart(2, "0");
+      const monthUpper = I18N[currentLang].monthsUpper[monthIndex];
+      const monthTitle = I18N[currentLang].months[monthIndex];
+      const presets = LAYOUT_PRESETS[state.photoCount] || LAYOUT_PRESETS[1];
+      const isCustom = state.layoutIndex === "custom";
+
+      const countPillsHtml = Array.from({ length: 10 }, (_, idx) => {
+        const num = idx + 1;
+        return `<button type="button" class="count-pill ${state.photoCount === num ? "active" : ""}" data-count="${num}">${num}</button>`;
+      }).join("");
+
+      const themeSelectHtml = PHOTO_THEMES.map(
+        (th) => `<option value="${th.id}" ${state.themeId === th.id ? "selected" : ""}>${escapeHtml(getThemeLabel(th))}</option>`
+      ).join("");
+
+      const presetButtonsHtml = presets
+        .map((preset, pIdx) => {
+          const isActive = !isCustom && Number(state.layoutIndex) === pIdx;
+          const pLabel = t(`presetNames.${preset.name}`);
+          return `
+            <button type="button" class="preset-btn ${isActive ? "active" : ""}" data-preset-idx="${pIdx}" title="${escapeHtml(pLabel)}">
+              ${buildLayoutThumbnailSvg(preset.rects)}
+              <span class="preset-btn-name">${escapeHtml(pLabel)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const gapChipsHtml = [0, 2, 4, 7]
+        .map(
+          (g) => `<button type="button" class="style-chip ${state.gapMm === g ? "active" : ""}" data-gap="${g}">${g}mm</button>`
+        )
+        .join("");
+
+      const cornerChipsHtml = [
+        { label: t("cornerSharp"), val: 0 },
+        { label: t("cornerSoft"), val: 3 },
+        { label: t("cornerRound"), val: 6 }
+      ]
+        .map(
+          (c) => `<button type="button" class="style-chip ${state.radiusMm === c.val ? "active" : ""}" data-radius="${c.val}">${escapeHtml(c.label)}</button>`
+        )
+        .join("");
+
+      bar.innerHTML = `
+        <div class="control-row">
+          <div class="control-cluster">
+            <span class="month-index-tag">${monthNumStr} · ${escapeHtml(monthUpper)} ${YEAR}</span>
+            <label class="include-checkbox-label">
+              <input type="checkbox" class="chk-include-month" ${state.included ? "checked" : ""} />
+              <span>${escapeHtml(t("includeInPdf"))}</span>
+            </label>
+            <span class="excluded-pill">${escapeHtml(t("excludedBadge"))}</span>
+          </div>
+
+          <div class="control-cluster">
+            <div class="month-theme-box">
+              <select class="month-theme-select" aria-label="Theme for ${monthTitle}">
+                ${themeSelectHtml}
+              </select>
+              <button type="button" class="btn-month-mini primary btn-fill-month">${escapeHtml(t("fillMonth"))}</button>
+              <button type="button" class="btn-month-mini btn-default-month">${escapeHtml(t("defaultDrawing"))}</button>
+            </div>
+
+            <div class="count-selector-box" role="group" aria-label="Number of photos for ${monthTitle}">
+              <span class="count-label">${escapeHtml(t("photosLabel"))}</span>
+              <button type="button" class="btn-step btn-dec-count" ${state.photoCount <= 1 ? "disabled" : ""}>−</button>
+              <div class="count-pills-group">${countPillsHtml}</div>
+              <button type="button" class="btn-step btn-inc-count" ${state.photoCount >= 10 ? "disabled" : ""}>+</button>
+            </div>
+
+            <button type="button" class="btn-upload-month">${escapeHtml(t("uploadPhotos"))}</button>
+            <input type="file" class="input-upload-month" accept="image/*" multiple style="display:none;" />
+          </div>
+        </div>
+
+        <div class="control-row control-row-secondary">
+          <div class="preset-strip">
+            <span class="preset-strip-label">${escapeHtml(t("layoutLabel"))}</span>
+            ${presetButtonsHtml}
+            <button type="button" class="btn-custom-arrange ${isCustom ? "active" : ""}">${escapeHtml(t("customArrange"))}</button>
+          </div>
+
+          <div class="control-cluster">
+            <div class="style-mini-group">
+              <span class="style-mini-label">${escapeHtml(t("gapLabel"))}</span>
+              ${gapChipsHtml}
+            </div>
+
+            <div class="style-mini-group">
+              <span class="style-mini-label">${escapeHtml(t("cornersLabel"))}</span>
+              ${cornerChipsHtml}
+            </div>
+
+            <button type="button" class="btn-apply-style-all">${escapeHtml(t("applyStyleAll"))}</button>
+          </div>
+        </div>
+      `;
+
+      bar.querySelector(".chk-include-month").addEventListener("change", (e) => {
+        monthsState[monthIndex].included = e.target.checked;
+        updateExportSelectionState();
+      });
+
+      const themeSel = bar.querySelector(".month-theme-select");
+      themeSel.addEventListener("change", (e) => {
+        monthsState[monthIndex].themeId = e.target.value;
+      });
+
+      bar.querySelector(".btn-fill-month").addEventListener("click", () => {
+        const chosenId = themeSel.value;
+        applyThemeToMonth(monthIndex, chosenId, monthIndex * 2);
+        const thObj = getThemeObj(chosenId);
+        showToast(t("toasts.filledMonthTheme", { month: monthTitle, theme: getThemeLabel(thObj) }));
+      });
+
+      bar.querySelector(".btn-default-month").addEventListener("click", () => {
+        resetMonthToDefaultArt(monthIndex);
+        showToast(t("toasts.resetMonthArt", { month: monthTitle }));
+      });
+
+      bar.querySelector(".btn-dec-count").addEventListener("click", () => {
+        setMonthPhotoCount(monthIndex, monthsState[monthIndex].photoCount - 1);
+      });
+
+      bar.querySelector(".btn-inc-count").addEventListener("click", () => {
+        setMonthPhotoCount(monthIndex, monthsState[monthIndex].photoCount + 1);
+      });
+
+      bar.querySelectorAll(".count-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          setMonthPhotoCount(monthIndex, Number(pill.dataset.count));
+        });
+      });
+
+      const fileInput = bar.querySelector(".input-upload-month");
+      bar.querySelector(".btn-upload-month").addEventListener("click", () => {
+        fileInput.value = "";
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleMultiUploadForMonth(monthIndex, e.target.files);
+        }
+      });
+
+      bar.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pIdx = Number(btn.dataset.presetIdx);
+          monthsState[monthIndex].layoutIndex = pIdx;
+          monthsState[monthIndex].customRects = LAYOUT_PRESETS[monthsState[monthIndex].photoCount][pIdx].rects.map(
+            (r) => [...r]
+          );
+          renderMonthControlBar(monthIndex);
+          renderMonthPhotos(monthIndex);
+        });
+      });
+
+      bar.querySelector(".btn-custom-arrange").addEventListener("click", () => {
+        const st = monthsState[monthIndex];
+        if (st.layoutIndex === "custom") {
+          st.layoutIndex = 0;
+        } else {
+          st.customRects = getActiveRectsForMonth(monthIndex).map((r) => [...r]);
+          st.layoutIndex = "custom";
+          showToast(t("toasts.customArrangeOn"));
+        }
+        renderMonthControlBar(monthIndex);
+        renderMonthPhotos(monthIndex);
+      });
+
+      bar.querySelectorAll(".style-chip[data-gap]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          monthsState[monthIndex].gapMm = Number(chip.dataset.gap);
+          renderMonthControlBar(monthIndex);
+          applyMonthStageStyleVars(monthIndex);
+        });
+      });
+
+      bar.querySelectorAll(".style-chip[data-radius]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          monthsState[monthIndex].radiusMm = Number(chip.dataset.radius);
+          renderMonthControlBar(monthIndex);
+          applyMonthStageStyleVars(monthIndex);
+        });
+      });
+
+      bar.querySelector(".btn-apply-style-all").addEventListener("click", () => {
+        const { gapMm, radiusMm } = monthsState[monthIndex];
+        for (let m = 0; m < 12; m++) {
+          monthsState[m].gapMm = gapMm;
+          monthsState[m].radiusMm = radiusMm;
+          renderMonthControlBar(m);
+          applyMonthStageStyleVars(m);
+        }
+        showToast(t("toasts.appliedStyleAll", { gap: gapMm, radius: radiusMm }));
+      });
+    }
+
+    function setMonthPhotoCount(monthIndex, newCount) {
+      const clamped = Math.max(1, Math.min(10, newCount));
+      const state = monthsState[monthIndex];
+      if (state.photoCount === clamped) return;
+
+      state.photoCount = clamped;
+      if (state.layoutIndex !== "custom") {
+        state.layoutIndex = 0;
+      }
+
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+    }
+
+    function applyMonthStageStyleVars(monthIndex) {
+      const stage = document.getElementById(`photo-stage-${monthIndex}`);
+      if (!stage) return;
+      const state = monthsState[monthIndex];
+      stage.style.setProperty("--photo-gap", `${state.gapMm}mm`);
+      stage.style.setProperty("--photo-radius", `${state.radiusMm}mm`);
+    }
+
+    function renderMonthPhotos(monthIndex) {
+      const container = document.getElementById(`photo-stage-${monthIndex}`);
+      if (!container) return;
+
+      const state = monthsState[monthIndex];
+      const isCustom = state.layoutIndex === "custom";
+      const rects = getActiveRectsForMonth(monthIndex);
+
+      applyMonthStageStyleVars(monthIndex);
+      container.classList.toggle("custom-arrange-active", isCustom);
+      container.innerHTML = "";
+
+      rects.forEach((rect, slotIdx) => {
+        const [c1, c2, r1, r2] = rect;
+        const photo = state.photos[slotIdx];
+
+        const slot = document.createElement("div");
+        slot.className = "photo-slot";
+        slot.dataset.month = String(monthIndex);
+        slot.dataset.slot = String(slotIdx);
+        slot.style.gridColumn = `${c1} / ${c2}`;
+        slot.style.gridRow = `${r1} / ${r2}`;
+        slot.style.zIndex = String(photo.zIndex || slotIdx + 1);
+
+        const isPopoverOpen =
+          openFramingSlot &&
+          openFramingSlot.monthIndex === monthIndex &&
+          openFramingSlot.slotIndex === slotIdx;
+        if (isPopoverOpen) slot.classList.add("popover-open");
+
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = photo.alt;
+        applyImageFramingStyles(img, photo);
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = photo.fallbackSrc || DEFAULT_DRAWING_URI;
+        };
+
+        const slotFileInput = document.createElement("input");
+        slotFileInput.type = "file";
+        slotFileInput.accept = "image/*";
+        slotFileInput.multiple = true;
+        slotFileInput.style.display = "none";
+
+        slotFileInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            handleSlotFileUpload(monthIndex, slotIdx, e.target.files);
+          }
+        });
+
+        const movePill = document.createElement("div");
+        movePill.className = "custom-move-pill no-print";
+        movePill.textContent = t("movePill", { n: slotIdx + 1 });
+
+        const handleRight = document.createElement("div");
+        handleRight.className = "resize-handle resize-handle-right no-print";
+
+        const handleBottom = document.createElement("div");
+        handleBottom.className = "resize-handle resize-handle-bottom no-print";
+
+        const handleCorner = document.createElement("div");
+        handleCorner.className = "resize-handle resize-handle-corner no-print";
+
+        if (isCustom) {
+          attachCustomGridManipulator(slot, movePill, "move", monthIndex, slotIdx);
+          attachCustomGridManipulator(slot, slot, "move", monthIndex, slotIdx);
+          attachCustomGridManipulator(slot, handleRight, "resize-r", monthIndex, slotIdx);
+          attachCustomGridManipulator(slot, handleBottom, "resize-b", monthIndex, slotIdx);
+          attachCustomGridManipulator(slot, handleCorner, "resize-rb", monthIndex, slotIdx);
+        }
+
+        const overlay = document.createElement("div");
+        overlay.className = "photo-slot-overlay no-print";
+
+        const topRow = document.createElement("div");
+        topRow.className = "overlay-top-row";
+
+        const badge = document.createElement("span");
+        badge.className = "slot-badge" + (slotIdx === 0 ? " hero-badge" : "");
+        badge.textContent = slotIdx === 0 ? t("heroBadge") : `#${slotIdx + 1}`;
+        topRow.appendChild(badge);
+
+        const topActions = document.createElement("div");
+        topActions.className = "overlay-actions-group";
+
+        if (slotIdx > 0) {
+          const btnHero = document.createElement("button");
+          btnHero.type = "button";
+          btnHero.className = "slot-action-btn";
+          btnHero.textContent = t("makeHero");
+          btnHero.addEventListener("click", (e) => {
+            e.stopPropagation();
+            swapPhotosInMonth(monthIndex, slotIdx, 0);
+            showToast(t("toasts.movedToHero", { n: slotIdx + 1 }));
+          });
+          topActions.appendChild(btnHero);
+        }
+
+        if (isCustom) {
+          const btnForward = document.createElement("button");
+          btnForward.type = "button";
+          btnForward.className = "slot-action-btn dark-btn";
+          btnForward.textContent = t("frontBtn");
+          btnForward.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const maxZ = Math.max(...state.photos.map((p) => p.zIndex || 1));
+            photo.zIndex = maxZ + 1;
+            slot.style.zIndex = String(photo.zIndex);
+          });
+
+          const btnBack = document.createElement("button");
+          btnBack.type = "button";
+          btnBack.className = "slot-action-btn dark-btn";
+          btnBack.textContent = t("backBtn");
+          btnBack.addEventListener("click", (e) => {
+            e.stopPropagation();
+            photo.zIndex = Math.max(1, (photo.zIndex || 1) - 1);
+            slot.style.zIndex = String(photo.zIndex);
+          });
+
+          topActions.appendChild(btnForward);
+          topActions.appendChild(btnBack);
+        }
+
+        if (state.photoCount > 1) {
+          const btnRemove = document.createElement("button");
+          btnRemove.type = "button";
+          btnRemove.className = "slot-action-btn danger-btn";
+          btnRemove.textContent = "×";
+          btnRemove.addEventListener("click", (e) => {
+            e.stopPropagation();
+            removePhotoSlotFromMonth(monthIndex, slotIdx);
+          });
+          topActions.appendChild(btnRemove);
+        }
+
+        topRow.appendChild(topActions);
+
+        const bottomRow = document.createElement("div");
+        bottomRow.className = "overlay-bottom-row";
+
+        const leftBottomGroup = document.createElement("div");
+        leftBottomGroup.className = "overlay-actions-group";
+
+        const btnReplace = document.createElement("button");
+        btnReplace.type = "button";
+        btnReplace.className = "slot-action-btn";
+        btnReplace.textContent = t("replaceBtn");
+        btnReplace.addEventListener("click", (e) => {
+          e.stopPropagation();
+          slotFileInput.value = "";
+          slotFileInput.click();
+        });
+
+        const btnDefaultSlot = document.createElement("button");
+        btnDefaultSlot.type = "button";
+        btnDefaultSlot.className = "slot-action-btn";
+        btnDefaultSlot.textContent = t("artBtn");
+        btnDefaultSlot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (photo.objectUrl) {
+            URL.revokeObjectURL(photo.objectUrl);
+            photo.objectUrl = null;
+          }
+          photo.src = DEFAULT_DRAWING_URI;
+          photo.fallbackSrc = DEFAULT_DRAWING_URI;
+          photo.alt = `${t("defaultDrawing")} #${slotIdx + 1}`;
+          photo.objectPosX = 50;
+          photo.objectPosY = 50;
+          photo.zoom = 100;
+          photo.isCustom = false;
+          renderMonthPhotos(monthIndex);
+        });
+
+        leftBottomGroup.appendChild(btnReplace);
+        leftBottomGroup.appendChild(btnDefaultSlot);
+
+        const btnFraming = document.createElement("button");
+        btnFraming.type = "button";
+        btnFraming.className = "slot-action-btn dark-btn";
+        btnFraming.textContent = t("framingBtn");
+        btnFraming.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (
+            openFramingSlot &&
+            openFramingSlot.monthIndex === monthIndex &&
+            openFramingSlot.slotIndex === slotIdx
+          ) {
+            openFramingSlot = null;
+          } else {
+            openFramingSlot = { monthIndex, slotIndex: slotIdx };
+          }
+          renderMonthPhotos(monthIndex);
+        });
+
+        bottomRow.appendChild(leftBottomGroup);
+        bottomRow.appendChild(btnFraming);
+
+        overlay.appendChild(topRow);
+        overlay.appendChild(bottomRow);
+
+        const popover = buildFramingPopover(monthIndex, slotIdx, photo, img, slot, isPopoverOpen);
+
+        if (!isCustom) {
+          slot.addEventListener("click", (e) => {
+            if (e.target.closest(".framing-popover") || e.target.closest("button")) return;
+            slotFileInput.value = "";
+            slotFileInput.click();
+          });
+
+          slot.draggable = true;
+          slot.addEventListener("dragstart", (e) => {
+            draggedSwapSource = { monthIndex, slotIndex: slotIdx };
+            e.dataTransfer.effectAllowed = "move";
+            try {
+              e.dataTransfer.setData("text/plain", `${monthIndex}:${slotIdx}`);
+            } catch (err) {}
+          });
+
+          slot.addEventListener("dragend", () => {
+            draggedSwapSource = null;
+            document.querySelectorAll(".photo-slot.swap-target").forEach((el) => el.classList.remove("swap-target"));
+          });
+        }
+
+        slot.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (draggedSwapSource && draggedSwapSource.monthIndex === monthIndex && draggedSwapSource.slotIndex !== slotIdx) {
+            slot.classList.add("swap-target");
+          } else if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files")) {
+            slot.classList.add("drag-over");
+          }
+        });
+
+        slot.addEventListener("dragleave", (e) => {
+          e.stopPropagation();
+          if (!slot.contains(e.relatedTarget)) {
+            slot.classList.remove("swap-target", "drag-over");
+          }
+        });
+
+        slot.addEventListener("drop", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          slot.classList.remove("swap-target", "drag-over");
+
+          if (
+            draggedSwapSource &&
+            draggedSwapSource.monthIndex === monthIndex &&
+            draggedSwapSource.slotIndex !== slotIdx
+          ) {
+            const fromIdx = draggedSwapSource.slotIndex;
+            draggedSwapSource = null;
+            swapPhotosInMonth(monthIndex, fromIdx, slotIdx);
+            showToast(t("toasts.swappedPhotos", { a: fromIdx + 1, b: slotIdx + 1 }));
+            return;
+          }
+
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleSlotFileUpload(monthIndex, slotIdx, e.dataTransfer.files);
+          }
+        });
+
+        slot.appendChild(img);
+        slot.appendChild(movePill);
+        slot.appendChild(handleRight);
+        slot.appendChild(handleBottom);
+        slot.appendChild(handleCorner);
+        slot.appendChild(overlay);
+        slot.appendChild(popover);
+        slot.appendChild(slotFileInput);
+        container.appendChild(slot);
+      });
+    }
+
+    function applyImageFramingStyles(imgEl, photo) {
+      const x = photo.objectPosX ?? 50;
+      const y = photo.objectPosY ?? 50;
+      const z = photo.zoom ?? 100;
+      imgEl.style.objectPosition = `${x}% ${y}%`;
+      imgEl.style.transformOrigin = `${x}% ${y}%`;
+      imgEl.style.transform = z > 100 ? `scale(${(z / 100).toFixed(2)})` : "none";
+    }
+
+    function buildFramingPopover(monthIndex, slotIdx, photo, imgEl, slotEl, isOpen) {
+      const pop = document.createElement("div");
+      pop.className = "framing-popover no-print" + (isOpen ? " open" : "");
+      pop.addEventListener("click", (e) => e.stopPropagation());
+      pop.addEventListener("pointerdown", (e) => e.stopPropagation());
+
+      pop.innerHTML = `
+        <div class="framing-header">
+          <span>${escapeHtml(t("framingBtn"))} · #${slotIdx + 1}</span>
+          <button type="button" class="framing-close">&times;</button>
+        </div>
+        <div class="framing-slider-row">
+          <div class="framing-slider-label">
+            <span>${escapeHtml(t("zoomLabel"))}</span>
+            <span class="val-zoom">${photo.zoom}%</span>
+          </div>
+          <input type="range" class="rng-zoom" min="100" max="200" step="2" value="${photo.zoom}" />
+        </div>
+        <div class="framing-slider-row">
+          <div class="framing-slider-label">
+            <span>${escapeHtml(t("panXLabel"))}</span>
+            <span class="val-x">${photo.objectPosX}%</span>
+          </div>
+          <input type="range" class="rng-x" min="0" max="100" step="1" value="${photo.objectPosX}" />
+        </div>
+        <div class="framing-slider-row">
+          <div class="framing-slider-label">
+            <span>${escapeHtml(t("panYLabel"))}</span>
+            <span class="val-y">${photo.objectPosY}%</span>
+          </div>
+          <input type="range" class="rng-y" min="0" max="100" step="1" value="${photo.objectPosY}" />
+        </div>
+        <div class="framing-footer-row">
+          <button type="button" class="framing-reset-btn">${escapeHtml(t("resetFraming"))}</button>
+        </div>
+      `;
+
+      const rngZoom = pop.querySelector(".rng-zoom");
+      const rngX = pop.querySelector(".rng-x");
+      const rngY = pop.querySelector(".rng-y");
+      const valZoom = pop.querySelector(".val-zoom");
+      const valX = pop.querySelector(".val-x");
+      const valY = pop.querySelector(".val-y");
+
+      const syncControls = () => {
+        valZoom.textContent = `${photo.zoom}%`;
+        valX.textContent = `${photo.objectPosX}%`;
+        valY.textContent = `${photo.objectPosY}%`;
+        rngZoom.value = String(photo.zoom);
+        rngX.value = String(photo.objectPosX);
+        rngY.value = String(photo.objectPosY);
+        applyImageFramingStyles(imgEl, photo);
+      };
+
+      rngZoom.addEventListener("input", () => {
+        photo.zoom = Number(rngZoom.value);
+        syncControls();
+      });
+
+      rngX.addEventListener("input", () => {
+        photo.objectPosX = Number(rngX.value);
+        syncControls();
+      });
+
+      rngY.addEventListener("input", () => {
+        photo.objectPosY = Number(rngY.value);
+        syncControls();
+      });
+
+      pop.querySelector(".framing-reset-btn").addEventListener("click", () => {
+        photo.zoom = 100;
+        photo.objectPosX = 50;
+        photo.objectPosY = 50;
+        syncControls();
+      });
+
+      pop.querySelector(".framing-close").addEventListener("click", () => {
+        openFramingSlot = null;
+        pop.classList.remove("open");
+        slotEl.classList.remove("popover-open");
+      });
+
+      return pop;
+    }
+
+    function attachCustomGridManipulator(slotEl, triggerEl, mode, monthIndex, slotIdx) {
+      triggerEl.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest("button") || e.target.closest(".framing-popover")) return;
+        if (mode === "move" && e.target.closest(".resize-handle")) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const stageEl = document.getElementById(`photo-stage-${monthIndex}`);
+        if (!stageEl) return;
+
+        const containerRect = stageEl.getBoundingClientRect();
+        if (!containerRect.width || !containerRect.height) return;
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const [origC1, origC2, origR1, origR2] = monthsState[monthIndex].customRects[slotIdx];
+        const origW = origC2 - origC1;
+        const origH = origR2 - origR1;
+
+        slotEl.classList.add("is-manipulating");
+
+        const readout = document.createElement("div");
+        readout.className = "snap-readout-badge no-print";
+        readout.textContent = `C${origC1}-${origC2} · R${origR1}-${origR2}`;
+        slotEl.appendChild(readout);
+
+        const onPointerMove = (moveEvent) => {
+          const dx = moveEvent.clientX - startX;
+          const dy = moveEvent.clientY - startY;
+          const dCols = Math.round((dx / containerRect.width) * 60);
+          const dRows = Math.round((dy / containerRect.height) * 12);
+
+          let c1 = origC1;
+          let c2 = origC2;
+          let r1 = origR1;
+          let r2 = origR2;
+
+          if (mode === "move") {
+            c1 = Math.max(1, Math.min(61 - origW, origC1 + dCols));
+            c2 = c1 + origW;
+            r1 = Math.max(1, Math.min(13 - origH, origR1 + dRows));
+            r2 = r1 + origH;
+          } else if (mode === "resize-r") {
+            c2 = Math.max(origC1 + 6, Math.min(61, origC2 + dCols));
+          } else if (mode === "resize-b") {
+            r2 = Math.max(origR1 + 2, Math.min(13, origR2 + dRows));
+          } else if (mode === "resize-rb") {
+            c2 = Math.max(origC1 + 6, Math.min(61, origC2 + dCols));
+            r2 = Math.max(origR1 + 2, Math.min(13, origR2 + dRows));
+          }
+
+          monthsState[monthIndex].customRects[slotIdx] = [c1, c2, r1, r2];
+          slotEl.style.gridColumn = `${c1} / ${c2}`;
+          slotEl.style.gridRow = `${r1} / ${r2}`;
+          readout.textContent = `C${c1}-${c2} · R${r1}-${r2}`;
+        };
+
+        const onPointerUp = () => {
+          slotEl.classList.remove("is-manipulating");
+          if (readout.parentNode) readout.parentNode.removeChild(readout);
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+        };
+
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", onPointerUp);
+      });
+    }
+
+    function swapPhotosInMonth(monthIndex, idxA, idxB) {
+      const photos = monthsState[monthIndex].photos;
+      const temp = photos[idxA];
+      photos[idxA] = photos[idxB];
+      photos[idxB] = temp;
+      renderMonthPhotos(monthIndex);
+    }
+
+    function removePhotoSlotFromMonth(monthIndex, slotIdx) {
+      const state = monthsState[monthIndex];
+      if (state.photoCount <= 1) return;
+
+      const [removed] = state.photos.splice(slotIdx, 1);
+      state.photos.push(removed);
+
+      if (state.layoutIndex === "custom") {
+        state.customRects.splice(slotIdx, 1);
+      } else {
+        state.layoutIndex = 0;
+      }
+
+      state.photoCount -= 1;
+      openFramingSlot = null;
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+    }
+
+    function handleMultiUploadForMonth(monthIndex, fileList) {
+      const imageFiles = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+      if (imageFiles.length === 0) {
+        showToast(t("toasts.invalidFiles"));
+        return;
+      }
+
+      const state = monthsState[monthIndex];
+      const countToLoad = Math.min(10, imageFiles.length);
+
+      for (let i = 0; i < countToLoad; i++) {
+        const file = imageFiles[i];
+        const photo = state.photos[i];
+        if (photo.objectUrl) URL.revokeObjectURL(photo.objectUrl);
+        const url = URL.createObjectURL(file);
+        photo.objectUrl = url;
+        photo.src = url;
+        photo.alt = file.name || `Photo ${i + 1}`;
+        photo.objectPosX = 50;
+        photo.objectPosY = 50;
+        photo.zoom = 100;
+        photo.isCustom = true;
+      }
+
+      state.photoCount = countToLoad;
+      if (state.layoutIndex !== "custom") state.layoutIndex = 0;
+
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+      showToast(t("toasts.loadedPhotos", { n: countToLoad, month: I18N[currentLang].months[monthIndex] }));
+    }
+
+    function handleSlotFileUpload(monthIndex, startSlotIdx, fileList) {
+      const imageFiles = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+      if (imageFiles.length === 0) {
+        showToast(t("toasts.invalidFiles"));
+        return;
+      }
+
+      const state = monthsState[monthIndex];
+      const neededCount = Math.min(10, startSlotIdx + imageFiles.length);
+      if (neededCount > state.photoCount) {
+        state.photoCount = neededCount;
+        if (state.layoutIndex !== "custom") state.layoutIndex = 0;
+      }
+
+      let loaded = 0;
+      for (let i = 0; i < imageFiles.length; i++) {
+        const targetIdx = startSlotIdx + i;
+        if (targetIdx >= 10) break;
+
+        const file = imageFiles[i];
+        const photo = state.photos[targetIdx];
+        if (photo.objectUrl) URL.revokeObjectURL(photo.objectUrl);
+        const url = URL.createObjectURL(file);
+        photo.objectUrl = url;
+        photo.src = url;
+        photo.alt = file.name || `Photo ${targetIdx + 1}`;
+        photo.objectPosX = 50;
+        photo.objectPosY = 50;
+        photo.zoom = 100;
+        photo.isCustom = true;
+        loaded++;
+      }
+
+      renderMonthControlBar(monthIndex);
+      renderMonthPhotos(monthIndex);
+      showToast(t("toasts.loadedPhotos", { n: loaded, month: I18N[currentLang].months[monthIndex] }));
+    }
+
+    function renderMonthCalendar(monthIndex) {
+      const grid = document.getElementById(`calendar-grid-${monthIndex}`);
+      if (!grid) return;
+
+      grid.innerHTML = "";
+      const weekdays = I18N[currentLang].weekdaysShort;
+
+      weekdays.forEach((dayName, idx) => {
+        const header = document.createElement("div");
+        header.className = "weekday-header" + (idx >= 5 ? " weekend" : "");
+        header.textContent = dayName;
+        grid.appendChild(header);
+      });
+
+      const firstDayRaw = new Date(YEAR, monthIndex, 1).getDay();
+      const startOffset = (firstDayRaw + 6) % 7;
+      const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+      const totalRows = Math.ceil((startOffset + daysInMonth) / 7);
+
+      grid.style.gridTemplateRows = `auto repeat(${totalRows}, 1fr)`;
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "day-cell empty";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayOfWeek = (startOffset + day - 1) % 7;
+        const dateKey = formatDateKey(YEAR, monthIndex, day);
+        const dayEvents = getEventsForDateKey(dateKey);
+        const dayBg = cellBgByDate[dateKey];
+
+        const cell = document.createElement("div");
+        cell.className = "day-cell" + (dayOfWeek >= 5 ? " weekend" : "");
+        cell.setAttribute("role", "button");
+        cell.setAttribute("tabindex", "0");
+
+        const bgLayer = document.createElement("div");
+        applyCellBackgroundToLayer(bgLayer, cell, dayBg);
+        cell.appendChild(bgLayer);
+
+        const topRow = document.createElement("div");
+        topRow.className = "day-top-row";
+
+        const numEl = document.createElement("div");
+        numEl.className = "day-number";
+        numEl.textContent = String(day);
+
+        const editHint = document.createElement("span");
+        editHint.className = "day-edit-hint no-print";
+        editHint.textContent = t("editHint");
+
+        topRow.appendChild(numEl);
+        topRow.appendChild(editHint);
+        cell.appendChild(topRow);
+
+        if (dayEvents.length > 0) {
+          const eventsList = document.createElement("div");
+          eventsList.className = "day-events-list";
+
+          dayEvents.forEach((ev) => {
+            eventsList.appendChild(buildEventBadgeElement(ev));
+          });
+
+          cell.appendChild(eventsList);
+        }
+
+        cell.addEventListener("click", () => openEventModal(dateKey));
+        cell.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEventModal(dateKey);
+          }
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function updateModalStaticTranslations() {
+      document.getElementById("modalTitle").textContent = t("modalTitle");
+      document.getElementById("livePreviewHeading").textContent = t("livePreviewHeading");
+      document.getElementById("livePreviewSubtext").textContent = t("livePreviewSubtext");
+      document.getElementById("existingEventsLabel").textContent = t("scheduledLabel");
+      document.getElementById("eventTitleInput").placeholder = t("eventPlaceholder");
+      document.getElementById("iconPickerLabel").textContent = t("iconPickerLabel");
+      document.querySelector('#emojiPickerRow .emoji-btn[data-emoji=""]').textContent = t("emojiNone");
+      document.getElementById("badgeCategoryLabel").textContent = t("categoryLabel");
+      document.getElementById("catLabelBirthday").textContent = t("catBirthday");
+      document.getElementById("catLabelHoliday").textContent = t("catHoliday");
+      document.getElementById("catLabelSpecial").textContent = t("catSpecial");
+      document.getElementById("titleStyleLabel").textContent = t("titleStyleLabel");
+      document.getElementById("titleFontLabel").textContent = t("titleFontLabel");
+      document.getElementById("titleSizeLabel").textContent = t("titleSizeLabel");
+      document.getElementById("sizeBtnSm").textContent = t("sizeSm");
+      document.getElementById("sizeBtnMd").textContent = t("sizeMd");
+      document.getElementById("sizeBtnLg").textContent = t("sizeLg");
+      document.getElementById("titleColorLabel").textContent = t("titleColorLabel");
+
+      const styleSelect = document.getElementById("eventStyleSelect");
+      Array.from(styleSelect.options).forEach((opt) => {
+        opt.textContent = t(`styleNames.${opt.value}`);
+      });
+
+      const fontSelect = document.getElementById("eventFontSelect");
+      Array.from(fontSelect.options).forEach((opt) => {
+        opt.textContent = t(`fontNames.${opt.value}`);
+      });
+
+      document.getElementById("cellBgSectionTitle").textContent = t("cellBgSectionTitle");
+      document.getElementById("bgModeNoneBtn").textContent = t("bgModeNone");
+      document.getElementById("bgModePatternBtn").textContent = t("bgModePattern");
+      document.getElementById("bgModeImageBtn").textContent = t("bgModeImage");
+      document.getElementById("patternColorLabel").textContent = t("patternColorLabel");
+      document.getElementById("patternScaleLabel").textContent = t("patternScaleLabel");
+      document.getElementById("pscaleSmBtn").textContent = t("pscaleSm");
+      document.getElementById("pscaleMdBtn").textContent = t("pscaleMd");
+      document.getElementById("pscaleLgBtn").textContent = t("pscaleLg");
+      document.getElementById("btnUploadCellBgImg").textContent = t("uploadCellBgImg");
+      document.getElementById("btnRemoveCellBgImg").textContent = t("removeBtn");
+      document.getElementById("bgOpacityLabel").textContent = t("bgOpacityLabel");
+      document.getElementById("btnCancelEditMode").textContent = t("cancelEdit");
+      document.getElementById("btnModalCancel").textContent = t("closeBtn");
+
+      buildPatternPickerCards();
+    }
+
+    function buildPatternPickerCards() {
+      const grid = document.getElementById("patternGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      PATTERN_KEYS.forEach((pKey) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pattern-card-btn" + (modalDraftBg.pattern === pKey ? " active" : "");
+        btn.dataset.patternKey = pKey;
+
+        const thumb = document.createElement("div");
+        thumb.className = "pattern-thumb";
+        thumb.style.backgroundImage = buildPatternDataUri(pKey, modalDraftBg.color, "sm");
+        thumb.style.backgroundSize = "18px 18px";
+
+        const lbl = document.createElement("span");
+        lbl.className = "pattern-card-label";
+        lbl.textContent = t(`patternNames.${pKey}`);
+
+        btn.appendChild(thumb);
+        btn.appendChild(lbl);
+
+        btn.addEventListener("click", () => {
+          modalDraftBg.pattern = pKey;
+          modalDraftBg.mode = "pattern";
+          syncModalControlsFromDrafts();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function syncModalControlsFromDrafts() {
+      document.querySelectorAll("#emojiPickerRow .emoji-btn").forEach((b) => {
+        b.classList.toggle("active", (b.dataset.emoji || "") === (modalDraftEvent.icon || ""));
+      });
+
+      document.getElementById("eventStyleSelect").value = modalDraftEvent.style || "pill";
+      document.getElementById("eventFontSelect").value = modalDraftEvent.font || "sans";
+
+      document.querySelectorAll("#eventSizeGroup .modal-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.size === (modalDraftEvent.size || "md"));
+      });
+
+      const evColor = (modalDraftEvent.color || "#d97706").toLowerCase();
+      document.getElementById("eventCustomColorInput").value = evColor.startsWith("#") && evColor.length === 7 ? evColor : "#d97706";
+      document.querySelectorAll("#eventColorSwatches .color-swatch-btn").forEach((swatch) => {
+        swatch.classList.toggle("active", (swatch.dataset.color || "").toLowerCase() === evColor);
+      });
+
+      document.querySelectorAll("#cellBgModeGroup .modal-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.bgMode === modalDraftBg.mode);
+      });
+
+      const patBox = document.getElementById("patternControlsBox");
+      const imgBox = document.getElementById("imageBgControlsBox");
+      const opBox = document.getElementById("bgOpacityBox");
+
+      patBox.style.display = modalDraftBg.mode === "pattern" ? "flex" : "none";
+      imgBox.style.display = modalDraftBg.mode === "image" ? "flex" : "none";
+      opBox.style.display = modalDraftBg.mode !== "none" ? "flex" : "none";
+
+      buildPatternPickerCards();
+
+      const pColor = (modalDraftBg.color || "#ec4899").toLowerCase();
+      document.getElementById("patternCustomColorInput").value = pColor.startsWith("#") && pColor.length === 7 ? pColor : "#ec4899";
+      document.querySelectorAll("#patternColorSwatches .color-swatch-btn").forEach((swatch) => {
+        swatch.classList.toggle("active", (swatch.dataset.pcolor || "").toLowerCase() === pColor);
+      });
+
+      document.querySelectorAll("#patternScaleGroup .modal-seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.pscale === (modalDraftBg.scale || "md"));
+      });
+
+      const thumbImg = document.getElementById("cellBgImgThumb");
+      const removeImgBtn = document.getElementById("btnRemoveCellBgImg");
+      if (modalDraftBg.imageUrl) {
+        thumbImg.src = modalDraftBg.imageUrl;
+        thumbImg.style.display = "inline-block";
+        removeImgBtn.style.display = "inline-block";
+      } else {
+        thumbImg.style.display = "none";
+        removeImgBtn.style.display = "none";
+      }
+
+      const opVal = Number(modalDraftBg.opacity ?? 25);
+      document.getElementById("bgOpacitySlider").value = String(opVal);
+      document.getElementById("bgOpacityValue").textContent = `${opVal}%`;
+
+      renderModalLivePreview();
+    }
+
+    function renderModalLivePreview() {
+      const previewCell = document.getElementById("modalLivePreviewCell");
+      const previewBg = document.getElementById("modalLivePreviewBg");
+      const previewDayNum = document.getElementById("modalLivePreviewDayNum");
+      const previewEvents = document.getElementById("modalLivePreviewEvents");
+      if (!previewCell || !previewBg || !previewDayNum || !previewEvents) return;
+
+      const dayNum = activeModalDateKey ? Number(activeModalDateKey.split("-")[2]) : 12;
+      previewDayNum.textContent = String(dayNum);
+
+      applyCellBackgroundToLayer(previewBg, previewCell, modalDraftBg);
+
+      previewEvents.innerHTML = "";
+      const typedTitle = document.getElementById("eventTitleInput").value.trim();
+      const sampleTitle = typedTitle || t("catBirthday");
+      const checkedCat = document.querySelector('input[name="eventCategory"]:checked');
+      const catType = checkedCat ? checkedCat.value : "birthday";
+
+      previewEvents.appendChild(
+        buildEventBadgeElement({
+          title: sampleTitle,
+          type: catType,
+          icon: modalDraftEvent.icon,
+          style: modalDraftEvent.style,
+          font: modalDraftEvent.font,
+          size: modalDraftEvent.size,
+          color: modalDraftEvent.color
+        })
+      );
+    }
+
+    function openEventModal(dateKey) {
+      activeModalDateKey = dateKey;
+      editingEventId = null;
+
+      const modal = document.getElementById("eventModal");
+      const dateLabel = document.getElementById("modalDateLabel");
+      const titleInput = document.getElementById("eventTitleInput");
+      const cancelEditBtn = document.getElementById("btnCancelEditMode");
+      const saveBtn = document.getElementById("btnModalSave");
+
+      dateLabel.textContent = parseHumanDate(dateKey);
+      titleInput.value = "";
+      saveBtn.textContent = t("saveEvent");
+      cancelEditBtn.style.display = "none";
+
+      const defaultRadio = document.querySelector('input[name="eventCategory"][value="birthday"]');
+      if (defaultRadio) defaultRadio.checked = true;
+
+      modalDraftEvent = {
+        icon: "🎂",
+        style: "pill",
+        font: "sans",
+        size: "md",
+        color: "#d97706"
+      };
+
+      const savedBg = cellBgByDate[dateKey];
+      modalDraftBg = savedBg
+        ? { ...savedBg }
+        : {
+            mode: "none",
+            pattern: "hearts",
+            color: "#ec4899",
+            scale: "md",
+            opacity: 25,
+            imageUrl: ""
+          };
+
+      renderModalExistingEvents();
+
+      const customList = customEventsByDate[dateKey] || [];
+      if (customList.length === 1) {
+        startEditingExistingEvent(customList[0]);
+      } else {
+        syncModalControlsFromDrafts();
+      }
+
+      modal.classList.add("open");
+      setTimeout(() => titleInput.focus(), 30);
+    }
+
+    function closeEventModal() {
+      document.getElementById("eventModal").classList.remove("open");
+      activeModalDateKey = null;
+      editingEventId = null;
+    }
+
+    function renderModalExistingEvents() {
+      const box = document.getElementById("existingEventsBox");
+      const list = document.getElementById("existingEventsList");
+      const events = getEventsForDateKey(activeModalDateKey);
+
+      if (events.length === 0) {
+        box.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+
+      box.style.display = "flex";
+      list.innerHTML = "";
+
+      events.forEach((ev) => {
+        const row = document.createElement("div");
+        row.className = "existing-event-row";
+
+        const info = document.createElement("div");
+        info.className = "existing-event-info";
+        const labelText = ev.icon ? `${ev.icon} ${ev.title}` : ev.title;
+        info.innerHTML = `
+          <span class="dot-indicator" style="background:${escapeHtml(ev.color)};"></span>
+          <span>${escapeHtml(labelText)}</span>
+        `;
+
+        row.appendChild(info);
+
+        if (ev.isBuiltin) {
+          const tag = document.createElement("span");
+          tag.className = "builtin-tag";
+          tag.textContent = t("builtinHolidayTag");
+          row.appendChild(tag);
+        } else {
+          const actions = document.createElement("div");
+          actions.className = "existing-event-actions";
+
+          const btnEdit = document.createElement("button");
+          btnEdit.type = "button";
+          btnEdit.className = "btn-mini";
+          btnEdit.textContent = t("editBtn");
+          btnEdit.addEventListener("click", () => startEditingExistingEvent(ev));
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn-mini danger";
+          btnDel.textContent = t("deleteBtn");
+          btnDel.addEventListener("click", () => deleteEventFromModal(ev.id));
+
+          actions.appendChild(btnEdit);
+          actions.appendChild(btnDel);
+          row.appendChild(actions);
+        }
+
+        list.appendChild(row);
+      });
+    }
+
+    function startEditingExistingEvent(ev) {
+      editingEventId = ev.id;
+      document.getElementById("eventTitleInput").value = ev.title;
+      document.getElementById("btnModalSave").textContent = t("updateEvent");
+      document.getElementById("btnCancelEditMode").style.display = "inline-block";
+
+      const radio = document.querySelector(`input[name="eventCategory"][value="${ev.type}"]`);
+      if (radio) radio.checked = true;
+
+      modalDraftEvent = {
+        icon: ev.icon || "",
+        style: ev.style || "pill",
+        font: ev.font || "sans",
+        size: ev.size || "md",
+        color: ev.color || "#d97706"
+      };
+
+      syncModalControlsFromDrafts();
+      document.getElementById("eventTitleInput").focus();
+    }
+
+    function resetModalToNewEventMode() {
+      editingEventId = null;
+      document.getElementById("eventTitleInput").value = "";
+      document.getElementById("btnModalSave").textContent = t("saveEvent");
+      document.getElementById("btnCancelEditMode").style.display = "none";
+      const defaultRadio = document.querySelector('input[name="eventCategory"][value="birthday"]');
+      if (defaultRadio) defaultRadio.checked = true;
+
+      modalDraftEvent = {
+        icon: "🎂",
+        style: "pill",
+        font: "sans",
+        size: "md",
+        color: "#d97706"
+      };
+
+      syncModalControlsFromDrafts();
+      document.getElementById("eventTitleInput").focus();
+    }
+
+    function saveEventFromModal() {
+      if (!activeModalDateKey) return;
+
+      const titleInput = document.getElementById("eventTitleInput");
+      const title = titleInput.value.trim();
+      const checkedCat = document.querySelector('input[name="eventCategory"]:checked');
+      const category = checkedCat ? checkedCat.value : "birthday";
+
+      const eventPayload = {
+        title,
+        type: category,
+        icon: modalDraftEvent.icon || "",
+        style: modalDraftEvent.style || "pill",
+        font: modalDraftEvent.font || "sans",
+        size: modalDraftEvent.size || "md",
+        color: modalDraftEvent.color || "#d97706"
+      };
+
+      if (title) {
+        if (!customEventsByDate[activeModalDateKey]) {
+          customEventsByDate[activeModalDateKey] = [];
+        }
+        if (editingEventId) {
+          const idx = customEventsByDate[activeModalDateKey].findIndex((e) => e.id === editingEventId);
+          if (idx !== -1) {
+            customEventsByDate[activeModalDateKey][idx] = { id: editingEventId, ...eventPayload };
+          }
+        } else {
+          customEventsByDate[activeModalDateKey].push({
+            id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            ...eventPayload
+          });
+        }
+      }
+
+      if (modalDraftBg.mode === "none" || (modalDraftBg.mode === "image" && !modalDraftBg.imageUrl)) {
+        delete cellBgByDate[activeModalDateKey];
+      } else {
+        cellBgByDate[activeModalDateKey] = { ...modalDraftBg };
+      }
+
+      const monthIndex = parseInt(activeModalDateKey.split("-")[1], 10) - 1;
+      const humanDate = parseHumanDate(activeModalDateKey);
+      renderMonthCalendar(monthIndex);
+      closeEventModal();
+
+      if (title) {
+        showToast(t("toasts.savedEvent", { title, date: humanDate }));
+      } else {
+        showToast(t("toasts.savedCellStyle", { date: humanDate }));
+      }
+    }
+
+    function deleteEventFromModal(eventId) {
+      if (!activeModalDateKey || !customEventsByDate[activeModalDateKey]) return;
+
+      customEventsByDate[activeModalDateKey] = customEventsByDate[activeModalDateKey].filter((e) => e.id !== eventId);
+      if (customEventsByDate[activeModalDateKey].length === 0) {
+        delete customEventsByDate[activeModalDateKey];
+      }
+
+      const monthIndex = parseInt(activeModalDateKey.split("-")[1], 10) - 1;
+      renderMonthCalendar(monthIndex);
+
+      if (editingEventId === eventId) resetModalToNewEventMode();
+      renderModalExistingEvents();
+      showToast(t("toasts.deletedEvent"));
+    }
+
+    function updateExportSelectionState() {
+      let selectedCount = 0;
+      let lastIncludedUnit = null;
+
+      for (let m = 0; m < 12; m++) {
+        const unit = document.getElementById(`month-unit-${m}`);
+        const bar = document.getElementById(`month-bar-${m}`);
+        const chk = bar ? bar.querySelector(".chk-include-month") : null;
+        const jumpPill = document.getElementById(`jump-pill-${m}`);
+        const isIncluded = monthsState[m].included;
+
+        if (chk) chk.checked = isIncluded;
+        if (jumpPill) jumpPill.classList.toggle("excluded-dot", !isIncluded);
+
+        if (unit) {
+          unit.classList.remove("excluded-page", "last-selected-page");
+          if (isIncluded) {
+            selectedCount++;
+            lastIncludedUnit = unit;
+          } else {
+            unit.classList.add("excluded-page");
+          }
+        }
+      }
+
+      if (lastIncludedUnit) {
+        lastIncludedUnit.classList.add("last-selected-page");
+      }
+
+      const counterEl = document.getElementById("exportCounter");
+      if (counterEl) {
+        counterEl.textContent = t("pagesSelected", { n: selectedCount });
+      }
+
+      return selectedCount;
+    }
+
+    function updateAllScales() {
+      const samplePage = document.getElementById("a3-page-0");
+      if (!samplePage) return;
+
+      const naturalWidth = samplePage.offsetWidth;
+      const naturalHeight = samplePage.offsetHeight;
+      if (!naturalWidth || !naturalHeight) return;
+
+      let scale = 1;
+      if (previewZoomMode === "fit") {
+        const availableWidth = Math.max(300, window.innerWidth - 40);
+        scale = Math.min(availableWidth / naturalWidth, 1);
+      } else {
+        scale = Number(previewZoomMode) || 1;
+      }
+
+      const scaledWidth = Math.round(naturalWidth * scale);
+      const scaledHeight = Math.round(naturalHeight * scale);
+      const barWidth = Math.max(scaledWidth, Math.min(window.innerWidth - 32, 960));
+
+      for (let m = 0; m < 12; m++) {
+        const page = document.getElementById(`a3-page-${m}`);
+        const wrapper = document.getElementById(`scale-wrapper-${m}`);
+        const bar = document.getElementById(`month-bar-${m}`);
+
+        if (page && wrapper) {
+          page.style.transform = `scale(${scale})`;
+          wrapper.style.width = `${scaledWidth}px`;
+          wrapper.style.height = `${scaledHeight}px`;
+        }
+
+        if (bar) {
+          bar.style.width = `${barWidth}px`;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       14. INITIALIZATION & GLOBAL EVENT LISTENERS
+       ========================================================================== */
+    window.addEventListener("load", () => {
+      try {
+        renderStudioHeader();
+        renderAllMonths();
+        updateModalStaticTranslations();
+
+        document.getElementById("btnCloseModal").addEventListener("click", closeEventModal);
+        document.getElementById("btnModalCancel").addEventListener("click", closeEventModal);
+        document.getElementById("btnCancelEditMode").addEventListener("click", resetModalToNewEventMode);
+        document.getElementById("btnModalSave").addEventListener("click", saveEventFromModal);
+
+        document.getElementById("eventModal").addEventListener("click", (e) => {
+          if (e.target.id === "eventModal") closeEventModal();
+        });
+
+        document.getElementById("eventTitleInput").addEventListener("input", () => {
+          renderModalLivePreview();
+        });
+
+        document.getElementById("eventTitleInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            saveEventFromModal();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeEventModal();
+            if (openFramingSlot) {
+              const prevMonth = openFramingSlot.monthIndex;
+              openFramingSlot = null;
+              renderMonthPhotos(prevMonth);
+            }
+          }
+        });
+
+        document.querySelectorAll("#emojiPickerRow .emoji-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftEvent.icon = btn.dataset.emoji || "";
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.querySelectorAll('input[name="eventCategory"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            if (radio.value === "birthday") {
+              modalDraftEvent.color = "#d97706";
+              if (!modalDraftEvent.icon) modalDraftEvent.icon = "🎂";
+            } else if (radio.value === "holiday") {
+              modalDraftEvent.color = "#dc2626";
+            } else if (radio.value === "special") {
+              modalDraftEvent.color = "#db2777";
+              if (!modalDraftEvent.icon) modalDraftEvent.icon = "❤️";
+            }
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.getElementById("eventStyleSelect").addEventListener("change", (e) => {
+          modalDraftEvent.style = e.target.value;
+          renderModalLivePreview();
+        });
+
+        document.getElementById("eventFontSelect").addEventListener("change", (e) => {
+          modalDraftEvent.font = e.target.value;
+          renderModalLivePreview();
+        });
+
+        document.querySelectorAll("#eventSizeGroup .modal-seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftEvent.size = btn.dataset.size;
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.querySelectorAll("#eventColorSwatches .color-swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftEvent.color = btn.dataset.color;
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.getElementById("eventCustomColorInput").addEventListener("input", (e) => {
+          modalDraftEvent.color = e.target.value;
+          syncModalControlsFromDrafts();
+        });
+
+        document.querySelectorAll("#cellBgModeGroup .modal-seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftBg.mode = btn.dataset.bgMode;
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.getElementById("btnResetCellBg").addEventListener("click", () => {
+          modalDraftBg = {
+            mode: "none",
+            pattern: "hearts",
+            color: "#ec4899",
+            scale: "md",
+            opacity: 25,
+            imageUrl: ""
+          };
+          syncModalControlsFromDrafts();
+        });
+
+        document.querySelectorAll("#patternColorSwatches .color-swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftBg.color = btn.dataset.pcolor;
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        document.getElementById("patternCustomColorInput").addEventListener("input", (e) => {
+          modalDraftBg.color = e.target.value;
+          syncModalControlsFromDrafts();
+        });
+
+        document.querySelectorAll("#patternScaleGroup .modal-seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            modalDraftBg.scale = btn.dataset.pscale;
+            syncModalControlsFromDrafts();
+          });
+        });
+
+        const cellBgFileInput = document.getElementById("inputCellBgImg");
+        document.getElementById("btnUploadCellBgImg").addEventListener("click", () => {
+          cellBgFileInput.value = "";
+          cellBgFileInput.click();
+        });
+
+        cellBgFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !file.type.startsWith("image/")) return;
+          modalDraftBg.mode = "image";
+          modalDraftBg.imageUrl = URL.createObjectURL(file);
+          syncModalControlsFromDrafts();
+        });
+
+        document.getElementById("btnRemoveCellBgImg").addEventListener("click", () => {
+          modalDraftBg.imageUrl = "";
+          modalDraftBg.mode = "none";
+          syncModalControlsFromDrafts();
+        });
+
+        document.getElementById("bgOpacitySlider").addEventListener("input", (e) => {
+          modalDraftBg.opacity = Number(e.target.value);
+          document.getElementById("bgOpacityValue").textContent = `${modalDraftBg.opacity}%`;
+          renderModalLivePreview();
+        });
+
+        window.addEventListener("resize", updateAllScales);
+        window.addEventListener("beforeprint", () => {
+          openFramingSlot = null;
+          document.querySelectorAll(".framing-popover.open").forEach((el) => el.classList.remove("open"));
+          updateExportSelectionState();
+        });
+
+        window.addEventListener("beforeunload", () => {
+          monthsState.forEach((m) => {
+            m.photos.forEach((p) => {
+              if (p.objectUrl) URL.revokeObjectURL(p.objectUrl);
+            });
+          });
+        });
+      } catch (err) {
+        console.error("Failed to initialize 2027 A3 Wall Calendar Studio:", err);
+      }
+    });
+  </script>
+</body>
+</html>
