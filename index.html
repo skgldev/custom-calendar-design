@@ -2019,6 +2019,105 @@
       transform: translateY(0);
     }
 
+
+    /* ==========================================================================
+       9. EVENTS MANAGER, SAVE STATUS & EXTRA HEADER CONTROLS
+       ========================================================================== */
+    .studio-btn.accent-amber {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #1f2937;
+    }
+    .studio-btn.accent-amber:hover { background: #fbbf24; }
+    .studio-year-picker { display: inline-flex; align-items: center; gap: 6px; }
+    .save-status { font-size: 11px; font-weight: 500; color: #94a3b8; white-space: nowrap; }
+    .save-status.is-error { color: #fca5a5; }
+
+    .evm-card { max-width: 860px; }
+    .evm-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 20px 0;
+      border-bottom: 1px solid #e2e8f0;
+      overflow-x: auto;
+    }
+    .evm-tab {
+      appearance: none;
+      border: none;
+      background: none;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      padding: 9px 12px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .evm-tab.active { color: #1d4ed8; border-bottom-color: #2563eb; }
+    .evm-body { min-height: 320px; }
+    .evm-hint { font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .evm-examples {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .evm-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; resize: vertical; }
+    .evm-rows, .evm-list { display: flex; flex-direction: column; gap: 6px; }
+    .evm-row {
+      display: grid;
+      grid-template-columns: 150px 52px minmax(0, 1fr) 130px 34px;
+      gap: 6px;
+      align-items: center;
+    }
+    .evm-rows .evm-row { grid-template-columns: 150px minmax(0, 1fr) 130px 34px; }
+    .evm-list .evm-row { grid-template-columns: 150px 58px minmax(0, 1fr) 120px auto 34px; }
+    .evm-row .form-input, .evm-row .modal-select { padding: 7px 8px; font-size: 13px; min-width: 0; width: 100%; }
+    .evm-row.has-error .form-input[type="date"] { border-color: #ef4444; }
+    .evm-icon-btn {
+      appearance: none;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 8px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #64748b;
+    }
+    .evm-icon-btn:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .evm-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .evm-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #475569; }
+    .evm-inline .modal-select { width: auto; }
+    .evm-list-tools .form-input { flex: 1 1 200px; width: auto; }
+    .evm-month-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .evm-empty {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 32px 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .evm-preview { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; max-height: 240px; overflow-y: auto; }
+    .evm-preview-line { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px; border-radius: 6px; background: #f0fdf4; color: #166534; }
+    .evm-preview-line.is-error { background: #fef2f2; color: #991b1b; }
+    .evm-preview-line.is-skip { background: #f8fafc; color: #64748b; }
+    .evm-preview-date { font-weight: 700; min-width: 92px; }
+    .evm-preview-type { margin-left: auto; font-size: 11px; opacity: 0.8; white-space: nowrap; }
+    .evm-style-btn { white-space: nowrap; }
+
     /* ==========================================================================
        8. EXACT A3 PORTRAIT PRINT MEDIA OVERRIDES
        ========================================================================== */
@@ -2111,6 +2210,58 @@
   <main class="studio-workspace" id="studioWorkspace">
     <!-- Dynamically populated with January - December 2027 A3 pages -->
   </main>
+
+
+  <!-- ========================================================================
+       EVENTS & IMPORTANT DATES MANAGER (bulk add / paste / list) (.no-print)
+       ======================================================================== -->
+  <div class="modal-backdrop no-print" id="eventsManager" role="dialog" aria-modal="true" aria-labelledby="evmTitle">
+    <div class="modal-card evm-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="evmTitle"></h2>
+          <p class="modal-subtitle" id="evmSubtitle"></p>
+        </div>
+        <button type="button" class="btn-modal-close" id="evmClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="evm-tabs" role="tablist">
+        <button type="button" class="evm-tab active" data-evm-tab="quick" role="tab"></button>
+        <button type="button" class="evm-tab" data-evm-tab="paste" role="tab"></button>
+        <button type="button" class="evm-tab" data-evm-tab="list" role="tab"></button>
+      </div>
+      <div class="modal-body evm-body">
+        <section class="evm-panel" data-evm-panel="quick">
+          <p class="evm-hint" id="evmQuickHint"></p>
+          <div class="evm-rows" id="evmQuickRows"></div>
+          <div class="evm-actions">
+            <button type="button" class="btn-mini" id="evmAddRow"></button>
+            <button type="button" class="btn-modal-save" id="evmQuickSave"></button>
+          </div>
+        </section>
+        <section class="evm-panel" data-evm-panel="paste" hidden>
+          <p class="evm-hint" id="evmPasteHint"></p>
+          <pre class="evm-examples" id="evmPasteExamples"></pre>
+          <textarea class="form-input evm-textarea" id="evmPasteInput" rows="7" spellcheck="false"></textarea>
+          <div class="evm-inline">
+            <label for="evmPasteDefaultType" id="evmPasteDefaultLabel"></label>
+            <select class="modal-select" id="evmPasteDefaultType"></select>
+          </div>
+          <div class="evm-preview" id="evmPastePreview"></div>
+          <div class="evm-actions">
+            <button type="button" class="btn-modal-save" id="evmPasteSave" disabled></button>
+          </div>
+        </section>
+        <section class="evm-panel" data-evm-panel="list" hidden>
+          <div class="evm-inline evm-list-tools">
+            <input type="search" class="form-input" id="evmSearch" />
+            <button type="button" class="btn-mini" id="evmExportCsv"></button>
+            <button type="button" class="btn-mini danger" id="evmDeleteAll"></button>
+          </div>
+          <div class="evm-list" id="evmList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        INTERACTIVE DATE EVENT & CELL BACKGROUND EDITOR MODAL (.no-print)
@@ -2347,11 +2498,18 @@
     /* ==========================================================================
        1. MULTI-LANGUAGE DICTIONARY (EN / PL / TR)
        ========================================================================== */
-    const YEAR = 2027;
+    // The calendar year being designed. Defaults to next year once the
+    // current year is past September (people design calendars in advance).
+    const SUPPORTED_YEARS = [2026, 2027, 2028, 2029, 2030];
+    let currentYear = (() => {
+      const now = new Date();
+      const y = now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
+      return Math.min(Math.max(y, SUPPORTED_YEARS[0]), SUPPORTED_YEARS[SUPPORTED_YEARS.length - 1]);
+    })();
 
     const I18N = {
       en: {
-        appTitle: "2027 A3 Wall Calendar Studio",
+        appTitle: "{year} A3 Wall Calendar Studio",
         a3Badge: "A3 Portrait · 297×420mm",
         langLabel: "Language:",
         countryLabel: "Holidays:",
@@ -2501,20 +2659,20 @@
           hero9Grid: "Hero + 9 Grid"
         },
         toasts: {
-          countrySwitched: "Switched official 2027 holiday calendar to {country}.",
+          countrySwitched: "Switched official {year} holiday calendar to {country}.",
           allSelected: "All 12 months selected for A3 PDF export.",
           noneSelected: "All months deselected.",
           selectAtLeastOne: "Select at least 1 month before exporting to A3 PDF.",
           loadingPhotos: "Loading {n} photos before export…",
           filledAllTheme: "Filled all 12 months with the \"{theme}\" theme.",
           resetAllArt: "Reset all 12 months to the default scenic drawing.",
-          filledMonthTheme: "Filled {month} 2027 with \"{theme}\" photos.",
-          resetMonthArt: "Reset {month} 2027 to the default scenic drawing.",
+          filledMonthTheme: "Filled {month} {year} with \"{theme}\" photos.",
+          resetMonthArt: "Reset {month} {year} to the default scenic drawing.",
           customArrangeOn: "Custom Arrange active: drag tiles to move or drag edges/corners to resize on the 60×12 grid.",
           appliedStyleAll: "Applied {gap}mm gap and {radius}mm corners to all 12 months.",
           movedToHero: "Promoted photo #{n} to #1 ★ Hero.",
           swappedPhotos: "Swapped photo #{a} and photo #{b}.",
-          loadedPhotos: "Loaded {n} photo(s) into {month} 2027.",
+          loadedPhotos: "Loaded {n} photo(s) into {month} {year}.",
           invalidFiles: "Please choose valid image files (JPG, PNG, WebP, SVG).",
           enterTitle: "Please enter an event title before saving.",
           savedEvent: "Saved \"{title}\" on {date}.",
@@ -2525,7 +2683,7 @@
       },
 
       pl: {
-        appTitle: "Kreator Kalendarza A3 2027",
+        appTitle: "Kreator Kalendarza A3 {year}",
         a3Badge: "A3 Pionowo · 297×420mm",
         langLabel: "Język:",
         countryLabel: "Święta:",
@@ -2675,20 +2833,20 @@
           hero9Grid: "Główne + 9"
         },
         toasts: {
-          countrySwitched: "Zmieniono kalendarz świąt 2027 na: {country}.",
+          countrySwitched: "Zmieniono kalendarz świąt {year} na: {country}.",
           allSelected: "Zaznaczono wszystkie 12 miesięcy do eksportu PDF A3.",
           noneSelected: "Odznaczono wszystkie miesiące.",
           selectAtLeastOne: "Zaznacz co najmniej 1 miesiąc przed eksportem do PDF.",
           loadingPhotos: "Wczytywanie zdjęć przed eksportem ({n})…",
           filledAllTheme: "Wypełniono wszystkie 12 miesięcy motywem „{theme}”.",
           resetAllArt: "Przywrócono domyślny rysunek we wszystkich 12 miesiącach.",
-          filledMonthTheme: "Wypełniono {month} 2027 zdjęciami z motywu „{theme}”.",
-          resetMonthArt: "Przywrócono domyślny rysunek dla: {month} 2027.",
+          filledMonthTheme: "Wypełniono {month} {year} zdjęciami z motywu „{theme}”.",
+          resetMonthArt: "Przywrócono domyślny rysunek dla: {month} {year}.",
           customArrangeOn: "Własny układ włączony: przeciągaj kafelki lub zmieniaj ich rozmiar na siatce 60×12.",
           appliedStyleAll: "Zastosowano odstęp {gap}mm i narożniki {radius}mm we wszystkich miesiącach.",
           movedToHero: "Ustawiono zdjęcie #{n} jako #1 ★ Główne.",
           swappedPhotos: "Zamieniono miejscami zdjęcia #{a} i #{b}.",
-          loadedPhotos: "Wczytano {n} zdjęć do miesiąca {month} 2027.",
+          loadedPhotos: "Wczytano {n} zdjęć do miesiąca {month} {year}.",
           invalidFiles: "Wybierz poprawne pliki graficzne (JPG, PNG, WebP, SVG).",
           enterTitle: "Wpisz nazwę wydarzenia przed zapisaniem.",
           savedEvent: "Zapisano „{title}” ({date}).",
@@ -2699,7 +2857,7 @@
       },
 
       tr: {
-        appTitle: "2027 A3 Duvar Takvimi Stüdyosu",
+        appTitle: "{year} A3 Duvar Takvimi Stüdyosu",
         a3Badge: "A3 Dikey · 297×420mm",
         langLabel: "Dil:",
         countryLabel: "Tatiller:",
@@ -2849,20 +3007,20 @@
           hero9Grid: "Ana + 9 Izgara"
         },
         toasts: {
-          countrySwitched: "2027 resmi tatil takvimi değiştirildi: {country}.",
+          countrySwitched: "{year} resmi tatil takvimi değiştirildi: {country}.",
           allSelected: "A3 PDF aktarımı için 12 ayın tümü seçildi.",
           noneSelected: "Tüm ayların seçimi kaldırıldı.",
           selectAtLeastOne: "PDF aktarmadan önce en az 1 ay seçin.",
           loadingPhotos: "Dışa aktarmadan önce {n} fotoğraf yükleniyor…",
           filledAllTheme: "Tüm 12 ay \"{theme}\" temasıyla dolduruldu.",
           resetAllArt: "Tüm 12 ay varsayılan manzara çizimine sıfırlandı.",
-          filledMonthTheme: "{month} 2027 \"{theme}\" fotoğraflarıyla dolduruldu.",
-          resetMonthArt: "{month} 2027 varsayılan çizime sıfırlandı.",
+          filledMonthTheme: "{month} {year} \"{theme}\" fotoğraflarıyla dolduruldu.",
+          resetMonthArt: "{month} {year} varsayılan çizime sıfırlandı.",
           customArrangeOn: "Özel Düzenle etkin: 60×12 ızgarada kareleri sürükleyin veya kenarlardan boyutlandırın.",
           appliedStyleAll: "{gap}mm boşluk ve {radius}mm köşe stili tüm aylara uygulandı.",
           movedToHero: "#{n} numaralı fotoğraf #1 ★ Ana kareye taşındı.",
           swappedPhotos: "#{a} ve #{b} numaralı fotoğraflar yer değiştirdi.",
-          loadedPhotos: "{month} 2027 için {n} fotoğraf yüklendi.",
+          loadedPhotos: "{month} {year} için {n} fotoğraf yüklendi.",
           invalidFiles: "Lütfen geçerli resim dosyaları seçin (JPG, PNG, WebP, SVG).",
           enterTitle: "Kaydetmeden önce lütfen bir etkinlik başlığı girin.",
           savedEvent: "\"{title}\" ({date}) kaydedildi.",
@@ -2872,83 +3030,128 @@
       }
     };
 
-    const COUNTRY_HOLIDAYS_2027 = {
-      PL: {
-        "2027-01-01": { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
-        "2027-01-06": { en: "Epiphany", pl: "Trzech Króli", tr: "Epifani" },
-        "2027-03-28": { en: "Easter Sunday", pl: "Wielkanoc", tr: "Paskalya Pazarı" },
-        "2027-03-29": { en: "Easter Monday", pl: "Poniedziałek Wielkanocny", tr: "Paskalya Pazartesisi" },
-        "2027-05-01": { en: "Labour Day", pl: "Święto Pracy", tr: "Emek ve Dayanışma Günü" },
-        "2027-05-03": { en: "Constitution Day", pl: "Święto Konstytucji 3 Maja", tr: "3 Mayıs Anayasa Günü" },
-        "2027-05-16": { en: "Whit Sunday (Pentecost)", pl: "Zesłanie Ducha Świętego (Zielone Świątki)", tr: "Hamsin Yortusu" },
-        "2027-05-27": { en: "Corpus Christi", pl: "Boże Ciało", tr: "Boże Cismi Yortusu" },
-        "2027-08-15": { en: "Assumption of Mary", pl: "Wniebowzięcie NMP", tr: "Meryem'in Göğe Kabulü" },
-        "2027-11-01": { en: "All Saints' Day", pl: "Wszystkich Świętych", tr: "Azizler Günü" },
-        "2027-11-11": { en: "Independence Day", pl: "Narodowe Święto Niepodległości", tr: "Bağımsızlık Günü" },
-        "2027-12-25": { en: "Christmas Day", pl: "Boże Narodzenie (pierwszy dzień)", tr: "Noel" },
-        "2027-12-26": { en: "St. Stephen's Day", pl: "Boże Narodzenie (drugi dzień)", tr: "Noel 2. Gün" }
-      },
-      TR: {
-        "2027-01-01": { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
-        "2027-03-08": { en: "Ramadan Feast Eve (Half Day)", pl: "Wigilia Ramadan Bajramu", tr: "Ramazan Bayramı Arifesi" },
-        "2027-03-09": { en: "Ramadan Feast (Day 1)", pl: "Ramadan Bajram (1. dzień)", tr: "Ramazan Bayramı 1. Gün" },
-        "2027-03-10": { en: "Ramadan Feast (Day 2)", pl: "Ramadan Bajram (2. dzień)", tr: "Ramazan Bayramı 2. Gün" },
-        "2027-03-11": { en: "Ramadan Feast (Day 3)", pl: "Ramadan Bajram (3. dzień)", tr: "Ramazan Bayramı 3. Gün" },
-        "2027-04-23": { en: "National Sovereignty & Children's Day", pl: "Dzień Suwerenności i Dziecka", tr: "Ulusal Egemenlik ve Çocuk Bayramı" },
-        "2027-05-01": { en: "Labour and Solidarity Day", pl: "Święto Pracy i Solidarności", tr: "Emek ve Dayanışma Günü" },
-        "2027-05-15": { en: "Feast of the Sacrifice Eve (Half Day)", pl: "Wigilia Święta Ofiarowania", tr: "Kurban Bayramı Arifesi" },
-        "2027-05-16": { en: "Feast of the Sacrifice (Day 1)", pl: "Święto Ofiarowania (1. dzień)", tr: "Kurban Bayramı 1. Gün" },
-        "2027-05-17": { en: "Feast of the Sacrifice (Day 2)", pl: "Święto Ofiarowania (2. dzień)", tr: "Kurban Bayramı 2. Gün" },
-        "2027-05-18": { en: "Feast of the Sacrifice (Day 3)", pl: "Święto Ofiarowania (3. dzień)", tr: "Kurban Bayramı 3. Gün" },
-        "2027-05-19": { en: "Commemoration of Atatürk, Youth & Sports Day", pl: "Dzień Pamięci Atatürka, Młodzieży i Sportu", tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı" },
-        "2027-07-15": { en: "Democracy and National Unity Day", pl: "Dzień Demokracji i Jedności Narodowej", tr: "Demokrasi ve Millî Birlik Günü" },
-        "2027-08-30": { en: "Victory Day", pl: "Dzień Zwycięstwa", tr: "Zafer Bayramı" },
-        "2027-10-29": { en: "Republic Day", pl: "Święto Republiki", tr: "Cumhuriyet Bayramı" }
-      }
+    /* Public holiday names (EN / PL / TR) */
+    const HOLIDAY_NAMES = {
+      newYear: { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
+      epiphany: { en: "Epiphany", pl: "Trzech Króli", tr: "Epifani" },
+      easterSunday: { en: "Easter Sunday", pl: "Wielkanoc", tr: "Paskalya Pazarı" },
+      easterMonday: { en: "Easter Monday", pl: "Poniedziałek Wielkanocny", tr: "Paskalya Pazartesisi" },
+      labourPL: { en: "Labour Day", pl: "Święto Pracy", tr: "Emek ve Dayanışma Günü" },
+      constitution: { en: "Constitution Day", pl: "Święto Konstytucji 3 Maja", tr: "3 Mayıs Anayasa Günü" },
+      pentecost: { en: "Whit Sunday (Pentecost)", pl: "Zesłanie Ducha Świętego", tr: "Hamsin Yortusu" },
+      corpusChristi: { en: "Corpus Christi", pl: "Boże Ciało", tr: "Boże Cismi Yortusu" },
+      assumption: { en: "Assumption of Mary", pl: "Wniebowzięcie NMP", tr: "Meryem'in Göğe Kabulü" },
+      allSaints: { en: "All Saints' Day", pl: "Wszystkich Świętych", tr: "Azizler Günü" },
+      independencePL: { en: "Independence Day", pl: "Narodowe Święto Niepodległości", tr: "Bağımsızlık Günü" },
+      christmasEve: { en: "Christmas Eve", pl: "Wigilia Bożego Narodzenia", tr: "Noel Arifesi" },
+      christmas: { en: "Christmas Day", pl: "Boże Narodzenie (pierwszy dzień)", tr: "Noel" },
+      christmas2: { en: "St. Stephen's Day", pl: "Boże Narodzenie (drugi dzień)", tr: "Noel 2. Gün" },
+      sovereignty: { en: "National Sovereignty & Children's Day", pl: "Dzień Suwerenności i Dziecka", tr: "Ulusal Egemenlik ve Çocuk Bayramı" },
+      labourTR: { en: "Labour and Solidarity Day", pl: "Święto Pracy i Solidarności", tr: "Emek ve Dayanışma Günü" },
+      youth: { en: "Commemoration of Atatürk, Youth & Sports Day", pl: "Dzień Pamięci Atatürka, Młodzieży i Sportu", tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı" },
+      democracy: { en: "Democracy and National Unity Day", pl: "Dzień Demokracji i Jedności Narodowej", tr: "Demokrasi ve Millî Birlik Günü" },
+      victory: { en: "Victory Day", pl: "Dzień Zwycięstwa", tr: "Zafer Bayramı" },
+      republicEve: { en: "Republic Day Eve (Half Day)", pl: "Wigilia Święta Republiki (pół dnia)", tr: "Cumhuriyet Bayramı Arifesi (Yarım Gün)" },
+      republic: { en: "Republic Day", pl: "Święto Republiki", tr: "Cumhuriyet Bayramı" },
+      ramadanEve: { en: "Ramadan Feast Eve (Half Day)", pl: "Wigilia Ramadan Bajramu", tr: "Ramazan Bayramı Arifesi" },
+      ramadanDay: { en: "Ramadan Feast (Day {n})", pl: "Ramadan Bajram ({n}. dzień)", tr: "Ramazan Bayramı {n}. Gün" },
+      sacrificeEve: { en: "Feast of the Sacrifice Eve (Half Day)", pl: "Wigilia Święta Ofiarowania", tr: "Kurban Bayramı Arifesi" },
+      sacrificeDay: { en: "Feast of the Sacrifice (Day {n})", pl: "Święto Ofiarowania ({n}. dzień)", tr: "Kurban Bayramı {n}. Gün" }
     };
 
-    const DEFAULT_CUSTOM_EVENTS = {
-      "2027-01-12": [{
-        id: "ev-default-1",
-        title: "Mom's Birthday",
-        type: "birthday",
-        icon: "🎂",
-        style: "pill",
-        font: "sans",
-        size: "md",
-        color: "#d97706"
-      }],
-      "2027-01-24": [{
-        id: "ev-default-2",
-        title: "Wedding Anniversary",
-        type: "special",
-        icon: "❤️",
-        style: "overlay",
-        font: "script",
-        size: "lg",
-        color: "#db2777"
-      }],
-      "2027-04-18": [{
-        id: "ev-default-3",
-        title: "Dad's Birthday",
-        type: "birthday",
-        icon: "🎂",
-        style: "pill",
-        font: "sans",
-        size: "md",
-        color: "#d97706"
-      }],
-      "2027-09-09": [{
-        id: "ev-default-4",
-        title: "Emma's Birthday",
-        type: "birthday",
-        icon: "🎉",
-        style: "banner",
-        font: "sans",
-        size: "md",
-        color: "#7c3aed"
-      }]
+    /*
+      Turkish religious holidays follow the Hijri calendar, so they can't be
+      computed reliably; dates come from the Diyanet calendar. Years missing
+      here simply omit them (users can add them as events once announced).
+      Each entry: [eve date, first day, number of days].
+    */
+    const TR_RELIGIOUS_HOLIDAYS = {
+      2026: { ramadan: ["03-19", "03-20", 3], sacrifice: ["05-26", "05-27", 4] },
+      2027: { ramadan: ["03-08", "03-09", 3], sacrifice: ["05-15", "05-16", 4] }
     };
+
+    // Gregorian Easter Sunday (anonymous Gregorian / Meeus algorithm).
+    function computeEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day);
+    }
+
+    function dateKeyFromDate(d) {
+      return formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    const holidayCache = {};
+
+    // Returns { "YYYY-MM-DD": [{ key, n? }, ...] } for a country and year.
+    function getHolidaysForYear(country, year) {
+      const cacheKey = `${country}-${year}`;
+      if (holidayCache[cacheKey]) return holidayCache[cacheKey];
+      const map = {};
+      const add = (dateKey, key, n) => {
+        (map[dateKey] = map[dateKey] || []).push({ key, n });
+      };
+      const fixed = (mmdd, key) => add(`${year}-${mmdd}`, key);
+      const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+      if (country === "PL") {
+        const easter = computeEasterSunday(year);
+        fixed("01-01", "newYear");
+        fixed("01-06", "epiphany");
+        add(dateKeyFromDate(easter), "easterSunday");
+        add(dateKeyFromDate(addDays(easter, 1)), "easterMonday");
+        fixed("05-01", "labourPL");
+        fixed("05-03", "constitution");
+        add(dateKeyFromDate(addDays(easter, 49)), "pentecost");
+        add(dateKeyFromDate(addDays(easter, 60)), "corpusChristi");
+        fixed("08-15", "assumption");
+        fixed("11-01", "allSaints");
+        fixed("11-11", "independencePL");
+        if (year >= 2025) fixed("12-24", "christmasEve"); // public holiday since 2025
+        fixed("12-25", "christmas");
+        fixed("12-26", "christmas2");
+      } else if (country === "TR") {
+        fixed("01-01", "newYear");
+        fixed("04-23", "sovereignty");
+        fixed("05-01", "labourTR");
+        fixed("05-19", "youth");
+        fixed("07-15", "democracy");
+        fixed("08-30", "victory");
+        fixed("10-28", "republicEve");
+        fixed("10-29", "republic");
+        const rel = TR_RELIGIOUS_HOLIDAYS[year];
+        if (rel) {
+          [["ramadan", "ramadanEve", "ramadanDay"], ["sacrifice", "sacrificeEve", "sacrificeDay"]].forEach(
+            ([id, eveKey, dayKey]) => {
+              const [eve, first, count] = rel[id];
+              fixed(eve, eveKey);
+              const [fm, fd] = first.split("-").map(Number);
+              for (let n = 1; n <= count; n++) {
+                add(dateKeyFromDate(new Date(year, fm - 1, fd + n - 1)), dayKey, n);
+              }
+            }
+          );
+        }
+      }
+      holidayCache[cacheKey] = map;
+      return map;
+    }
+
+    function hasReligiousHolidayData(country, year) {
+      return country !== "TR" || Boolean(TR_RELIGIOUS_HOLIDAYS[year]);
+    }
 
     const LAYOUT_PRESETS = {
       1: [{ name: "fullPanorama", rects: [[1, 61, 1, 13]] }],
@@ -3146,7 +3349,7 @@
     let currentLang = "en";
     let currentCountry = "PL";
     let globalThemeId = "nature";
-    let customEventsByDate = JSON.parse(JSON.stringify(DEFAULT_CUSTOM_EVENTS));
+    let customEventsByDate = {};
     let cellBgByDate = {};
     let previewZoomMode = "fit";
     let activeModalDateKey = null;
@@ -3208,7 +3411,8 @@
         }
         val = typeof fb === "string" ? fb : key;
       }
-      return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+      const allVars = { year: currentYear, ...vars };
+      return val.replace(/\{(\w+)\}/g, (_, k) => (allVars[k] !== undefined ? String(allVars[k]) : `{${k}}`));
     }
 
     function getThemeObj(themeId) {
@@ -3322,11 +3526,12 @@
 
     function getEventsForDateKey(dateKey) {
       const list = [];
-      const countryMap = COUNTRY_HOLIDAYS_2027[currentCountry] || {};
-      if (countryMap[dateKey]) {
-        const hTitle = countryMap[dateKey][currentLang] || countryMap[dateKey].en;
+      const dayHolidays = getHolidaysForYear(currentCountry, currentYear)[dateKey] || [];
+      dayHolidays.forEach((h, hIdx) => {
+        const names = HOLIDAY_NAMES[h.key];
+        const hTitle = (names[currentLang] || names.en).replace("{n}", String(h.n || ""));
         list.push({
-          id: `builtin-${currentCountry}-${dateKey}`,
+          id: `builtin-${currentCountry}-${dateKey}-${hIdx}`,
           title: hTitle,
           type: "holiday",
           icon: "",
@@ -3336,7 +3541,7 @@
           color: "#dc2626",
           isBuiltin: true
         });
-      }
+      });
       const customList = customEventsByDate[dateKey] || [];
       customList.forEach((ev) => {
         list.push({
@@ -3397,7 +3602,7 @@
       const jumpPillsHtml = shortMonths
         .map(
           (shortName, mIndex) =>
-            `<button type="button" class="jump-pill ${mIndex === 0 ? "active" : ""}" id="jump-pill-${mIndex}" title="${escapeHtml(I18N[currentLang].months[mIndex])} ${YEAR}">${escapeHtml(shortName)}</button>`
+            `<button type="button" class="jump-pill ${mIndex === 0 ? "active" : ""}" id="jump-pill-${mIndex}" title="${escapeHtml(I18N[currentLang].months[mIndex])} ${currentYear}">${escapeHtml(shortName)}</button>`
         )
         .join("");
 
@@ -3411,7 +3616,14 @@
             <div class="studio-brand">
               <span>${escapeHtml(t("appTitle"))}</span>
               <span class="studio-spec-pill">${escapeHtml(t("a3Badge"))}</span>
+              <span class="save-status" id="saveStatus" aria-live="polite"></span>
             </div>
+            <label class="studio-year-picker">
+              <span class="studio-label">${escapeHtml(t("yearLabel"))}</span>
+              <select id="yearSelect" class="studio-select" aria-label="${escapeHtml(t("yearLabel"))}">
+                ${SUPPORTED_YEARS.map((y) => `<option value="${y}" ${y === currentYear ? "selected" : ""}>${y}</option>`).join("")}
+              </select>
+            </label>
 
             <nav class="month-jump-pills" id="monthJumpPills" aria-label="Jump to month">
               ${jumpPillsHtml}
@@ -3433,6 +3645,7 @@
               <div class="segmented-dark" role="group" aria-label="Holiday country">
                 <button type="button" class="seg-dark-btn ${currentCountry === "PL" ? "active" : ""}" data-country="PL">🇵🇱 ${escapeHtml(t("countryPL"))}</button>
                 <button type="button" class="seg-dark-btn ${currentCountry === "TR" ? "active" : ""}" data-country="TR">🇹🇷 ${escapeHtml(t("countryTR"))}</button>
+                <button type="button" class="seg-dark-btn ${currentCountry === "NONE" ? "active" : ""}" data-country="NONE">${escapeHtml(t("countryNone"))}</button>
               </div>
             </div>
 
@@ -3475,6 +3688,21 @@
                 ${escapeHtml(t("resetAllArt"))}
               </button>
             </div>
+            <div class="studio-group">
+              <button type="button" id="btnOpenEventsManager" class="studio-btn accent-amber">
+                📅 ${escapeHtml(t("evm.openBtn"))}
+              </button>
+              <button type="button" id="btnSaveProject" class="studio-btn" title="${escapeHtml(t("project.saveHint"))}">
+                💾 ${escapeHtml(t("project.saveBtn"))}
+              </button>
+              <button type="button" id="btnOpenProject" class="studio-btn" title="${escapeHtml(t("project.openHint"))}">
+                📂 ${escapeHtml(t("project.openBtn"))}
+              </button>
+              <button type="button" id="btnNewProject" class="studio-btn">
+                ${escapeHtml(t("project.newBtn"))}
+              </button>
+              <input type="file" id="inputOpenProject" accept=".json,application/json" style="display:none;" />
+            </div>
           </div>
         </div>
       `;
@@ -3512,8 +3740,13 @@
             renderMonthCalendar(m);
           }
           updateExportSelectionState();
-          const cName = currentCountry === "PL" ? t("countryPL") : t("countryTR");
-          showToast(t("toasts.countrySwitched", { country: cName }));
+          const cName =
+            currentCountry === "PL" ? t("countryPL") : currentCountry === "TR" ? t("countryTR") : t("countryNone");
+          showToast(
+            hasReligiousHolidayData(currentCountry, currentYear)
+              ? t("toasts.countrySwitched", { country: cName })
+              : t("toasts.noReligiousHolidays")
+          );
         });
       });
 
@@ -3567,6 +3800,23 @@
       document.getElementById("btnResetAllArt").addEventListener("click", () => {
         resetAllMonthsToDefaultArt();
       });
+
+      document.getElementById("yearSelect").addEventListener("change", (e) => {
+        setCalendarYear(Number(e.target.value));
+      });
+      document.getElementById("btnOpenEventsManager").addEventListener("click", () => openEventsManager());
+      document.getElementById("btnSaveProject").addEventListener("click", () => saveProjectFile());
+      const openInput = document.getElementById("inputOpenProject");
+      document.getElementById("btnOpenProject").addEventListener("click", () => {
+        openInput.value = "";
+        openInput.click();
+      });
+      openInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) openProjectFile(file);
+      });
+      document.getElementById("btnNewProject").addEventListener("click", () => startNewProject());
+      updateSaveStatus();
     }
 
     // Photos are lazy-loaded, so months that were never scrolled into view may
@@ -3601,6 +3851,36 @@
         // Give fallback images swapped in by onerror a moment to decode.
         setTimeout(() => window.print(), 150);
       });
+    }
+
+    // Moves every custom event and day background to the same month/day in the
+    // new year (Feb 29 falls back to Feb 28 in non-leap years).
+    function shiftDateKeysToYear(obj, newYear, mergeArrays) {
+      const out = {};
+      Object.keys(obj).forEach((key) => {
+        const [, mm, dd] = key.split("-").map(Number);
+        const lastDay = new Date(newYear, mm, 0).getDate();
+        const newKey = formatDateKey(newYear, mm - 1, Math.min(dd, lastDay));
+        if (mergeArrays && out[newKey]) out[newKey] = out[newKey].concat(obj[key]);
+        else out[newKey] = obj[key];
+      });
+      return out;
+    }
+
+    function setCalendarYear(newYear) {
+      if (!SUPPORTED_YEARS.includes(newYear) || newYear === currentYear) return;
+      customEventsByDate = shiftDateKeysToYear(customEventsByDate, newYear, true);
+      cellBgByDate = shiftDateKeysToYear(cellBgByDate, newYear, false);
+      currentYear = newYear;
+      renderStudioHeader();
+      updateModalStaticTranslations();
+      renderAllMonths();
+      showToast(
+        hasReligiousHolidayData(currentCountry, currentYear)
+          ? t("toasts.yearSwitched")
+          : t("toasts.noReligiousHolidays")
+      );
+      scheduleSave();
     }
 
     function applyThemeToMonth(monthIndex, themeId, staggerOffset = 0) {
@@ -3721,14 +4001,14 @@
       const a3Page = document.createElement("article");
       a3Page.className = "a3-page";
       a3Page.id = `a3-page-${monthIndex}`;
-      a3Page.setAttribute("aria-label", `${monthTitle} ${YEAR} A3 Calendar Page`);
+      a3Page.setAttribute("aria-label", `${monthTitle} ${currentYear} A3 Calendar Page`);
 
       a3Page.innerHTML = `
         <div class="photo-stage" id="photo-stage-${monthIndex}"></div>
         <div class="calendar-wrapper">
           <div class="calendar-header">
             <div class="month-title">${escapeHtml(monthUpper)}</div>
-            <div class="year-title">${YEAR}</div>
+            <div class="year-title">${currentYear}</div>
           </div>
           <div class="calendar-grid" id="calendar-grid-${monthIndex}"></div>
         </div>
@@ -3792,7 +4072,7 @@
       bar.innerHTML = `
         <div class="control-row">
           <div class="control-cluster">
-            <span class="month-index-tag">${monthNumStr} · ${escapeHtml(monthUpper)} ${YEAR}</span>
+            <span class="month-index-tag">${monthNumStr} · ${escapeHtml(monthUpper)} ${currentYear}</span>
             <label class="include-checkbox-label">
               <input type="checkbox" class="chk-include-month" ${state.included ? "checked" : ""} />
               <span>${escapeHtml(t("includeInPdf"))}</span>
@@ -4543,9 +4823,9 @@
         grid.appendChild(header);
       });
 
-      const firstDayRaw = new Date(YEAR, monthIndex, 1).getDay();
+      const firstDayRaw = new Date(currentYear, monthIndex, 1).getDay();
       const startOffset = (firstDayRaw + 6) % 7;
-      const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+      const daysInMonth = new Date(currentYear, monthIndex + 1, 0).getDate();
       const totalRows = Math.ceil((startOffset + daysInMonth) / 7);
 
       grid.style.gridTemplateRows = `auto repeat(${totalRows}, 1fr)`;
@@ -4558,7 +4838,7 @@
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dayOfWeek = (startOffset + day - 1) % 7;
-        const dateKey = formatDateKey(YEAR, monthIndex, day);
+        const dateKey = formatDateKey(currentYear, monthIndex, day);
         const dayEvents = getEventsForDateKey(dateKey);
         const dayBg = cellBgByDate[dateKey];
 
@@ -5046,7 +5326,7 @@
     function updateMonthPageTitle(monthIndex) {
       const page = document.getElementById(`a3-page-${monthIndex}`);
       if (!page) return;
-      page.setAttribute("aria-label", `${I18N[currentLang].months[monthIndex]} ${YEAR} A3 Calendar Page`);
+      page.setAttribute("aria-label", `${I18N[currentLang].months[monthIndex]} ${currentYear} A3 Calendar Page`);
       const titleEl = page.querySelector(".month-title");
       if (titleEl) titleEl.textContent = I18N[currentLang].monthsUpper[monthIndex];
     }
@@ -5262,5 +5542,1026 @@
       }
     });
   </script>
+  <script>
+    /* ==========================================================================
+       15. EXTRA TRANSLATIONS (merged into I18N)
+       ========================================================================== */
+    const I18N_EXTRA = {
+      en: {
+        yearLabel: "Year:",
+        countryNone: "None",
+        evm: {
+          openBtn: "Events & Dates",
+          title: "Events & Important Dates",
+          subtitle: "{n} event(s) in {year}",
+          tabQuick: "Quick add",
+          tabPaste: "Paste a list",
+          tabList: "All events ({n})",
+          quickHint: "Add several dates at once. Press Enter in a name field to jump to a new row. Events get the default look for their type; fine-tune any of them later with Style.",
+          addRow: "+ Add row",
+          saveRows: "Add {n} event(s)",
+          namePlaceholder: "Name, e.g. Mom's birthday",
+          pasteHint: "Paste or type one event per line, e.g. from your phone's notes or a spreadsheet. Day comes before month (12.03 = 12 March). Birth years are ignored, so the same list works every year.",
+          pasteExamples: "12.03 Mom's birthday\n2027-06-21 Wedding anniversary\n5 May – Grandpa\nAnna; 24/12; birthday",
+          pastePlaceholder: "Paste your list here…",
+          defaultTypeLabel: "Type for lines without a keyword:",
+          pasteSave: "Add {n} event(s)",
+          previewNoDate: "No date found",
+          previewNoName: "Name is missing",
+          previewInvalid: "Not a valid date in {year}",
+          previewDuplicate: "Already in the calendar",
+          searchPlaceholder: "Search events…",
+          exportCsv: "Export CSV",
+          deleteAll: "Delete all",
+          confirmDeleteAll: "Delete all {n} events? This can't be undone.",
+          styleBtn: "Style…",
+          deleteBtn: "Delete",
+          empty: "No events yet. Use Quick add or Paste a list to add birthdays, anniversaries and other dates in one go.",
+          noMatches: "No events match your search.",
+          added: "Added {n} event(s) to the calendar.",
+          nothingToAdd: "Nothing to add — fill in a date and a name first."
+        },
+        project: {
+          saveBtn: "Save Project",
+          openBtn: "Open Project",
+          newBtn: "New",
+          saveHint: "Download your whole calendar (photos, events, layouts) as a file you can open later or on another computer.",
+          openHint: "Open a calendar project file saved earlier.",
+          saved: "Saved",
+          saving: "Saving…",
+          notSaved: "Not saved — browser storage unavailable",
+          downloaded: "Project file downloaded.",
+          opened: "Project opened.",
+          openFailed: "This file isn't a calendar project.",
+          confirmNew: "Start a new calendar? Your current photos, events and layouts will be cleared from this browser. (Save Project first if you want to keep them.)",
+          restored: "Welcome back — your calendar was restored."
+        },
+        toasts: {
+          yearSwitched: "Calendar switched to {year}. Your events moved with it.",
+          noReligiousHolidays: "Turkish religious holiday dates for {year} aren't published yet — add them via Events & Dates once announced.",
+          loadingPhotos: "Loading {n} photos before export…"
+        }
+      },
+      pl: {
+        yearLabel: "Rok:",
+        countryNone: "Brak",
+        evm: {
+          openBtn: "Wydarzenia i daty",
+          title: "Wydarzenia i ważne daty",
+          subtitle: "Wydarzenia w {year}: {n}",
+          tabQuick: "Szybkie dodawanie",
+          tabPaste: "Wklej listę",
+          tabList: "Wszystkie wydarzenia ({n})",
+          quickHint: "Dodaj kilka dat naraz. Naciśnij Enter w polu nazwy, aby przejść do nowego wiersza. Wydarzenia dostają domyślny wygląd swojego typu; każde możesz później dopracować przyciskiem Styl.",
+          addRow: "+ Dodaj wiersz",
+          saveRows: "Dodaj wydarzenia: {n}",
+          namePlaceholder: "Nazwa, np. Urodziny mamy",
+          pasteHint: "Wklej lub wpisz jedno wydarzenie w linii, np. z notatek w telefonie lub arkusza. Najpierw dzień, potem miesiąc (12.03 = 12 marca). Rok urodzenia jest pomijany, więc ta sama lista działa co roku.",
+          pasteExamples: "12.03 Urodziny mamy\n2027-06-21 Rocznica ślubu\n5 maja – Dziadek\nAnna; 24/12; urodziny",
+          pastePlaceholder: "Wklej tutaj swoją listę…",
+          defaultTypeLabel: "Typ dla linii bez słowa kluczowego:",
+          pasteSave: "Dodaj wydarzenia: {n}",
+          previewNoDate: "Nie znaleziono daty",
+          previewNoName: "Brak nazwy",
+          previewInvalid: "Nieprawidłowa data w {year}",
+          previewDuplicate: "Już jest w kalendarzu",
+          searchPlaceholder: "Szukaj wydarzeń…",
+          exportCsv: "Eksportuj CSV",
+          deleteAll: "Usuń wszystkie",
+          confirmDeleteAll: "Usunąć wszystkie wydarzenia ({n})? Tej operacji nie można cofnąć.",
+          styleBtn: "Styl…",
+          deleteBtn: "Usuń",
+          empty: "Brak wydarzeń. Użyj Szybkiego dodawania lub Wklej listę, aby dodać urodziny, rocznice i inne daty za jednym razem.",
+          noMatches: "Brak wydarzeń pasujących do wyszukiwania.",
+          added: "Dodano wydarzenia do kalendarza: {n}.",
+          nothingToAdd: "Nic do dodania — najpierw wpisz datę i nazwę."
+        },
+        project: {
+          saveBtn: "Zapisz projekt",
+          openBtn: "Otwórz projekt",
+          newBtn: "Nowy",
+          saveHint: "Pobierz cały kalendarz (zdjęcia, wydarzenia, układy) jako plik, który otworzysz później lub na innym komputerze.",
+          openHint: "Otwórz wcześniej zapisany plik projektu kalendarza.",
+          saved: "Zapisano",
+          saving: "Zapisywanie…",
+          notSaved: "Nie zapisano — pamięć przeglądarki niedostępna",
+          downloaded: "Pobrano plik projektu.",
+          opened: "Otwarto projekt.",
+          openFailed: "Ten plik nie jest projektem kalendarza.",
+          confirmNew: "Zacząć nowy kalendarz? Obecne zdjęcia, wydarzenia i układy zostaną usunięte z tej przeglądarki. (Najpierw użyj Zapisz projekt, jeśli chcesz je zachować.)",
+          restored: "Witaj ponownie — Twój kalendarz został przywrócony."
+        },
+        toasts: {
+          yearSwitched: "Zmieniono kalendarz na rok {year}. Twoje wydarzenia zostały przeniesione.",
+          noReligiousHolidays: "Daty tureckich świąt religijnych na {year} nie są jeszcze opublikowane — dodaj je w Wydarzeniach i datach po ogłoszeniu.",
+          loadingPhotos: "Wczytywanie zdjęć przed eksportem ({n})…"
+        }
+      },
+      tr: {
+        yearLabel: "Yıl:",
+        countryNone: "Yok",
+        evm: {
+          openBtn: "Etkinlikler ve Tarihler",
+          title: "Etkinlikler ve Önemli Tarihler",
+          subtitle: "{year} yılında {n} etkinlik",
+          tabQuick: "Hızlı ekle",
+          tabPaste: "Liste yapıştır",
+          tabList: "Tüm etkinlikler ({n})",
+          quickHint: "Birden çok tarihi aynı anda ekleyin. Yeni satıra geçmek için isim alanında Enter'a basın. Etkinlikler türlerinin varsayılan görünümünü alır; dilediğinizi daha sonra Stil ile düzenleyebilirsiniz.",
+          addRow: "+ Satır ekle",
+          saveRows: "{n} etkinlik ekle",
+          namePlaceholder: "İsim, ör. Annemin doğum günü",
+          pasteHint: "Her satıra bir etkinlik gelecek şekilde yapıştırın veya yazın (ör. telefon notlarınızdan ya da bir tablodan). Önce gün, sonra ay yazılır (12.03 = 12 Mart). Doğum yılları yok sayılır; aynı liste her yıl çalışır.",
+          pasteExamples: "12.03 Annemin doğum günü\n2027-06-21 Evlilik yıldönümü\n5 Mayıs – Dede\nAyşe; 24/12; doğum günü",
+          pastePlaceholder: "Listenizi buraya yapıştırın…",
+          defaultTypeLabel: "Anahtar kelime olmayan satırların türü:",
+          pasteSave: "{n} etkinlik ekle",
+          previewNoDate: "Tarih bulunamadı",
+          previewNoName: "İsim eksik",
+          previewInvalid: "{year} yılında geçerli bir tarih değil",
+          previewDuplicate: "Zaten takvimde var",
+          searchPlaceholder: "Etkinliklerde ara…",
+          exportCsv: "CSV olarak dışa aktar",
+          deleteAll: "Tümünü sil",
+          confirmDeleteAll: "{n} etkinliğin tümü silinsin mi? Bu işlem geri alınamaz.",
+          styleBtn: "Stil…",
+          deleteBtn: "Sil",
+          empty: "Henüz etkinlik yok. Doğum günlerini, yıldönümlerini ve diğer tarihleri tek seferde eklemek için Hızlı ekle veya Liste yapıştır'ı kullanın.",
+          noMatches: "Aramanızla eşleşen etkinlik yok.",
+          added: "Takvime {n} etkinlik eklendi.",
+          nothingToAdd: "Eklenecek bir şey yok — önce tarih ve isim girin."
+        },
+        project: {
+          saveBtn: "Projeyi Kaydet",
+          openBtn: "Proje Aç",
+          newBtn: "Yeni",
+          saveHint: "Tüm takviminizi (fotoğraflar, etkinlikler, düzenler) daha sonra veya başka bir bilgisayarda açabileceğiniz bir dosya olarak indirin.",
+          openHint: "Daha önce kaydedilmiş bir takvim proje dosyasını açın.",
+          saved: "Kaydedildi",
+          saving: "Kaydediliyor…",
+          notSaved: "Kaydedilmedi — tarayıcı depolaması kullanılamıyor",
+          downloaded: "Proje dosyası indirildi.",
+          opened: "Proje açıldı.",
+          openFailed: "Bu dosya bir takvim projesi değil.",
+          confirmNew: "Yeni bir takvime başlansın mı? Mevcut fotoğraflar, etkinlikler ve düzenler bu tarayıcıdan silinecek. (Saklamak istiyorsanız önce Projeyi Kaydet'i kullanın.)",
+          restored: "Tekrar hoş geldiniz — takviminiz geri yüklendi."
+        },
+        toasts: {
+          yearSwitched: "Takvim {year} yılına geçirildi. Etkinlikleriniz de taşındı.",
+          noReligiousHolidays: "{year} için dini bayram tarihleri henüz açıklanmadı — açıklandığında Etkinlikler ve Tarihler'den ekleyebilirsiniz.",
+          loadingPhotos: "Dışa aktarmadan önce {n} fotoğraf yükleniyor…"
+        }
+      }
+    };
+
+    (function mergeExtraTranslations() {
+      const merge = (target, src) => {
+        Object.keys(src).forEach((k) => {
+          if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k])) {
+            target[k] = target[k] && typeof target[k] === "object" ? target[k] : {};
+            merge(target[k], src[k]);
+          } else {
+            target[k] = src[k];
+          }
+        });
+      };
+      Object.keys(I18N_EXTRA).forEach((lang) => merge(I18N[lang], I18N_EXTRA[lang]));
+    })();
+
+    /* ==========================================================================
+       16. EVENT HELPERS SHARED BY THE EVENTS MANAGER
+       ========================================================================== */
+    const EVENT_TYPE_DEFAULTS = {
+      birthday: { icon: "🎂", color: "#d97706" },
+      special: { icon: "❤️", color: "#db2777" },
+      holiday: { icon: "🎉", color: "#dc2626" }
+    };
+    const EVENT_TYPES = ["birthday", "special", "holiday"];
+    const EVENT_ICONS = ["", "🎂", "❤️", "🎉", "🥂", "🎁", "⭐", "🌸", "🕯️"];
+
+    function eventTypeLabel(type) {
+      return t(type === "birthday" ? "catBirthday" : type === "holiday" ? "catHoliday" : "catSpecial");
+    }
+
+    function newEventId() {
+      return `ev-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function makeEvent(title, type) {
+      const defaults = EVENT_TYPE_DEFAULTS[type] || EVENT_TYPE_DEFAULTS.special;
+      return {
+        id: newEventId(),
+        title,
+        type,
+        icon: defaults.icon,
+        style: "pill",
+        font: "sans",
+        size: "md",
+        color: defaults.color
+      };
+    }
+
+    function countCustomEvents() {
+      return Object.values(customEventsByDate).reduce((n, list) => n + list.length, 0);
+    }
+
+    function eventExists(dateKey, title) {
+      const norm = title.trim().toLowerCase();
+      return (customEventsByDate[dateKey] || []).some((ev) => ev.title.trim().toLowerCase() === norm);
+    }
+
+    function addEvents(items) {
+      const touchedMonths = new Set();
+      items.forEach(({ dateKey, title, type }) => {
+        (customEventsByDate[dateKey] = customEventsByDate[dateKey] || []).push(makeEvent(title, type));
+        touchedMonths.add(Number(dateKey.slice(5, 7)) - 1);
+      });
+      touchedMonths.forEach((m) => renderMonthCalendar(m));
+      scheduleSave();
+    }
+
+    function shortDateLabel(dateKey) {
+      const [, m, d] = dateKey.split("-").map(Number);
+      const monthShort = I18N[currentLang].monthsShort[m - 1];
+      return currentLang === "en" ? `${monthShort} ${d}` : `${d} ${monthShort}`;
+    }
+
+    /* ==========================================================================
+       17. FREE-TEXT / CSV EVENT LIST PARSER
+       Accepts lines like "12.03 Mom's birthday", "2027-06-21 Anniversary",
+       "5 May – Grandpa", "March 5 Grandpa", "Anna; 24/12; birthday".
+       ========================================================================== */
+    const fold = (str) =>
+      String(str)
+        .toLocaleLowerCase("tr")
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/ı/g, "i")
+        .replace(/ł/g, "l");
+
+    // month-name stems (folded) -> month index. Covers EN, PL (incl. genitive) and TR.
+    const MONTH_NAME_STEMS = [
+      ["january", "jan", "styczen", "stycznia", "sty", "ocak", "oca"],
+      ["february", "feb", "luty", "lutego", "lut", "subat", "sub"],
+      ["march", "mar", "marzec", "marca", "mart"],
+      ["april", "apr", "kwiecien", "kwietnia", "kwi", "nisan", "nis"],
+      ["may", "maj", "maja", "mayis"],
+      ["june", "jun", "czerwiec", "czerwca", "cze", "haziran", "haz"],
+      ["july", "jul", "lipiec", "lipca", "lip", "temmuz", "tem"],
+      ["august", "aug", "sierpien", "sierpnia", "agustos", "agu"],
+      ["september", "sep", "sept", "wrzesien", "wrzesnia", "wrz", "eylul", "eyl"],
+      ["october", "oct", "pazdziernik", "pazdziernika", "paz", "ekim", "eki"],
+      ["november", "nov", "listopad", "listopada", "kasim", "kas"],
+      ["december", "dec", "grudzien", "grudnia", "gru", "aralik"]
+    ];
+    const MONTH_WORD_TO_INDEX = new Map();
+    MONTH_NAME_STEMS.forEach((words, idx) => words.forEach((w) => MONTH_WORD_TO_INDEX.set(w, idx)));
+
+    const TYPE_KEYWORDS = {
+      birthday: ["birthday", "bday", "b-day", "urodziny", "urodzin", "urodzinki", "dogum gunu", "dogumgunu"],
+      special: ["anniversary", "wedding", "rocznica", "rocznicy", "slub", "slubu", "imieniny", "yildonumu", "evlilik", "special", "wazne"],
+      holiday: ["holiday", "vacation", "trip", "swieto", "wakacje", "urlop", "wyjazd", "bayram", "tatil", "gezi"]
+    };
+
+    function detectType(text) {
+      const folded = ` ${fold(text)} `;
+      for (const type of EVENT_TYPES) {
+        if (TYPE_KEYWORDS[type].some((kw) => new RegExp(`(^|[^a-z])${kw.replace("-", "\\-")}([^a-z]|$)`).test(folded))) {
+          return type;
+        }
+      }
+      return null;
+    }
+
+    function exactTypeWord(field) {
+      const f = fold(field).trim();
+      if (!f) return null;
+      for (const type of EVENT_TYPES) {
+        if (f === type || TYPE_KEYWORDS[type].includes(f) || f === fold(eventTypeLabel(type))) return type;
+      }
+      return null;
+    }
+
+    // Finds the first date in `text`. Returns { month (0-11), day, start, end } or null.
+    function findDateInText(text) {
+      let m = /(?:^|[^\d])(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/.exec(text);
+      if (m) {
+        const start = m.index + m[0].indexOf(m[1]);
+        return { month: Number(m[2]) - 1, day: Number(m[3]), start, end: m.index + m[0].length };
+      }
+      m = /(?:^|[^\d])(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2}|\d{4}))?(?![\d])/.exec(text);
+      if (m) {
+        let a = Number(m[1]);
+        let b = Number(m[2]);
+        let day = a;
+        let month = b;
+        if (a <= 12 && b > 12) {
+          day = b;
+          month = a;
+        }
+        const start = m.index + m[0].indexOf(m[1]);
+        return { month: month - 1, day, start, end: m.index + m[0].length };
+      }
+      // "12 March", "12 marca", "12. Mart", "March 12", "Mar 12th"
+      const wordRe = /[\p{L}]+/gu;
+      let w;
+      while ((w = wordRe.exec(text))) {
+        const idx = MONTH_WORD_TO_INDEX.get(fold(w[0]).replace(/\.$/, ""));
+        if (idx === undefined) continue;
+        const before = /(\d{1,2})\s*\.?\s*$/.exec(text.slice(0, w.index));
+        if (before) {
+          const end = w.index + w[0].length;
+          const yearAfter = /^\s*,?\s*\d{4}(?!\d)/.exec(text.slice(end));
+          return {
+            month: idx,
+            day: Number(before[1]),
+            start: before.index,
+            end: end + (yearAfter ? yearAfter[0].length : 0)
+          };
+        }
+        const after = /^\s*(\d{1,2})(?:st|nd|rd|th)?(?:\s*,?\s*\d{4})?(?!\d)/.exec(text.slice(w.index + w[0].length));
+        if (after) {
+          return { month: idx, day: Number(after[1]), start: w.index, end: w.index + w[0].length + after[0].length };
+        }
+      }
+      return null;
+    }
+
+    function splitFields(line) {
+      const sep = line.includes("\t") ? "\t" : line.includes(";") ? ";" : ",";
+      const fields = [];
+      let cur = "";
+      let quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (quoted && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (ch === sep && !quoted) {
+          fields.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      fields.push(cur);
+      return fields.map((f) => f.trim());
+    }
+
+    const TRIM_SEPARATORS = /^[\s\-–—:;,|•*.()]+|[\s\-–—:;,|•*(]+$/g;
+    const EMOJI_ONLY = /^\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*$/u;
+
+    // Parses one line -> { status: "ok" | "error" | "skip", ... }
+    function parseEventLine(rawLine, defaultType, year) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) return { status: "skip-silent" };
+
+      let date = null;
+      let title = "";
+      let type = null;
+      let icon = "";
+
+      // Structured (CSV / TSV / "a; b; c") line: one field is the date.
+      if (/[\t;,]/.test(line)) {
+        const fields = splitFields(line);
+        const dateIdx = fields.findIndex((f) => {
+          const d = findDateInText(f);
+          return d && !f.slice(0, d.start).trim() && !f.slice(d.end).replace(TRIM_SEPARATORS, "").trim();
+        });
+        if (dateIdx !== -1 && fields.length > 1) {
+          date = findDateInText(fields[dateIdx]);
+          const rest = fields.filter((_, i) => i !== dateIdx);
+          const titleParts = [];
+          rest.forEach((f) => {
+            if (!f) return;
+            const tw = exactTypeWord(f);
+            if (tw && !type) type = tw;
+            else if (EMOJI_ONLY.test(f) && !icon) icon = f;
+            else titleParts.push(f);
+          });
+          title = titleParts.join(" ").replace(TRIM_SEPARATORS, "").trim();
+        }
+      }
+
+      if (!date) {
+        date = findDateInText(line);
+        if (!date) {
+          if (/^(date|data|tarih)\b/i.test(fold(line))) return { status: "skip-silent" }; // CSV header
+          return { status: "error", line, reason: t("evm.previewNoDate") };
+        }
+        title = (line.slice(0, date.start) + " " + line.slice(date.end)).replace(/\s+/g, " ").replace(TRIM_SEPARATORS, "").trim();
+      }
+
+      const lastDay = new Date(year, date.month + 1, 0).getDate();
+      if (date.month < 0 || date.month > 11 || date.day < 1 || date.day > lastDay) {
+        return { status: "error", line, reason: t("evm.previewInvalid", { year }) };
+      }
+      if (!title) return { status: "error", line, reason: t("evm.previewNoName") };
+
+      type = type || detectType(title) || defaultType;
+      const dateKey = formatDateKey(year, date.month, date.day);
+      if (eventExists(dateKey, title)) {
+        return { status: "skip", line, dateKey, title, type, reason: t("evm.previewDuplicate") };
+      }
+      return { status: "ok", dateKey, title, type, icon };
+    }
+
+    /* ==========================================================================
+       18. EVENTS MANAGER UI
+       ========================================================================== */
+    let evmActiveTab = "quick";
+    let evmPasteResults = [];
+
+    function evmEl(id) {
+      return document.getElementById(id);
+    }
+
+    function openEventsManager(tab) {
+      evmTranslateStatic();
+      if (!evmEl("evmQuickRows").children.length) {
+        for (let i = 0; i < 3; i++) evmAddQuickRow(false);
+      }
+      evmSetTab(tab || (countCustomEvents() > 0 && evmActiveTab === "quick" ? "quick" : evmActiveTab));
+      evmEl("eventsManager").classList.add("open");
+      const first = evmEl("evmQuickRows").querySelector('input[type="date"]');
+      if (evmActiveTab === "quick" && first && window.matchMedia("(hover: hover)").matches) first.focus();
+    }
+
+    function closeEventsManager() {
+      evmEl("eventsManager").classList.remove("open");
+    }
+
+    function evmSetTab(tab) {
+      evmActiveTab = tab;
+      document.querySelectorAll(".evm-tab").forEach((b) => b.classList.toggle("active", b.dataset.evmTab === tab));
+      document.querySelectorAll(".evm-panel").forEach((p) => (p.hidden = p.dataset.evmPanel !== tab));
+      if (tab === "list") evmRenderList();
+      if (tab === "paste") evmRenderPastePreview();
+    }
+
+    function evmTypeOptions(selected) {
+      return EVENT_TYPES.map(
+        (tp) => `<option value="${tp}" ${tp === selected ? "selected" : ""}>${escapeHtml(eventTypeLabel(tp))}</option>`
+      ).join("");
+    }
+
+    function evmTranslateStatic() {
+      const n = countCustomEvents();
+      evmEl("evmTitle").textContent = t("evm.title");
+      evmEl("evmSubtitle").textContent = t("evm.subtitle", { n });
+      const tabs = { quick: t("evm.tabQuick"), paste: t("evm.tabPaste"), list: t("evm.tabList", { n }) };
+      document.querySelectorAll(".evm-tab").forEach((b) => (b.textContent = tabs[b.dataset.evmTab]));
+      evmEl("evmQuickHint").textContent = t("evm.quickHint");
+      evmEl("evmAddRow").textContent = t("evm.addRow");
+      evmEl("evmPasteHint").textContent = t("evm.pasteHint");
+      evmEl("evmPasteExamples").textContent = t("evm.pasteExamples");
+      evmEl("evmPasteInput").placeholder = t("evm.pastePlaceholder");
+      evmEl("evmPasteDefaultLabel").textContent = t("evm.defaultTypeLabel");
+      const defSel = evmEl("evmPasteDefaultType");
+      defSel.innerHTML = evmTypeOptions(defSel.value || "birthday");
+      evmEl("evmSearch").placeholder = t("evm.searchPlaceholder");
+      evmEl("evmExportCsv").textContent = t("evm.exportCsv");
+      evmEl("evmDeleteAll").textContent = t("evm.deleteAll");
+      // Re-translate rows already on screen.
+      evmEl("evmQuickRows").querySelectorAll(".evm-row").forEach((row) => {
+        const sel = row.querySelector("select");
+        sel.innerHTML = evmTypeOptions(sel.value);
+        row.querySelector('input[type="text"]').placeholder = t("evm.namePlaceholder");
+      });
+      document.querySelectorAll("[data-evm-delete-row]").forEach((b) => (b.title = t("evm.deleteBtn")));
+      evmUpdateQuickCount();
+    }
+
+    function evmAddQuickRow(focus = true, afterRow = null) {
+      const row = document.createElement("div");
+      row.className = "evm-row";
+      const prevDate = afterRow ? afterRow.querySelector('input[type="date"]').value : "";
+      row.innerHTML = `
+        <input type="date" class="form-input" min="${currentYear}-01-01" max="${currentYear}-12-31" value="${prevDate}" />
+        <input type="text" class="form-input" maxlength="64" placeholder="${escapeHtml(t("evm.namePlaceholder"))}" />
+        <select class="modal-select">${evmTypeOptions("birthday")}</select>
+        <button type="button" class="evm-icon-btn" data-evm-delete-row title="${escapeHtml(t("evm.deleteBtn"))}">✕</button>`;
+      const nameInput = row.querySelector('input[type="text"]');
+      const typeSel = row.querySelector("select");
+      let typeTouched = false;
+      typeSel.addEventListener("change", () => (typeTouched = true));
+      nameInput.addEventListener("input", () => {
+        const detected = detectType(nameInput.value);
+        if (detected && !typeTouched) typeSel.value = detected;
+        evmUpdateQuickCount();
+      });
+      row.querySelector('input[type="date"]').addEventListener("input", evmUpdateQuickCount);
+      nameInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const next = row.nextElementSibling;
+        if (next) next.querySelector('input[type="date"]').focus();
+        else evmAddQuickRow(true, row);
+      });
+      row.querySelector("[data-evm-delete-row]").addEventListener("click", () => {
+        row.remove();
+        if (!evmEl("evmQuickRows").children.length) evmAddQuickRow(false);
+        evmUpdateQuickCount();
+      });
+      const container = evmEl("evmQuickRows");
+      if (afterRow && afterRow.nextSibling) container.insertBefore(row, afterRow.nextSibling);
+      else container.appendChild(row);
+      if (focus) row.querySelector('input[type="date"]').focus();
+      evmUpdateQuickCount();
+      return row;
+    }
+
+    function evmCollectQuickRows() {
+      const items = [];
+      evmEl("evmQuickRows").querySelectorAll(".evm-row").forEach((row) => {
+        const dateVal = row.querySelector('input[type="date"]').value;
+        const title = row.querySelector('input[type="text"]').value.trim();
+        const valid = /^\d{4}-\d{2}-\d{2}$/.test(dateVal) && dateVal.startsWith(String(currentYear));
+        row.classList.toggle("has-error", Boolean(title) && !valid);
+        if (valid && title) items.push({ row, dateKey: dateVal, title, type: row.querySelector("select").value });
+      });
+      return items;
+    }
+
+    function evmUpdateQuickCount() {
+      const n = evmCollectQuickRows().length;
+      const btn = evmEl("evmQuickSave");
+      btn.textContent = t("evm.saveRows", { n });
+      btn.disabled = n === 0;
+    }
+
+    function evmSaveQuickRows() {
+      const items = evmCollectQuickRows();
+      if (!items.length) {
+        showToast(t("evm.nothingToAdd"));
+        return;
+      }
+      addEvents(items);
+      items.forEach(({ row }) => row.remove());
+      if (!evmEl("evmQuickRows").children.length) for (let i = 0; i < 3; i++) evmAddQuickRow(false);
+      showToast(t("evm.added", { n: items.length }));
+      evmTranslateStatic();
+    }
+
+    function evmRenderPastePreview() {
+      const text = evmEl("evmPasteInput").value;
+      const defaultType = evmEl("evmPasteDefaultType").value || "birthday";
+      const seen = new Set();
+      evmPasteResults = text.split(/\r?\n/).map((line) => {
+        const res = parseEventLine(line, defaultType, currentYear);
+        if (res.status === "ok") {
+          const key = `${res.dateKey}|${res.title.toLowerCase()}`;
+          if (seen.has(key)) return { ...res, status: "skip", line, reason: t("evm.previewDuplicate") };
+          seen.add(key);
+        }
+        return res;
+      });
+      const preview = evmEl("evmPastePreview");
+      preview.innerHTML = "";
+      evmPasteResults.forEach((res) => {
+        if (res.status === "skip-silent") return;
+        const div = document.createElement("div");
+        div.className = "evm-preview-line" + (res.status === "error" ? " is-error" : res.status === "skip" ? " is-skip" : "");
+        if (res.status === "error") {
+          div.innerHTML = `<span class="evm-preview-date">⚠ ${escapeHtml(res.reason)}</span><span>${escapeHtml(res.line)}</span>`;
+        } else {
+          div.innerHTML = `<span class="evm-preview-date">${res.status === "ok" ? "✓" : "–"} ${escapeHtml(shortDateLabel(res.dateKey))}</span>
+            <span>${escapeHtml(res.title)}</span>
+            <span class="evm-preview-type">${escapeHtml(res.status === "skip" ? res.reason : eventTypeLabel(res.type))}</span>`;
+        }
+        preview.appendChild(div);
+      });
+      const n = evmPasteResults.filter((r) => r.status === "ok").length;
+      const btn = evmEl("evmPasteSave");
+      btn.textContent = t("evm.pasteSave", { n });
+      btn.disabled = n === 0;
+    }
+
+    function evmSavePaste() {
+      const ok = evmPasteResults.filter((r) => r.status === "ok");
+      if (!ok.length) return;
+      addEvents(ok);
+      ok.forEach((r) => {
+        if (r.icon) {
+          const list = customEventsByDate[r.dateKey];
+          list[list.length - 1].icon = r.icon;
+        }
+      });
+      // Keep only the lines that weren't added, so problems can be fixed and retried.
+      const lines = evmEl("evmPasteInput").value.split(/\r?\n/);
+      evmEl("evmPasteInput").value = lines.filter((_, i) => evmPasteResults[i].status === "error").join("\n");
+      showToast(t("evm.added", { n: ok.length }));
+      evmTranslateStatic();
+      evmRenderPastePreview();
+    }
+
+    function evmAllEventsSorted() {
+      const rows = [];
+      Object.keys(customEventsByDate)
+        .sort()
+        .forEach((dateKey) => customEventsByDate[dateKey].forEach((ev) => rows.push({ dateKey, ev })));
+      return rows;
+    }
+
+    function evmMoveEvent(oldKey, newKey, ev) {
+      if (oldKey === newKey) return;
+      customEventsByDate[oldKey] = customEventsByDate[oldKey].filter((e) => e.id !== ev.id);
+      if (!customEventsByDate[oldKey].length) delete customEventsByDate[oldKey];
+      (customEventsByDate[newKey] = customEventsByDate[newKey] || []).push(ev);
+      renderMonthCalendar(Number(oldKey.slice(5, 7)) - 1);
+      renderMonthCalendar(Number(newKey.slice(5, 7)) - 1);
+    }
+
+    function evmRenderList() {
+      const list = evmEl("evmList");
+      list.innerHTML = "";
+      const all = evmAllEventsSorted();
+      const q = fold(evmEl("evmSearch").value.trim());
+      const shown = q ? all.filter(({ ev }) => fold(ev.title).includes(q)) : all;
+      evmEl("evmDeleteAll").disabled = all.length === 0;
+      evmEl("evmExportCsv").disabled = all.length === 0;
+      if (!shown.length) {
+        list.innerHTML = `<div class="evm-empty">${escapeHtml(all.length ? t("evm.noMatches") : t("evm.empty"))}</div>`;
+        return;
+      }
+      let lastMonth = -1;
+      shown.forEach(({ dateKey, ev }) => {
+        const month = Number(dateKey.slice(5, 7)) - 1;
+        if (month !== lastMonth) {
+          lastMonth = month;
+          const h = document.createElement("div");
+          h.className = "evm-month-heading";
+          h.textContent = I18N[currentLang].months[month];
+          list.appendChild(h);
+        }
+        const row = document.createElement("div");
+        row.className = "evm-row";
+        row.innerHTML = `
+          <input type="date" class="form-input" min="${currentYear}-01-01" max="${currentYear}-12-31" value="${dateKey}" />
+          <select class="modal-select" aria-label="${escapeHtml(t("iconPickerLabel"))}">
+            ${EVENT_ICONS.map((ic) => `<option value="${ic}" ${ic === (ev.icon || "") ? "selected" : ""}>${ic || "—"}</option>`).join("")}
+          </select>
+          <input type="text" class="form-input" maxlength="64" value="${escapeHtml(ev.title)}" />
+          <select class="modal-select">${evmTypeOptions(ev.type)}</select>
+          <button type="button" class="btn-mini evm-style-btn">${escapeHtml(t("evm.styleBtn"))}</button>
+          <button type="button" class="evm-icon-btn" title="${escapeHtml(t("evm.deleteBtn"))}">🗑</button>`;
+        const [dateIn, iconSel, titleIn, typeSel, styleBtn, delBtn] = row.children;
+        let currentKey = dateKey;
+        const commit = () => {
+          renderMonthCalendar(Number(currentKey.slice(5, 7)) - 1);
+          scheduleSave();
+        };
+        dateIn.addEventListener("change", () => {
+          const v = dateIn.value;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !v.startsWith(String(currentYear))) {
+            dateIn.value = currentKey;
+            return;
+          }
+          evmMoveEvent(currentKey, v, ev);
+          currentKey = v;
+          scheduleSave();
+          evmRenderList();
+        });
+        iconSel.addEventListener("change", () => {
+          ev.icon = iconSel.value;
+          commit();
+        });
+        titleIn.addEventListener("change", () => {
+          const v = titleIn.value.trim();
+          if (!v) {
+            titleIn.value = ev.title;
+            return;
+          }
+          ev.title = v;
+          commit();
+        });
+        typeSel.addEventListener("change", () => {
+          // Switching type also switches to that type's colour (and icon if it was the old default).
+          const oldDefaults = EVENT_TYPE_DEFAULTS[ev.type] || {};
+          const newDefaults = EVENT_TYPE_DEFAULTS[typeSel.value];
+          if (!ev.icon || ev.icon === oldDefaults.icon) ev.icon = newDefaults.icon;
+          if (!ev.color || ev.color === oldDefaults.color) ev.color = newDefaults.color;
+          ev.type = typeSel.value;
+          iconSel.value = ev.icon;
+          commit();
+        });
+        styleBtn.addEventListener("click", () => {
+          closeEventsManager();
+          openEventModal(currentKey);
+          const fresh = (customEventsByDate[currentKey] || []).find((e) => e.id === ev.id);
+          if (fresh) startEditingExistingEvent(fresh);
+        });
+        delBtn.addEventListener("click", () => {
+          customEventsByDate[currentKey] = customEventsByDate[currentKey].filter((e) => e.id !== ev.id);
+          if (!customEventsByDate[currentKey].length) delete customEventsByDate[currentKey];
+          commit();
+          evmTranslateStatic();
+          evmRenderList();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function csvField(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 1000);
+    }
+
+    function evmExportCsv() {
+      const lines = ["date,title,type,icon"];
+      evmAllEventsSorted().forEach(({ dateKey, ev }) =>
+        lines.push([dateKey, ev.title, ev.type, ev.icon || ""].map(csvField).join(","))
+      );
+      // BOM so Excel opens Polish/Turkish characters correctly.
+      downloadBlob(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), `calendar-${currentYear}-events.csv`);
+    }
+
+    function evmDeleteAll() {
+      const n = countCustomEvents();
+      if (!n || !window.confirm(t("evm.confirmDeleteAll", { n }))) return;
+      customEventsByDate = {};
+      for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+      scheduleSave();
+      evmTranslateStatic();
+      evmRenderList();
+    }
+
+    function initEventsManager() {
+      evmEl("evmClose").addEventListener("click", closeEventsManager);
+      evmEl("eventsManager").addEventListener("click", (e) => {
+        if (e.target.id === "eventsManager") closeEventsManager();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeEventsManager();
+      });
+      document.querySelectorAll(".evm-tab").forEach((b) => b.addEventListener("click", () => evmSetTab(b.dataset.evmTab)));
+      evmEl("evmAddRow").addEventListener("click", () => {
+        const rows = evmEl("evmQuickRows").querySelectorAll(".evm-row");
+        evmAddQuickRow(true, rows[rows.length - 1] || null);
+      });
+      evmEl("evmQuickSave").addEventListener("click", evmSaveQuickRows);
+      evmEl("evmPasteInput").addEventListener("input", evmRenderPastePreview);
+      evmEl("evmPasteDefaultType").addEventListener("change", evmRenderPastePreview);
+      evmEl("evmPasteSave").addEventListener("click", evmSavePaste);
+      evmEl("evmSearch").addEventListener("input", evmRenderList);
+      evmEl("evmExportCsv").addEventListener("click", evmExportCsv);
+      evmEl("evmDeleteAll").addEventListener("click", evmDeleteAll);
+    }
+
+    /* ==========================================================================
+       19. AUTOSAVE (IndexedDB) + SAVE / OPEN PROJECT FILE
+       Everything is kept in this browser automatically. Uploaded images are
+       stored as Blobs, so photos survive a reload too.
+       ========================================================================== */
+    const blobRegistry = new Map(); // object URL -> Blob
+    (function trackObjectUrls() {
+      const origCreate = URL.createObjectURL.bind(URL);
+      const origRevoke = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = (obj) => {
+        const url = origCreate(obj);
+        if (obj instanceof Blob) blobRegistry.set(url, obj);
+        return url;
+      };
+      URL.revokeObjectURL = (url) => {
+        blobRegistry.delete(url);
+        origRevoke(url);
+      };
+    })();
+
+    const PROJECT_APP_ID = "a3-wall-calendar-studio";
+    const PROJECT_VERSION = 1;
+    const DB_NAME = "a3-calendar-studio";
+    const DB_STORE = "projects";
+    const DB_KEY = "current";
+    let persistenceReady = false;
+    let saveTimer = null;
+    let saveState = "idle"; // idle | saving | saved | error
+
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbRequest(mode, fn) {
+      return openDb().then(
+        (db) =>
+          new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, mode);
+            const req = fn(tx.objectStore(DB_STORE));
+            tx.oncomplete = () => {
+              db.close();
+              resolve(req && req.result);
+            };
+            tx.onerror = tx.onabort = () => {
+              db.close();
+              reject(tx.error);
+            };
+          })
+      );
+    }
+
+    // Walks a JSON-able value and replaces strings via `fn`.
+    function mapStrings(value, fn) {
+      if (typeof value === "string") return fn(value);
+      if (Array.isArray(value)) return value.map((v) => mapStrings(v, fn));
+      if (value && typeof value === "object") {
+        const out = {};
+        Object.keys(value).forEach((k) => (out[k] = mapStrings(value[k], fn)));
+        return out;
+      }
+      return value;
+    }
+
+    // Snapshot of the whole project. Blob URLs are replaced by stable keys
+    // and returned separately, because blob: URLs die with the page.
+    function serializeProject() {
+      const blobs = {};
+      const plain = {
+        year: currentYear,
+        lang: currentLang,
+        country: currentCountry,
+        globalThemeId,
+        zoom: previewZoomMode,
+        events: customEventsByDate,
+        cellBg: cellBgByDate,
+        months: monthsState.map((m) => ({ ...m, photos: m.photos.map((p) => ({ ...p, objectUrl: null })) }))
+      };
+      const state = mapStrings(JSON.parse(JSON.stringify(plain)), (str) => {
+        if (str === DEFAULT_DRAWING_URI) return "$defaultDrawing";
+        if (str.startsWith("blob:")) {
+          const blob = blobRegistry.get(str);
+          if (!blob) return "";
+          const key = `img-${str.slice(-12)}`;
+          blobs[key] = blob;
+          return `$blob:${key}`;
+        }
+        return str;
+      });
+      return { state, blobs };
+    }
+
+    function applyProjectState(state, blobs) {
+      const urls = {};
+      Object.keys(blobs || {}).forEach((key) => (urls[key] = URL.createObjectURL(blobs[key])));
+      const s = mapStrings(state, (str) => {
+        if (str === "$defaultDrawing") return DEFAULT_DRAWING_URI;
+        if (str.startsWith("$blob:")) return urls[str.slice(6)] || DEFAULT_DRAWING_URI;
+        return str;
+      });
+
+      if (SUPPORTED_YEARS.includes(s.year)) currentYear = s.year;
+      if (I18N[s.lang]) currentLang = s.lang;
+      if (["PL", "TR", "NONE"].includes(s.country)) currentCountry = s.country;
+      if (s.globalThemeId) globalThemeId = s.globalThemeId;
+      if (s.zoom) previewZoomMode = s.zoom;
+      customEventsByDate = s.events || {};
+      cellBgByDate = s.cellBg || {};
+      (s.months || []).forEach((m, i) => {
+        if (!monthsState[i]) return;
+        Object.assign(monthsState[i], m);
+        // Blob photos: keep objectUrl in sync so replace/reset can free them.
+        monthsState[i].photos.forEach((p) => (p.objectUrl = p.src && p.src.startsWith("blob:") ? p.src : null));
+      });
+      openFramingSlot = null;
+      document.body.classList.toggle("fit-mode", previewZoomMode === "fit");
+      renderStudioHeader();
+      updateModalStaticTranslations();
+      renderAllMonths();
+    }
+
+    function updateSaveStatus() {
+      const el = document.getElementById("saveStatus");
+      if (!el) return;
+      const map = { saving: t("project.saving"), saved: `✓ ${t("project.saved")}`, error: t("project.notSaved") };
+      el.textContent = map[saveState] || "";
+      el.classList.toggle("is-error", saveState === "error");
+    }
+
+    function scheduleSave() {
+      if (!persistenceReady) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveToBrowser, 700);
+    }
+
+    function saveToBrowser() {
+      if (!persistenceReady) return Promise.resolve();
+      saveState = "saving";
+      updateSaveStatus();
+      const { state, blobs } = serializeProject();
+      return dbRequest("readwrite", (store) =>
+        store.put({ app: PROJECT_APP_ID, version: PROJECT_VERSION, savedAt: Date.now(), state, blobs }, DB_KEY)
+      )
+        .then(() => {
+          saveState = "saved";
+          updateSaveStatus();
+        })
+        .catch((err) => {
+          console.warn("Autosave failed:", err);
+          saveState = "error";
+          updateSaveStatus();
+        });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function saveProjectFile() {
+      const { state, blobs } = serializeProject();
+      const images = {};
+      for (const key of Object.keys(blobs)) images[key] = await blobToDataUrl(blobs[key]);
+      const json = JSON.stringify({ app: PROJECT_APP_ID, version: PROJECT_VERSION, savedAt: new Date().toISOString(), state, images });
+      downloadBlob(new Blob([json], { type: "application/json" }), `my-calendar-${currentYear}.json`);
+      showToast(t("project.downloaded"));
+    }
+
+    async function openProjectFile(file) {
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || data.app !== PROJECT_APP_ID || !data.state) throw new Error("not a project");
+        const blobs = {};
+        for (const key of Object.keys(data.images || {})) {
+          blobs[key] = await (await fetch(data.images[key])).blob();
+        }
+        applyProjectState(data.state, blobs);
+        persistenceReady = true;
+        await saveToBrowser();
+        showToast(t("project.opened"));
+      } catch (err) {
+        console.warn("Open project failed:", err);
+        showToast(t("project.openFailed"));
+      }
+    }
+
+    function startNewProject() {
+      if (!window.confirm(t("project.confirmNew"))) return;
+      persistenceReady = false;
+      clearTimeout(saveTimer);
+      dbRequest("readwrite", (store) => store.delete(DB_KEY))
+        .catch(() => {})
+        .then(() => window.location.reload());
+    }
+
+    function initPersistence() {
+      // Any interaction may change the project; saving is debounced and cheap.
+      ["click", "input", "change", "drop", "pointerup", "keyup"].forEach((type) =>
+        document.addEventListener(type, scheduleSave, true)
+      );
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden" && saveTimer) {
+          clearTimeout(saveTimer);
+          saveToBrowser();
+        }
+      });
+
+      dbRequest("readonly", (store) => store.get(DB_KEY))
+        .then((saved) => {
+          if (saved && saved.app === PROJECT_APP_ID && saved.state) {
+            applyProjectState(saved.state, saved.blobs);
+            showToast(t("project.restored"));
+          }
+          persistenceReady = true;
+          saveState = saved ? "saved" : "idle";
+          updateSaveStatus();
+        })
+        .catch((err) => {
+          console.warn("Could not open browser storage:", err);
+          saveState = "error";
+          updateSaveStatus();
+        });
+    }
+
+    window.addEventListener("load", () => {
+      initEventsManager();
+      initPersistence();
+    });
+  </script>
+
 </body>
 </html>
