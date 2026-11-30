@@ -2505,6 +2505,7 @@
           allSelected: "All 12 months selected for A3 PDF export.",
           noneSelected: "All months deselected.",
           selectAtLeastOne: "Select at least 1 month before exporting to A3 PDF.",
+          loadingPhotos: "Loading {n} photos before export…",
           filledAllTheme: "Filled all 12 months with the \"{theme}\" theme.",
           resetAllArt: "Reset all 12 months to the default scenic drawing.",
           filledMonthTheme: "Filled {month} 2027 with \"{theme}\" photos.",
@@ -2678,6 +2679,7 @@
           allSelected: "Zaznaczono wszystkie 12 miesięcy do eksportu PDF A3.",
           noneSelected: "Odznaczono wszystkie miesiące.",
           selectAtLeastOne: "Zaznacz co najmniej 1 miesiąc przed eksportem do PDF.",
+          loadingPhotos: "Wczytywanie zdjęć przed eksportem ({n})…",
           filledAllTheme: "Wypełniono wszystkie 12 miesięcy motywem „{theme}”.",
           resetAllArt: "Przywrócono domyślny rysunek we wszystkich 12 miesiącach.",
           filledMonthTheme: "Wypełniono {month} 2027 zdjęciami z motywu „{theme}”.",
@@ -2851,6 +2853,7 @@
           allSelected: "A3 PDF aktarımı için 12 ayın tümü seçildi.",
           noneSelected: "Tüm ayların seçimi kaldırıldı.",
           selectAtLeastOne: "PDF aktarmadan önce en az 1 ay seçin.",
+          loadingPhotos: "Dışa aktarmadan önce {n} fotoğraf yükleniyor…",
           filledAllTheme: "Tüm 12 ay \"{theme}\" temasıyla dolduruldu.",
           resetAllArt: "Tüm 12 ay varsayılan manzara çizimine sıfırlandı.",
           filledMonthTheme: "{month} 2027 \"{theme}\" fotoğraflarıyla dolduruldu.",
@@ -3112,19 +3115,32 @@
 
     const DEFAULT_DRAWING_URI = buildThemedIllustrationUri("nature", 0);
 
+    // Themed photos come from LoremFlickr (Flickr photos by keyword). The `lock`
+    // number pins one specific photo, so each theme has a stable pool of
+    // PHOTOS_PER_THEME photos: 10 slots x 12 months, no repeats across months.
+    const PHOTOS_PER_THEME = 120;
+    const PHOTOS_PER_MONTH = 10;
+
+    function buildThemePhotoUrl(themeObj, poolIdx) {
+      const themeIdx = PHOTO_THEMES.indexOf(themeObj);
+      // Offset locks per theme so themes sharing a keyword never share photos.
+      const lock = themeIdx * PHOTOS_PER_THEME + poolIdx + 1;
+      return `https://loremflickr.com/1200/1000/${themeObj.tags}?lock=${lock}`;
+    }
+
     const PHOTO_THEMES = [
-      { id: "dogs", labels: { en: "Dogs", pl: "Psy", tr: "Köpekler" }, ids: ["1025", "169", "237", "582", "837", "1062", "433", "599", "659", "718"] },
-      { id: "cats", labels: { en: "Cats", pl: "Koty", tr: "Kediler" }, ids: ["127", "219", "40", "577", "611", "777", "823", "910", "976", "1074"] },
-      { id: "pets", labels: { en: "Pets", pl: "Zwierzęta domowe", tr: "Evcil Hayvanlar" }, ids: ["1025", "237", "169", "219", "582", "837", "40", "577", "659", "718"] },
-      { id: "nature", labels: { en: "Nature", pl: "Natura", tr: "Doğa" }, ids: ["1015", "1016", "1018", "1019", "1020", "1039", "1043", "1044", "1050", "1051"] },
-      { id: "nightLights", labels: { en: "Night Lights", pl: "Światła nocy", tr: "Gece Işıkları" }, ids: ["1022", "1026", "1029", "1031", "1032", "1033", "1037", "1041", "1042", "1045"] },
-      { id: "cityViews", labels: { en: "City Views", pl: "Widoki miast", tr: "Şehir Manzaraları" }, ids: ["1031", "1033", "1038", "1040", "1048", "1060", "1063", "1064", "1065", "1066"] },
-      { id: "mountains", labels: { en: "Mountains", pl: "Góry", tr: "Dağlar" }, ids: ["1018", "1036", "1039", "1043", "1053", "1054", "1055", "1056", "1057", "1058"] },
-      { id: "ocean", labels: { en: "Ocean & Beaches", pl: "Ocean i plaże", tr: "Okyanus ve Plajlar" }, ids: ["1011", "1015", "1051", "1061", "1067", "1068", "1069", "1070", "1071", "1072"] },
-      { id: "botanicals", labels: { en: "Botanicals", pl: "Rośliny i kwiaty", tr: "Bitkiler ve Çiçekler" }, ids: ["106", "112", "118", "126", "133", "134", "135", "136", "140", "146"] },
-      { id: "wildlife", labels: { en: "Wildlife", pl: "Dzika przyroda", tr: "Vahşi Yaşam" }, ids: ["1024", "1074", "1084", "219", "237", "582", "599", "659", "718", "837"] },
-      { id: "architecture", labels: { en: "Architecture", pl: "Architektura", tr: "Mimari" }, ids: ["1031", "1040", "1048", "1060", "1063", "1064", "1065", "1066", "1076", "1078"] },
-      { id: "seasons", labels: { en: "Seasons", pl: "Pory roku", tr: "Mevsimler" }, ids: ["1016", "1019", "1020", "1029", "1035", "1036", "1044", "1050", "1053", "1057"] }
+      { id: "dogs", labels: { en: "Dogs", pl: "Psy", tr: "Köpekler" }, tags: "dog" },
+      { id: "cats", labels: { en: "Cats", pl: "Koty", tr: "Kediler" }, tags: "cat" },
+      { id: "pets", labels: { en: "Pets", pl: "Zwierzęta domowe", tr: "Evcil Hayvanlar" }, tags: "puppy,kitten,pet" },
+      { id: "nature", labels: { en: "Nature", pl: "Natura", tr: "Doğa" }, tags: "nature,forest,landscape" },
+      { id: "nightLights", labels: { en: "Night Lights", pl: "Światła nocy", tr: "Gece Işıkları" }, tags: "night,stars,citylights" },
+      { id: "cityViews", labels: { en: "City Views", pl: "Widoki miast", tr: "Şehir Manzaraları" }, tags: "city,skyline" },
+      { id: "mountains", labels: { en: "Mountains", pl: "Góry", tr: "Dağlar" }, tags: "mountains" },
+      { id: "ocean", labels: { en: "Ocean & Beaches", pl: "Ocean i plaże", tr: "Okyanus ve Plajlar" }, tags: "beach,ocean" },
+      { id: "botanicals", labels: { en: "Botanicals", pl: "Rośliny i kwiaty", tr: "Bitkiler ve Çiçekler" }, tags: "flowers,botanical" },
+      { id: "wildlife", labels: { en: "Wildlife", pl: "Dzika przyroda", tr: "Vahşi Yaşam" }, tags: "wildlife,animal" },
+      { id: "architecture", labels: { en: "Architecture", pl: "Architektura", tr: "Mimari" }, tags: "architecture,building" },
+      { id: "seasons", labels: { en: "Seasons", pl: "Pory roku", tr: "Mevsimler" }, tags: "autumn,winter,spring,summer" }
     ];
 
     let currentLang = "en";
@@ -3535,7 +3551,7 @@
         }
         openFramingSlot = null;
         document.querySelectorAll(".framing-popover.open").forEach((el) => el.classList.remove("open"));
-        window.print();
+        loadAllPhotosThenPrint();
       });
 
       document.getElementById("globalThemeSelect").addEventListener("change", (e) => {
@@ -3553,6 +3569,40 @@
       });
     }
 
+    // Photos are lazy-loaded, so months that were never scrolled into view may
+    // not have their images yet. Load every photo on the selected pages first
+    // (giving up after 20s so a dead image can't block printing), then print.
+    let isPreparingPrint = false;
+    function loadAllPhotosThenPrint() {
+      if (isPreparingPrint) return;
+      const imgs = Array.from(
+        document.querySelectorAll(".month-unit:not(.excluded-page) .photo-slot img")
+      );
+      imgs.forEach((img) => {
+        img.loading = "eager";
+      });
+      const pending = imgs.filter((img) => !img.complete);
+      if (pending.length === 0) {
+        window.print();
+        return;
+      }
+
+      isPreparingPrint = true;
+      showToast(t("toasts.loadingPhotos", { n: pending.length }));
+      const waitForImg = (img) =>
+        new Promise((resolve) => {
+          if (img.complete) return resolve();
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      const timeout = new Promise((resolve) => setTimeout(resolve, 20000));
+      Promise.race([Promise.all(pending.map(waitForImg)), timeout]).then(() => {
+        isPreparingPrint = false;
+        // Give fallback images swapped in by onerror a moment to decode.
+        setTimeout(() => window.print(), 150);
+      });
+    }
+
     function applyThemeToMonth(monthIndex, themeId, staggerOffset = 0) {
       const state = monthsState[monthIndex];
       const themeObj = getThemeObj(themeId);
@@ -3564,10 +3614,9 @@
           URL.revokeObjectURL(photo.objectUrl);
           photo.objectUrl = null;
         }
-        const poolIdx = (staggerOffset + slotIdx) % themeObj.ids.length;
-        const picId = themeObj.ids[poolIdx];
+        const poolIdx = (staggerOffset + slotIdx) % PHOTOS_PER_THEME;
         const fallbackUri = buildThemedIllustrationUri(themeObj.id, poolIdx);
-        photo.src = `https://picsum.photos/id/${picId}/1200/1000`;
+        photo.src = buildThemePhotoUrl(themeObj, poolIdx);
         photo.fallbackSrc = fallbackUri;
         photo.alt = `${getThemeLabel(themeObj)} #${poolIdx + 1}`;
         photo.objectPosX = 50;
@@ -3583,7 +3632,7 @@
     function fillAllMonthsWithTheme(themeId) {
       const themeObj = getThemeObj(themeId);
       for (let m = 0; m < 12; m++) {
-        applyThemeToMonth(m, themeObj.id, m);
+        applyThemeToMonth(m, themeObj.id, m * PHOTOS_PER_MONTH);
       }
       showToast(t("toasts.filledAllTheme", { theme: getThemeLabel(themeObj) }));
     }
@@ -3807,7 +3856,7 @@
 
       bar.querySelector(".btn-fill-month").addEventListener("click", () => {
         const chosenId = themeSel.value;
-        applyThemeToMonth(monthIndex, chosenId, monthIndex * 2);
+        applyThemeToMonth(monthIndex, chosenId, monthIndex * PHOTOS_PER_MONTH);
         const thObj = getThemeObj(chosenId);
         showToast(t("toasts.filledMonthTheme", { month: monthTitle, theme: getThemeLabel(thObj) }));
       });
@@ -3949,6 +3998,8 @@
         if (isPopoverOpen) slot.classList.add("popover-open");
 
         const img = document.createElement("img");
+        img.loading = "lazy";
+        img.decoding = "async";
         img.src = photo.src;
         img.alt = photo.alt;
         applyImageFramingStyles(img, photo);
