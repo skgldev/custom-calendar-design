@@ -700,12 +700,21 @@
       color: #0f172a;
     }
 
+    /* The A3 page keeps its real 297x420mm layout box and is scaled with a
+       transform. The wrapper takes the scaled size and clips the unscaled
+       box, otherwise phones widen the whole page to fit 1122px. */
     .scale-wrapper {
       position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+      max-width: none;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: opacity 0.2s ease;
+    }
+
+    .scale-wrapper > .a3-page {
+      position: absolute;
+      top: 0;
+      left: 0;
     }
 
     /* ==========================================================================
@@ -723,8 +732,7 @@
       overflow: hidden;
       page-break-after: always;
       break-after: page;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
-      transform-origin: top center;
+      transform-origin: top left;
       flex-shrink: 0;
     }
 
@@ -2117,6 +2125,186 @@
     .evm-preview-date { font-weight: 700; min-width: 92px; }
     .evm-preview-type { margin-left: auto; font-size: 11px; opacity: 0.8; white-space: nowrap; }
     .evm-style-btn { white-space: nowrap; }
+    .btn-modal-save:disabled { opacity: 0.45; cursor: not-allowed; }
+
+
+    /* ==========================================================================
+       10. RESPONSIVE LAYOUT & TOUCH SUPPORT
+       ========================================================================== */
+    .photo-stage.custom-arrange-active .photo-slot,
+    .resize-handle,
+    .custom-move-pill {
+      touch-action: none;
+    }
+
+
+    /* Docked photo panel (phones / narrow windows) */
+    .photo-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2400;
+      background: #ffffff;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25);
+      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .photo-sheet[hidden] { display: none; }
+    .photo-sheet-header { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #0f172a; }
+    .photo-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .photo-sheet-actions button {
+      flex: 1 1 calc(33% - 8px);
+      min-height: 42px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .photo-sheet-actions button.is-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .photo-sheet-sliders { display: flex; flex-direction: column; gap: 10px; }
+    .photo-sheet-sliders label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #334155; }
+    .photo-sheet-sliders input[type="range"] { width: 100%; height: 28px; }
+    .photo-slot.sheet-target { outline: 3px solid #2563eb !important; outline-offset: -3px; }
+    @media (max-width: 760px) {
+      .photo-slot .photo-slot-overlay { display: none; }
+    }
+
+    @media (hover: none) {
+      .photo-slot .photo-slot-overlay {
+        pointer-events: none;
+      }
+      .photo-slot.touch-active .photo-slot-overlay,
+      .photo-slot.popover-open .photo-slot-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .photo-slot:hover:not(.touch-active):not(.popover-open) .photo-slot-overlay {
+        opacity: 0;
+      }
+      .day-edit-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .studio-bar {
+        position: static;
+      }
+      .month-unit {
+        scroll-margin-top: 12px;
+      }
+      .studio-bar-inner {
+        padding: 8px 12px;
+      }
+      .month-jump-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        scrollbar-width: none;
+      }
+      .month-jump-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .studio-group {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .studio-workspace {
+        padding: 14px 10px 60px;
+        gap: 28px;
+      }
+      .studio-spec-pill {
+        display: none;
+      }
+      .studio-bar-inner > .studio-group,
+      .studio-bar-secondary .studio-group {
+        width: 100%;
+      }
+      .studio-bar-secondary .studio-select {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .btn-export-pdf {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+      .month-control-bar {
+        padding: 10px;
+        border-radius: 10px 10px 0 0;
+      }
+      .control-cluster,
+      .preset-strip {
+        flex-wrap: wrap;
+      }
+      .count-pills-group {
+        flex-wrap: wrap;
+      }
+
+      /* Dialogs become full-screen sheets */
+      .modal-backdrop {
+        padding: 0;
+        align-items: stretch;
+      }
+      .modal-card {
+        max-width: none;
+        max-height: none;
+        height: 100%;
+        border-radius: 0;
+      }
+      .modal-header,
+      .modal-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .evm-tabs {
+        padding: 6px 10px 0;
+      }
+
+      /* Events manager rows stack into small cards */
+      .evm-row,
+      .evm-rows .evm-row,
+      .evm-list .evm-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+        padding: 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
+      }
+      .evm-rows .evm-row > input[type="text"] {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      .evm-rows .evm-row > .evm-icon-btn {
+        grid-column: 3;
+        grid-row: 1;
+      }
+      .evm-list .evm-row > input[type="date"] {
+        grid-column: 1 / 3;
+      }
+      .evm-list .evm-row > input[type="text"] {
+        grid-column: 1 / -1;
+      }
+      .evm-list .evm-row > .evm-style-btn {
+        height: 34px;
+      }
+      .evm-row .form-input,
+      .evm-row .modal-select {
+        font-size: 16px; /* stops iOS zooming into focused fields */
+      }
+    }
 
     /* ==========================================================================
        8. EXACT A3 PORTRAIT PRINT MEDIA OVERRIDES
@@ -2164,12 +2352,15 @@
         margin: 0 !important;
         padding: 0 !important;
         display: block !important;
+        overflow: visible !important;
+        box-shadow: none !important;
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
       }
 
       .a3-page {
+        position: static !important;
         width: 297mm !important;
         height: 420mm !important;
         padding: 13mm !important;
@@ -2211,6 +2402,16 @@
     <!-- Dynamically populated with January - December 2027 A3 pages -->
   </main>
 
+
+  <!-- Docked photo panel for small screens (mirrors the in-page photo controls) -->
+  <div class="photo-sheet no-print" id="photoSheet" role="dialog" aria-modal="false" aria-labelledby="photoSheetTitle" hidden>
+    <div class="photo-sheet-header">
+      <strong id="photoSheetTitle"></strong>
+      <button type="button" class="btn-modal-close" id="photoSheetClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="photo-sheet-actions" id="photoSheetActions"></div>
+    <div class="photo-sheet-sliders" id="photoSheetSliders"></div>
+  </div>
 
   <!-- ========================================================================
        EVENTS & IMPORTANT DATES MANAGER (bulk add / paste / list) (.no-print)
@@ -3310,7 +3511,6 @@
           <circle cx="${260 + shift * 2}" cy="210" r="85" fill="${sun}" opacity="0.85"/>
           <path d="M0 610 Q320 430 640 590 T1200 540 L1200 900 L0 900 Z" fill="${hill}" opacity="0.85"/>
           <path d="M0 700 Q410 560 820 710 T1200 660 L1200 900 L0 900 Z" fill="${accent}"/>
-          <text x="60" y="835" font-family="Inter, sans-serif" font-size="34" font-weight="700" fill="#ffffff" opacity="0.9">${themeKey.toUpperCase()} · #${index + 1}</text>
         </svg>
       `;
       return `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
@@ -4450,6 +4650,38 @@
 
         const popover = buildFramingPopover(monthIndex, slotIdx, photo, img, slot, isPopoverOpen);
 
+        // Touch screens have no hover: the first tap reveals the photo's buttons
+        // (they are not tappable while hidden), a second tap on the photo acts.
+        slot.addEventListener(
+          "pointerdown",
+          (e) => {
+            slot.dataset.downX = String(e.clientX);
+            slot.dataset.downY = String(e.clientY);
+          },
+          true
+        );
+        slot.addEventListener(
+          "click",
+          (e) => {
+            // Small screens: the page is scaled too small for in-page buttons,
+            // so a tap opens the docked photo panel instead.
+            if (PHOTO_SHEET_MQ.matches) {
+              // Let forwarded clicks on the slot's own buttons/inputs through.
+              if (e.target.closest(".framing-popover, button, input")) return;
+              e.stopImmediatePropagation();
+              const moved = Math.hypot(e.clientX - Number(slot.dataset.downX || e.clientX), e.clientY - Number(slot.dataset.downY || e.clientY));
+              if (moved < 8) openPhotoSheet(monthIndex, slotIdx);
+              return;
+            }
+            if (!IS_TOUCH_UI() || slot.classList.contains("touch-active")) return;
+            if (e.target.closest(".framing-popover")) return;
+            document.querySelectorAll(".photo-slot.touch-active").forEach((el) => el.classList.remove("touch-active"));
+            slot.classList.add("touch-active");
+            e.stopImmediatePropagation();
+          },
+          true
+        );
+
         if (!isCustom) {
           slot.addEventListener("click", (e) => {
             if (e.target.closest(".framing-popover") || e.target.closest("button")) return;
@@ -4522,6 +4754,15 @@
         container.appendChild(slot);
       });
     }
+
+    const IS_TOUCH_UI = () => window.matchMedia("(hover: none)").matches;
+    const PHOTO_SHEET_MQ = window.matchMedia("(max-width: 760px)");
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".photo-slot")) {
+        document.querySelectorAll(".photo-slot.touch-active").forEach((el) => el.classList.remove("touch-active"));
+      }
+    });
 
     function applyImageFramingStyles(imgEl, photo) {
       const x = photo.objectPosX ?? 50;
@@ -5339,17 +5580,25 @@
       const naturalHeight = samplePage.offsetHeight;
       if (!naturalWidth || !naturalHeight) return;
 
+      // Measure the workspace's content box (not window.innerWidth, which
+      // mobile browsers inflate when anything overflows).
+      const workspace = document.getElementById("studioWorkspace");
+      const wsStyle = workspace ? getComputedStyle(workspace) : null;
+      const availableWidth = workspace
+        ? workspace.clientWidth - parseFloat(wsStyle.paddingLeft) - parseFloat(wsStyle.paddingRight)
+        : document.documentElement.clientWidth - 32;
+
       let scale = 1;
       if (previewZoomMode === "fit") {
-        const availableWidth = Math.max(300, window.innerWidth - 40);
-        scale = Math.min(availableWidth / naturalWidth, 1);
+        scale = Math.min(Math.max(availableWidth, 240) / naturalWidth, 1);
       } else {
         scale = Number(previewZoomMode) || 1;
       }
 
       const scaledWidth = Math.round(naturalWidth * scale);
       const scaledHeight = Math.round(naturalHeight * scale);
-      const barWidth = Math.max(scaledWidth, Math.min(window.innerWidth - 32, 960));
+      // Control bar: as wide as the page, but at least ~960px when there is room.
+      const barWidth = Math.max(scaledWidth, Math.min(availableWidth, 960));
 
       for (let m = 0; m < 12; m++) {
         const page = document.getElementById(`a3-page-${m}`);
@@ -6557,8 +6806,120 @@
         });
     }
 
+
+    /* ==========================================================================
+       20. DOCKED PHOTO PANEL FOR SMALL SCREENS
+       Mirrors the photo's in-page buttons and framing sliders at a usable size
+       and forwards every tap / slider move to the originals.
+       ========================================================================== */
+    let photoSheetTarget = null;
+
+    function getSlotEl(monthIndex, slotIdx) {
+      return document.querySelector(`#photo-stage-${monthIndex} .photo-slot[data-slot="${slotIdx}"]`);
+    }
+
+    function closePhotoSheet() {
+      const sheet = document.getElementById("photoSheet");
+      if (sheet) sheet.hidden = true;
+      document.querySelectorAll(".photo-slot.sheet-target").forEach((el) => el.classList.remove("sheet-target"));
+      photoSheetTarget = null;
+    }
+
+    function openPhotoSheet(monthIndex, slotIdx) {
+      const slot = getSlotEl(monthIndex, slotIdx);
+      if (!slot) return;
+      photoSheetTarget = { monthIndex, slotIdx };
+      document.querySelectorAll(".photo-slot.sheet-target").forEach((el) => el.classList.remove("sheet-target"));
+      slot.classList.add("sheet-target");
+
+      document.getElementById("photoSheetTitle").textContent = `${I18N[currentLang].months[monthIndex]} · #${slotIdx + 1}`;
+      const actions = document.getElementById("photoSheetActions");
+      actions.innerHTML = "";
+      const framingBtn = slot.querySelector(".overlay-bottom-row > .slot-action-btn:last-child");
+      slot.querySelectorAll(".photo-slot-overlay .slot-action-btn").forEach((orig) => {
+        if (orig === framingBtn) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = orig.textContent === "×" ? `✕ ${t("evm.deleteBtn")}` : orig.textContent;
+        if (orig.classList.contains("danger-btn")) btn.classList.add("is-danger");
+        btn.addEventListener("click", () => {
+          orig.click();
+          // Most actions re-render the photos; re-open on the same slot if it still exists.
+          setTimeout(() => {
+            const removed = orig.classList.contains("danger-btn");
+            if (!removed && getSlotEl(monthIndex, slotIdx)) openPhotoSheet(monthIndex, slotIdx);
+            else closePhotoSheet();
+          }, 50);
+        });
+        actions.appendChild(btn);
+      });
+
+      const sliders = document.getElementById("photoSheetSliders");
+      sliders.innerHTML = "";
+      const pop = slot.querySelector(".framing-popover");
+      if (pop) {
+        pop.querySelectorAll(".framing-slider-row").forEach((row) => {
+          const orig = row.querySelector('input[type="range"]');
+          const [nameEl, valEl] = row.querySelectorAll(".framing-slider-label span");
+          const wrap = document.createElement("div");
+          const label = document.createElement("label");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = nameEl.textContent;
+          const valSpan = document.createElement("span");
+          valSpan.textContent = valEl.textContent;
+          label.append(nameSpan, valSpan);
+          const rng = document.createElement("input");
+          rng.type = "range";
+          rng.min = orig.min;
+          rng.max = orig.max;
+          rng.step = orig.step;
+          rng.value = orig.value;
+          rng.addEventListener("input", () => {
+            orig.value = rng.value;
+            orig.dispatchEvent(new Event("input", { bubbles: true }));
+            valSpan.textContent = valEl.textContent;
+          });
+          wrap.append(label, rng);
+          sliders.appendChild(wrap);
+        });
+        const resetOrig = pop.querySelector(".framing-reset-btn");
+        const reset = document.createElement("button");
+        reset.type = "button";
+        reset.className = "btn-mini";
+        reset.textContent = resetOrig.textContent;
+        reset.addEventListener("click", () => {
+          resetOrig.click();
+          openPhotoSheet(monthIndex, slotIdx);
+        });
+        sliders.appendChild(reset);
+      }
+      const sheet = document.getElementById("photoSheet");
+      const wasHidden = sheet.hidden;
+      sheet.hidden = false;
+      // Keep the photo visible above the panel so framing changes can be seen.
+      if (wasHidden) {
+        const r = slot.getBoundingClientRect();
+        const visibleBottom = window.innerHeight - sheet.offsetHeight;
+        if (r.top < 8 || r.bottom > visibleBottom) window.scrollBy({ top: r.top - 12, behavior: "smooth" });
+      }
+    }
+
+    function initPhotoSheet() {
+      document.getElementById("photoSheetClose").addEventListener("click", closePhotoSheet);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePhotoSheet();
+      });
+      document.addEventListener("click", (e) => {
+        if (photoSheetTarget && !e.target.closest("#photoSheet") && !e.target.closest(".photo-slot")) closePhotoSheet();
+      });
+      PHOTO_SHEET_MQ.addEventListener("change", () => {
+        if (!PHOTO_SHEET_MQ.matches) closePhotoSheet();
+      });
+    }
+
     window.addEventListener("load", () => {
       initEventsManager();
+      initPhotoSheet();
       initPersistence();
     });
   </script>
