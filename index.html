@@ -4024,9 +4024,7 @@
           btnForward.textContent = t("frontBtn");
           btnForward.addEventListener("click", (e) => {
             e.stopPropagation();
-            const maxZ = Math.max(...state.photos.map((p) => p.zIndex || 1));
-            photo.zIndex = maxZ + 1;
-            slot.style.zIndex = String(photo.zIndex);
+            restackPhotoInMonth(monthIndex, slotIdx, "front");
           });
 
           const btnBack = document.createElement("button");
@@ -4035,8 +4033,7 @@
           btnBack.textContent = t("backBtn");
           btnBack.addEventListener("click", (e) => {
             e.stopPropagation();
-            photo.zIndex = Math.max(1, (photo.zIndex || 1) - 1);
-            slot.style.zIndex = String(photo.zIndex);
+            restackPhotoInMonth(monthIndex, slotIdx, "back");
           });
 
           topActions.appendChild(btnForward);
@@ -4358,6 +4355,30 @@
         window.addEventListener("pointermove", onPointerMove);
         window.addEventListener("pointerup", onPointerUp);
       });
+    }
+
+    // Moves one visible photo to the very front or very back of the stack,
+    // then renumbers all visible photos 1..n so layers stay compact.
+    function restackPhotoInMonth(monthIndex, slotIdx, direction) {
+      const state = monthsState[monthIndex];
+      const visible = state.photos.slice(0, state.photoCount);
+      const order = visible
+        .map((p, idx) => ({ p, idx, z: p.zIndex || idx + 1 }))
+        .sort((a, b) => a.z - b.z || a.idx - b.idx)
+        .filter((entry) => entry.idx !== slotIdx);
+      const target = { p: visible[slotIdx], idx: slotIdx };
+      if (direction === "front") order.push(target);
+      else order.unshift(target);
+      order.forEach((entry, i) => {
+        entry.p.zIndex = i + 1;
+      });
+      const stage = document.getElementById(`photo-stage-${monthIndex}`);
+      if (stage) {
+        stage.querySelectorAll(".photo-slot").forEach((el) => {
+          const p = visible[Number(el.dataset.slot)];
+          if (p) el.style.zIndex = String(p.zIndex);
+        });
+      }
     }
 
     function swapPhotosInMonth(monthIndex, idxA, idxB) {
