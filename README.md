@@ -1,21 +1,35 @@
-# 2027 A3 Wall Calendar Studio
+# A3 Wall Calendar Studio
 
-A single-page, in-browser designer for a 12-month **A3 portrait (297 × 420 mm)** wall calendar for 2027.
+Design your own printable **A3 portrait (297 × 420 mm)** wall calendar in the browser: family photos on top, a month grid with your birthdays and special days below.
 
 **▶ Open the app: https://skgldev.github.io/custom-calendar-design/**
 
-No install or build step — it is one self-contained `index.html`. You can also just download it and open it in a browser.
+No install, no account, no build step. It is one self-contained `index.html`, so you can also download it and open it locally. Works on desktop, tablets and phones.
 
 ## Features
 
-- **Photos per month** – 1 to 10 photos, layout presets, or *Custom Arrange* (drag to move / resize on a snap grid)
+**Photos**
+- 1–10 photos per month, layout presets, or *Custom Arrange* (drag to move / resize on a snap grid, layer order)
 - Upload your own photos (or drag & drop), swap photos by dragging, per-photo zoom & pan framing
-- Photo themes (Nature, Pets, City Views, …) for one month or all 12 at once
+- 12 photo themes (Dogs, Mountains, Ocean, …) with 120 photos each, so all 12 months can be filled without repeats
 - Adjustable photo gap and corner rounding, applicable to all months
-- **Events** on any day: emoji, badge style, font, size and colour, plus day-cell background patterns or images
-- Built-in public holidays for **Poland** and **Turkey**
+
+**Dates & events**
+- **Events & Dates manager** for adding many dates at once:
+  - *Quick add*: a row per event, press Enter for the next row
+  - *Paste a list*: one event per line, straight from your notes or a spreadsheet, e.g. `12.03 Mom's birthday`, `5 May – Grandpa`, `Anna; 24/12; birthday` (EN/PL/TR month names, CSV, live preview)
+  - *All events*: search, edit, re-date or delete any event; export to CSV
+- Per-day styling: emoji, badge style, font, size and colour, plus patterned or photo backgrounds for special days
+- Public holidays for **Poland** and **Turkey** (or none), calculated for the chosen year
+
+**Calendar**
+- Choose the year (2026–2030); your events move with it
 - Interface in **English, Polish and Turkish**
 - Choose which months to include and export them as A3 pages
+
+**Your work is saved**
+- Everything (including uploaded photos) is saved automatically in your browser
+- *Save Project* downloads a single file you can open later or on another computer with *Open Project*
 
 ## Exporting to PDF
 
@@ -25,6 +39,9 @@ Click **Export Selected to A3 PDF**. This opens the browser's print dialog, wher
 2. Make sure the paper size is **A3**
 3. Enable **Background graphics**
 
-Chrome / Edge give the most reliable results.
+Chrome / Edge give the most reliable results. For sharp prints, use your own photos at least ~2500 px wide.
 
-> Note: your work is not saved — reloading the page resets everything.
+## Notes
+
+- Turkish religious holidays (Ramazan / Kurban Bayramı) follow the lunar calendar and are included for years with officially published dates (currently 2026 and 2027). For later years, add them via *Events & Dates* once announced.
+- Theme photos come from [LoremFlickr](https://loremflickr.com/) (Flickr photos by keyword); quality varies, so replace any you don't like.
