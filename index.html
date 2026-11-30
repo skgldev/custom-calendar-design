@@ -736,12 +736,21 @@
     /* ==========================================================================
        5. TOP HALF (.photo-stage, 48% HEIGHT): 60-COL x 12-ROW SNAP GRID
        ========================================================================== */
+    /*
+      The 60x12 snap grid has no track gap: a CSS gap would be applied between
+      all 59 column tracks (59 x 7mm > page width) and overflow the page.
+      Instead each slot is inset by half the gap, and the stage is grown by
+      half the gap on every side so outer photo edges stay flush with the page
+      margins while neighbouring photos are exactly one gap apart.
+    */
     .photo-stage {
-      height: 48%;
+      --half-gap: calc(var(--photo-gap, 4mm) / 2);
+      height: calc(48% + var(--photo-gap, 4mm));
+      margin: calc(var(--half-gap) * -1);
       display: grid;
-      grid-template-columns: repeat(60, 1fr);
-      grid-template-rows: repeat(12, 1fr);
-      gap: var(--photo-gap, 4mm);
+      grid-template-columns: repeat(60, minmax(0, 1fr));
+      grid-template-rows: repeat(12, minmax(0, 1fr));
+      gap: 0;
       position: relative;
       user-select: none;
     }
@@ -749,7 +758,7 @@
     .photo-stage.custom-arrange-active::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: var(--half-gap);
       pointer-events: none;
       z-index: 1;
       background-image:
@@ -761,8 +770,7 @@
     }
 
     .photo-slot {
-      width: 100%;
-      height: 100%;
+      margin: var(--half-gap, 2mm);
       min-width: 0;
       min-height: 0;
       background-color: #f8fafc;
@@ -3464,6 +3472,7 @@
           renderStudioHeader();
           updateModalStaticTranslations();
           for (let m = 0; m < 12; m++) {
+            updateMonthPageTitle(m);
             renderMonthControlBar(m);
             renderMonthPhotos(m);
             renderMonthCalendar(m);
@@ -4954,6 +4963,14 @@
       }
 
       return selectedCount;
+    }
+
+    function updateMonthPageTitle(monthIndex) {
+      const page = document.getElementById(`a3-page-${monthIndex}`);
+      if (!page) return;
+      page.setAttribute("aria-label", `${I18N[currentLang].months[monthIndex]} ${YEAR} A3 Calendar Page`);
+      const titleEl = page.querySelector(".month-title");
+      if (titleEl) titleEl.textContent = I18N[currentLang].monthsUpper[monthIndex];
     }
 
     function updateAllScales() {
