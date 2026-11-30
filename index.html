@@ -2053,6 +2053,12 @@
         display: block !important;
       }
 
+      /* Must come after (and be more specific than) .month-unit above,
+         otherwise deselected months still get printed. */
+      .month-unit.excluded-page {
+        display: none !important;
+      }
+
       .scale-wrapper {
         width: 297mm !important;
         height: 420mm !important;
