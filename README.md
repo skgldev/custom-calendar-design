@@ -18,7 +18,8 @@ No install, no account, no build step. It is one self-contained `index.html`, so
 - **Events & Dates manager** for adding many dates at once:
   - *Quick add*: a row per event, press Enter for the next row
   - *Paste a list*: one event per line, straight from your notes or a spreadsheet, e.g. `12.03 Mom's birthday`, `5 May – Grandpa`, `Anna; 24/12; birthday` (month names in all five languages, CSV, live preview)
-  - *All events*: search, edit, re-date or delete any event; export to CSV
+  - *All events*: search, edit, re-date or delete any event; tick several (or *Select all*) to change type, icon or style, delete or hide them in one go; export to CSV
+- **Saved styles**: save any event's look (icon, badge style, font, size, colour) under a name, reuse it in the day editor, apply it to many events at once, or pick it for new events in Quick add / Paste
 - Per-day styling: emoji, badge style, font, size and colour, plus patterned or photo backgrounds for special days
 - Public holidays for **Poland, Turkey, Spain, Ukraine and the USA** (or none), calculated for the chosen year
 - Each country's own special days, e.g. Mother's Day (26 May in Poland, 2nd Sunday of May in Turkey/Ukraine/USA, 1st Sunday in Spain), Father's Day, Valentine's, Grandparents' Day, Teachers' Day, Halloween…

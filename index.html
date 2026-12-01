@@ -2041,7 +2041,59 @@
     .save-status { font-size: 11px; font-weight: 500; color: #94a3b8; white-space: nowrap; }
     .save-status.is-error { color: #fca5a5; }
 
-    .evm-card { max-width: 860px; }
+    /* Fixed-size window: the list scrolls inside instead of resizing the dialog. */
+    .evm-card { max-width: 940px; height: min(86vh, 820px); }
+    .evm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    .evm-card > .modal-header,
+    .evm-card > .evm-tabs { flex-shrink: 0; }
+    .evm-sticky {
+      position: sticky;
+      top: -15px;
+      z-index: 3;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 0 8px;
+      margin-top: -6px;
+    }
+    .evm-panel[data-evm-panel="list"] { display: flex; flex-direction: column; gap: 8px; }
+    .evm-panel[data-evm-panel="list"][hidden] { display: none; }
+    .evm-bulk-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+    .evm-bulk-bar[hidden] { display: none; }
+    .evm-bulk-bar .modal-select { width: auto; max-width: 180px; padding: 5px 8px; }
+    .evm-row-check { width: 18px; height: 18px; margin: 0 auto; cursor: pointer; }
+    .evm-row.is-selected { background: #eff6ff; border-radius: 8px; }
+    .evm-style-select { width: auto; max-width: 220px; }
+    .saved-styles-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .saved-style-chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .saved-style-chip > button { appearance: none; border: none; background: none; font: inherit; cursor: pointer; }
+    .saved-style-chip .chip-apply { padding: 3px 4px 3px 4px; display: inline-flex; align-items: center; }
+    .saved-style-chip .chip-apply .event-badge { pointer-events: none; max-width: 170px; }
+    .saved-style-chip .chip-delete { padding: 0 9px 0 4px; color: #94a3b8; font-size: 14px; }
+    .saved-style-chip .chip-delete:hover { color: #b91c1c; }
+    .app-dialog-backdrop { z-index: 2700; }
+    .app-dialog-card { max-width: 420px; height: auto !important; }
+    .app-dialog-message { font-size: 14px; line-height: 1.5; color: #0f172a; white-space: pre-line; }
+    .app-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; }
     .evm-tabs {
       display: flex;
       gap: 4px;
@@ -2084,7 +2136,7 @@
       align-items: center;
     }
     .evm-rows .evm-row { grid-template-columns: 150px minmax(0, 1fr) 130px 34px; }
-    .evm-list .evm-row { grid-template-columns: 150px 58px minmax(0, 1fr) 120px auto 34px; }
+    .evm-list .evm-row { grid-template-columns: 26px 150px 58px minmax(0, 1fr) 120px auto 34px; }
     .evm-row .form-input, .evm-row .modal-select { padding: 7px 8px; font-size: 13px; min-width: 0; width: 100%; }
     .evm-row.has-error .form-input[type="date"] { border-color: #ef4444; }
     .evm-icon-btn {
@@ -2313,15 +2365,24 @@
         grid-column: 3;
         grid-row: 1;
       }
-      .evm-list .evm-row > input[type="date"] {
-        grid-column: 1 / 3;
+      /* list rows: [✓ date ... 🗑] / [icon title] / [type style] */
+      .evm-list .evm-row {
+        grid-template-columns: 30px 70px minmax(0, 1fr) minmax(0, 1fr) 44px;
+        grid-template-areas:
+          "chk date date date del"
+          "chk icon title title title"
+          "chk type type style style";
       }
-      .evm-list .evm-row > .evm-title-cell {
-        grid-column: 1 / -1;
-      }
-      .evm-list .evm-row > .evm-style-btn {
-        height: 34px;
-      }
+      .evm-list .evm-row > :nth-child(1) { grid-area: chk; align-self: start; margin-top: 8px; }
+      .evm-list .evm-row > :nth-child(2) { grid-area: date; }
+      .evm-list .evm-row > :nth-child(3) { grid-area: icon; }
+      .evm-list .evm-row > :nth-child(4) { grid-area: title; }
+      .evm-list .evm-row > :nth-child(5) { grid-area: type; }
+      .evm-list .evm-row > :nth-child(6) { grid-area: style; height: 40px; }
+      .evm-list .evm-row > :nth-child(7) { grid-area: del; height: 40px; }
+      .evm-title-cell { flex-wrap: wrap; }
+      .app-dialog-card { height: auto; margin: auto 12px; border-radius: 14px; }
+      .app-dialog-backdrop { align-items: center; }
       .evm-row .form-input,
       .evm-row .modal-select {
         font-size: 16px; /* stops iOS zooming into focused fields */
@@ -2425,6 +2486,20 @@
   </main>
 
 
+  <!-- In-app confirm / prompt dialog (replaces the browser's confirm()/prompt()) -->
+  <div class="modal-backdrop no-print app-dialog-backdrop" id="appDialog" role="alertdialog" aria-modal="true" aria-labelledby="appDialogMessage">
+    <div class="modal-card app-dialog-card">
+      <div class="modal-body">
+        <p id="appDialogMessage" class="app-dialog-message"></p>
+        <input type="text" class="form-input" id="appDialogInput" maxlength="40" hidden />
+      </div>
+      <div class="app-dialog-actions">
+        <button type="button" class="btn-modal-cancel" id="appDialogCancel"></button>
+        <button type="button" class="btn-modal-save" id="appDialogOk"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Docked photo panel for small screens (mirrors the in-page photo controls) -->
   <div class="photo-sheet no-print" id="photoSheet" role="dialog" aria-modal="false" aria-labelledby="photoSheetTitle" hidden>
     <div class="photo-sheet-header">
@@ -2458,6 +2533,7 @@
           <div class="evm-rows" id="evmQuickRows"></div>
           <div class="evm-actions">
             <button type="button" class="btn-mini" id="evmAddRow"></button>
+            <label class="evm-inline"><span data-i18n-style-label></span><select class="modal-select evm-style-select" id="evmQuickStyle"></select></label>
             <button type="button" class="btn-modal-save" id="evmQuickSave"></button>
           </div>
         </section>
@@ -2468,6 +2544,7 @@
           <div class="evm-inline">
             <label for="evmPasteDefaultType" id="evmPasteDefaultLabel"></label>
             <select class="modal-select" id="evmPasteDefaultType"></select>
+            <span data-i18n-style-label></span><select class="modal-select evm-style-select" id="evmPasteStyle"></select>
           </div>
           <div class="evm-preview" id="evmPastePreview"></div>
           <div class="evm-actions">
@@ -2481,10 +2558,22 @@
             <button type="button" class="btn-mini" id="evmRestoreAll" hidden></button>
           </div>
           <p class="evm-hint" id="evmBuiltinHint"></p>
+          <div class="evm-sticky">
           <div class="evm-inline evm-list-tools">
+            <label class="evm-check" title=""><input type="checkbox" id="evmSelectAll" /> <span id="evmSelectAllLabel"></span></label>
             <input type="search" class="form-input" id="evmSearch" />
             <button type="button" class="btn-mini" id="evmExportCsv"></button>
             <button type="button" class="btn-mini danger" id="evmDeleteAll"></button>
+          </div>
+          <div class="evm-bulk-bar" id="evmBulkBar" hidden>
+            <strong id="evmBulkCount"></strong>
+            <select class="modal-select" id="evmBulkType"></select>
+            <select class="modal-select" id="evmBulkIcon"></select>
+            <select class="modal-select" id="evmBulkStyle"></select>
+            <button type="button" class="btn-mini" id="evmBulkRestore"></button>
+            <button type="button" class="btn-mini danger" id="evmBulkRemove"></button>
+            <button type="button" class="btn-mini" id="evmBulkClear"></button>
+          </div>
           </div>
           <div class="evm-list" id="evmList"></div>
         </section>
@@ -2635,6 +2724,11 @@
                 <button type="button" class="color-swatch-btn" data-color="#1e293b" style="background:#1e293b;" title="Slate"></button>
                 <input type="color" id="eventCustomColorInput" class="color-picker-input" value="#d97706" title="Custom color" />
               </div>
+            </div>
+
+            <div class="form-field">
+              <label id="savedStylesLabel"></label>
+              <div class="saved-styles-row" id="savedStylesRow"></div>
             </div>
           </div>
         </div>
@@ -5911,6 +6005,7 @@
         syncModalControlsFromDrafts();
       }
 
+      if (typeof renderSavedStylesRow === "function") renderSavedStylesRow();
       modal.classList.add("open");
       setTimeout(() => titleInput.focus(), 30);
     }
@@ -7275,6 +7370,179 @@
       }
     };
 
+    const I18N_BULK_KEYS = {
+      "en": {
+        "dialog": {
+          "ok": "OK",
+          "cancel": "Cancel"
+        },
+        "evm": {
+          "selectAll": "Select all",
+          "selectedCount": "{n} selected",
+          "bulkType": "Set type…",
+          "bulkIcon": "Set icon…",
+          "bulkStyle": "Apply style…",
+          "bulkRemove": "Delete / hide",
+          "bulkRestore": "Restore",
+          "clearSelection": "Clear selection",
+          "confirmBulkRemove": "Remove {n} selected? Your own events are deleted; built-in days are hidden and can be restored later.",
+          "bulkDone": "Updated {n} event(s)."
+        },
+        "styles": {
+          "title": "Saved styles",
+          "hint": "Click a style to use it for this event.",
+          "saveCurrent": "+ Save this style",
+          "namePrompt": "Name for this style",
+          "defaultName": "My style {n}",
+          "saved": "Style \"{name}\" saved.",
+          "confirmDelete": "Delete the saved style \"{name}\"? Events already using it keep their look.",
+          "deleteTitle": "Delete style",
+          "forNew": "Style:",
+          "byType": "Default for the type",
+          "starterBirthday": "Birthday",
+          "starterRomantic": "Romantic",
+          "starterParty": "Party ribbon",
+          "starterMinimal": "Minimal"
+        }
+      },
+      "pl": {
+        "dialog": {
+          "ok": "OK",
+          "cancel": "Anuluj"
+        },
+        "evm": {
+          "selectAll": "Zaznacz wszystkie",
+          "selectedCount": "Zaznaczono: {n}",
+          "bulkType": "Ustaw typ…",
+          "bulkIcon": "Ustaw ikonę…",
+          "bulkStyle": "Zastosuj styl…",
+          "bulkRemove": "Usuń / ukryj",
+          "bulkRestore": "Przywróć",
+          "clearSelection": "Odznacz",
+          "confirmBulkRemove": "Usunąć zaznaczone ({n})? Twoje wydarzenia zostaną usunięte, a wbudowane dni ukryte (można je przywrócić).",
+          "bulkDone": "Zaktualizowano wydarzenia: {n}."
+        },
+        "styles": {
+          "title": "Zapisane style",
+          "hint": "Kliknij styl, aby użyć go dla tego wydarzenia.",
+          "saveCurrent": "+ Zapisz ten styl",
+          "namePrompt": "Nazwa stylu",
+          "defaultName": "Mój styl {n}",
+          "saved": "Zapisano styl „{name}”.",
+          "confirmDelete": "Usunąć zapisany styl „{name}”? Wydarzenia, które go używają, zachowają wygląd.",
+          "deleteTitle": "Usuń styl",
+          "forNew": "Styl:",
+          "byType": "Domyślny dla typu",
+          "starterBirthday": "Urodziny",
+          "starterRomantic": "Romantyczny",
+          "starterParty": "Imprezowa wstążka",
+          "starterMinimal": "Minimalny"
+        }
+      },
+      "tr": {
+        "dialog": {
+          "ok": "Tamam",
+          "cancel": "Vazgeç"
+        },
+        "evm": {
+          "selectAll": "Tümünü seç",
+          "selectedCount": "{n} seçili",
+          "bulkType": "Tür seç…",
+          "bulkIcon": "Simge seç…",
+          "bulkStyle": "Stil uygula…",
+          "bulkRemove": "Sil / gizle",
+          "bulkRestore": "Geri getir",
+          "clearSelection": "Seçimi temizle",
+          "confirmBulkRemove": "Seçili {n} öğe kaldırılsın mı? Kendi etkinlikleriniz silinir; hazır günler gizlenir ve sonra geri getirilebilir.",
+          "bulkDone": "{n} etkinlik güncellendi."
+        },
+        "styles": {
+          "title": "Kayıtlı stiller",
+          "hint": "Bu etkinlikte kullanmak için bir stile tıklayın.",
+          "saveCurrent": "+ Bu stili kaydet",
+          "namePrompt": "Stil adı",
+          "defaultName": "Stilim {n}",
+          "saved": "\"{name}\" stili kaydedildi.",
+          "confirmDelete": "\"{name}\" kayıtlı stili silinsin mi? Bu stili kullanan etkinlikler görünümünü korur.",
+          "deleteTitle": "Stili sil",
+          "forNew": "Stil:",
+          "byType": "Türün varsayılanı",
+          "starterBirthday": "Doğum günü",
+          "starterRomantic": "Romantik",
+          "starterParty": "Parti kurdelesi",
+          "starterMinimal": "Sade"
+        }
+      },
+      "es": {
+        "dialog": {
+          "ok": "Aceptar",
+          "cancel": "Cancelar"
+        },
+        "evm": {
+          "selectAll": "Seleccionar todo",
+          "selectedCount": "{n} seleccionados",
+          "bulkType": "Cambiar tipo…",
+          "bulkIcon": "Cambiar icono…",
+          "bulkStyle": "Aplicar estilo…",
+          "bulkRemove": "Eliminar / ocultar",
+          "bulkRestore": "Restaurar",
+          "clearSelection": "Quitar selección",
+          "confirmBulkRemove": "¿Quitar los {n} seleccionados? Tus eventos se eliminan; los días predefinidos se ocultan y podrás restaurarlos.",
+          "bulkDone": "{n} evento(s) actualizado(s)."
+        },
+        "styles": {
+          "title": "Estilos guardados",
+          "hint": "Haz clic en un estilo para usarlo en este evento.",
+          "saveCurrent": "+ Guardar este estilo",
+          "namePrompt": "Nombre del estilo",
+          "defaultName": "Mi estilo {n}",
+          "saved": "Estilo \"{name}\" guardado.",
+          "confirmDelete": "¿Eliminar el estilo \"{name}\"? Los eventos que ya lo usan conservan su aspecto.",
+          "deleteTitle": "Eliminar estilo",
+          "forNew": "Estilo:",
+          "byType": "Predeterminado del tipo",
+          "starterBirthday": "Cumpleaños",
+          "starterRomantic": "Romántico",
+          "starterParty": "Cinta de fiesta",
+          "starterMinimal": "Mínimo"
+        }
+      },
+      "uk": {
+        "dialog": {
+          "ok": "OK",
+          "cancel": "Скасувати"
+        },
+        "evm": {
+          "selectAll": "Вибрати всі",
+          "selectedCount": "Вибрано: {n}",
+          "bulkType": "Змінити тип…",
+          "bulkIcon": "Змінити значок…",
+          "bulkStyle": "Застосувати стиль…",
+          "bulkRemove": "Видалити / приховати",
+          "bulkRestore": "Відновити",
+          "clearSelection": "Зняти вибір",
+          "confirmBulkRemove": "Прибрати вибрані ({n})? Ваші події буде видалено, а вбудовані дні — приховано (їх можна відновити).",
+          "bulkDone": "Оновлено подій: {n}."
+        },
+        "styles": {
+          "title": "Збережені стилі",
+          "hint": "Натисніть стиль, щоб застосувати його до цієї події.",
+          "saveCurrent": "+ Зберегти цей стиль",
+          "namePrompt": "Назва стилю",
+          "defaultName": "Мій стиль {n}",
+          "saved": "Стиль «{name}» збережено.",
+          "confirmDelete": "Видалити збережений стиль «{name}»? Події, що вже його використовують, збережуть вигляд.",
+          "deleteTitle": "Видалити стиль",
+          "forNew": "Стиль:",
+          "byType": "Стандартний для типу",
+          "starterBirthday": "День народження",
+          "starterRomantic": "Романтичний",
+          "starterParty": "Святкова стрічка",
+          "starterMinimal": "Мінімальний"
+        }
+      }
+    };
+
     (function mergeExtraTranslations() {
       const merge = (target, src) => {
         Object.keys(src).forEach((k) => {
@@ -7291,6 +7559,7 @@
       Object.keys(I18N_EXTRA).forEach((lang) => merge(I18N[lang], I18N_EXTRA[lang]));
       Object.keys(I18N_NEW_KEYS).forEach((lang) => merge(I18N[lang], I18N_NEW_KEYS[lang]));
       Object.keys(I18N_BUILTIN_KEYS).forEach((lang) => merge(I18N[lang], I18N_BUILTIN_KEYS[lang]));
+      Object.keys(I18N_BULK_KEYS).forEach((lang) => merge(I18N[lang], I18N_BULK_KEYS[lang]));
     })();
 
     /* ==========================================================================
@@ -7335,10 +7604,17 @@
       return (customEventsByDate[dateKey] || []).some((ev) => ev.title.trim().toLowerCase() === norm);
     }
 
-    function addEvents(items) {
+    function addEvents(items, styleId) {
       const touchedMonths = new Set();
+      const st = styleId ? findSavedStyle(styleId) : null;
       items.forEach(({ dateKey, title, type }) => {
-        (customEventsByDate[dateKey] = customEventsByDate[dateKey] || []).push(makeEvent(title, type));
+        const ev = makeEvent(title, type);
+        if (st) {
+          const fields = styleFields(st);
+          if (!fields.icon) delete fields.icon;
+          Object.assign(ev, fields);
+        }
+        (customEventsByDate[dateKey] = customEventsByDate[dateKey] || []).push(ev);
         touchedMonths.add(Number(dateKey.slice(5, 7)) - 1);
       });
       touchedMonths.forEach((m) => renderMonthCalendar(m));
@@ -7594,6 +7870,7 @@
       const defSel = evmEl("evmPasteDefaultType");
       defSel.innerHTML = evmTypeOptions(defSel.value || "birthday");
       evmEl("evmSearch").placeholder = t("evm.searchPlaceholder");
+      refreshStyleSelects();
       evmEl("evmExportCsv").textContent = t("evm.exportCsv");
       evmEl("evmDeleteAll").textContent = t("evm.deleteAll");
       evmEl("evmShowHolidaysLabel").textContent = t("evm.showHolidays");
@@ -7678,7 +7955,7 @@
         showToast(t("evm.nothingToAdd"));
         return;
       }
-      addEvents(items);
+      addEvents(items, evmEl("evmQuickStyle").value);
       items.forEach(({ row }) => row.remove());
       if (!evmEl("evmQuickRows").children.length) for (let i = 0; i < 3; i++) evmAddQuickRow(false);
       showToast(t("evm.added", { n: items.length }));
@@ -7722,7 +7999,7 @@
     function evmSavePaste() {
       const ok = evmPasteResults.filter((r) => r.status === "ok");
       if (!ok.length) return;
-      addEvents(ok);
+      addEvents(ok, evmEl("evmPasteStyle").value);
       ok.forEach((r) => {
         if (r.icon) {
           const list = customEventsByDate[r.dateKey];
@@ -7773,6 +8050,7 @@
       const shown = q ? all.filter(({ ev }) => fold(ev.title).includes(q) || fold(ev.defaultTitle || "").includes(q)) : all;
       evmEl("evmDeleteAll").disabled = countCustomEvents() === 0;
       evmEl("evmExportCsv").disabled = countCustomEvents() === 0;
+      evmUpdateBulkBar();
       if (!shown.length) {
         list.innerHTML = `<div class="evm-empty">${escapeHtml(all.length ? t("evm.noMatches") : t("evm.empty"))}</div>`;
         return;
@@ -7794,7 +8072,9 @@
     function evmRowSkeleton(dateKey, ev, badgesHtml, lastBtn) {
       const row = document.createElement("div");
       row.className = "evm-row";
+      const key = evmRowKey(ev);
       row.innerHTML = `
+        <input type="checkbox" class="evm-row-check" aria-label="${escapeHtml(ev.title)}" ${evmSelection.has(key) ? "checked" : ""} />
         <input type="date" class="form-input" min="${currentYear}-01-01" max="${currentYear}-12-31" value="${dateKey}" />
         <select class="modal-select" aria-label="${escapeHtml(t("iconPickerLabel"))}">
           ${[...new Set([...EVENT_ICONS, ev.icon || ""])].map((ic) => `<option value="${ic}" ${ic === (ev.icon || "") ? "selected" : ""}>${ic || "—"}</option>`).join("")}
@@ -7806,7 +8086,14 @@
         <select class="modal-select">${evmTypeOptions(ev.type)}</select>
         <button type="button" class="btn-mini evm-style-btn">${escapeHtml(t("evm.styleBtn"))}</button>
         <button type="button" class="evm-icon-btn" title="${escapeHtml(lastBtn.title)}">${lastBtn.icon}</button>`;
-      const [dateIn, iconSel, titleCell, typeSel, styleBtn, lastBtnEl] = row.children;
+      const [check, dateIn, iconSel, titleCell, typeSel, styleBtn, lastBtnEl] = row.children;
+      row.classList.toggle("is-selected", check.checked);
+      check.addEventListener("change", () => {
+        if (check.checked) evmSelection.add(key);
+        else evmSelection.delete(key);
+        row.classList.toggle("is-selected", check.checked);
+        evmUpdateBulkBar();
+      });
       return { row, dateIn, iconSel, titleIn: titleCell.querySelector("input"), typeSel, styleBtn, lastBtnEl };
     }
 
@@ -7884,7 +8171,7 @@
       row.classList.add("is-builtin");
       if (ev.isHidden) {
         row.classList.add("is-hidden");
-        [dateIn, iconSel, titleIn, typeSel, styleBtn].forEach((el) => (el.disabled = true));
+        [dateIn, iconSel, titleIn, typeSel, styleBtn].forEach((el) => (el.disabled = true)); // checkbox stays usable
       }
       const changed = (patch) => {
         setBuiltinOverride(ev.builtinId, patch);
@@ -7956,9 +8243,9 @@
       downloadBlob(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), `calendar-${currentYear}-events.csv`);
     }
 
-    function evmDeleteAll() {
+    async function evmDeleteAll() {
       const n = countCustomEvents();
-      if (!n || !window.confirm(t("evm.confirmDeleteAll", { n }))) return;
+      if (!n || !(await appDialog({ message: t("evm.confirmDeleteAll", { n }), danger: true, okText: t("evm.deleteAll") }))) return;
       customEventsByDate = {};
       for (let m = 0; m < 12; m++) renderMonthCalendar(m);
       scheduleSave();
@@ -7972,7 +8259,7 @@
         if (e.target.id === "eventsManager") closeEventsManager();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeEventsManager();
+        if (e.key === "Escape" && !document.getElementById("appDialog").classList.contains("open")) closeEventsManager();
       });
       document.querySelectorAll(".evm-tab").forEach((b) => b.addEventListener("click", () => evmSetTab(b.dataset.evmTab)));
       evmEl("evmAddRow").addEventListener("click", () => {
@@ -8086,6 +8373,7 @@
         country: currentCountry,
         weekStartsSunday,
         builtinPrefs,
+        savedStyles,
         globalThemeId,
         zoom: previewZoomMode,
         events: customEventsByDate,
@@ -8119,6 +8407,7 @@
       if (I18N[s.lang]) currentLang = s.lang;
       if (COUNTRIES.some((c) => c.id === s.country)) currentCountry = s.country;
       if (typeof s.weekStartsSunday === "boolean") weekStartsSunday = s.weekStartsSunday;
+      if (Array.isArray(s.savedStyles)) savedStyles = s.savedStyles;
       if (s.builtinPrefs && typeof s.builtinPrefs === "object") {
         builtinPrefs = {
           showHolidays: s.builtinPrefs.showHolidays !== false,
@@ -8212,8 +8501,8 @@
       }
     }
 
-    function startNewProject() {
-      if (!window.confirm(t("project.confirmNew"))) return;
+    async function startNewProject() {
+      if (!(await appDialog({ message: t("project.confirmNew"), danger: true, okText: t("project.newBtn") }))) return;
       persistenceReady = false;
       clearTimeout(saveTimer);
       dbRequest("readwrite", (store) => store.delete(DB_KEY))
@@ -8379,7 +8668,262 @@
       });
     }
 
+
+    /* ==========================================================================
+       21. IN-APP DIALOG (confirm / prompt)
+       ========================================================================== */
+    function appDialog({ message, input = null, okText, danger = false }) {
+      return new Promise((resolve) => {
+        const root = document.getElementById("appDialog");
+        const msg = document.getElementById("appDialogMessage");
+        const inp = document.getElementById("appDialogInput");
+        const ok = document.getElementById("appDialogOk");
+        const cancel = document.getElementById("appDialogCancel");
+        msg.textContent = message;
+        inp.hidden = !input;
+        if (input) {
+          inp.value = input.value || "";
+          inp.placeholder = input.placeholder || "";
+        }
+        ok.textContent = okText || t("dialog.ok");
+        ok.classList.toggle("is-danger", danger);
+        ok.style.background = danger ? "#dc2626" : "";
+        cancel.textContent = t("dialog.cancel");
+        // Capture Escape at window level so it closes only this dialog.
+        const onKey = (e) => {
+          if (e.key !== "Escape") return;
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          done(input ? null : false);
+        };
+        const done = (value) => {
+          root.classList.remove("open");
+          ok.onclick = cancel.onclick = root.onclick = inp.onkeydown = null;
+          window.removeEventListener("keydown", onKey, true);
+          resolve(value);
+        };
+        window.addEventListener("keydown", onKey, true);
+        ok.onclick = () => done(input ? inp.value.trim() || null : true);
+        cancel.onclick = () => done(input ? null : false);
+        root.onclick = (e) => e.target === root && done(input ? null : false);
+        inp.onkeydown = (e) => e.key === "Enter" && ok.onclick();
+        root.classList.add("open");
+        setTimeout(() => (input ? inp : ok).focus(), 30);
+      });
+    }
+
+    /* ==========================================================================
+       22. SAVED STYLES (named looks: icon, badge style, font, size, colour)
+       ========================================================================== */
+    const STARTER_STYLES = [
+      { id: "starter-birthday", nameKey: "styles.starterBirthday", icon: "🎂", style: "pill", font: "sans", size: "md", color: "#d97706" },
+      { id: "starter-romantic", nameKey: "styles.starterRomantic", icon: "❤️", style: "overlay", font: "script", size: "lg", color: "#db2777" },
+      { id: "starter-party", nameKey: "styles.starterParty", icon: "🎉", style: "banner", font: "sans", size: "md", color: "#7c3aed" },
+      { id: "starter-minimal", nameKey: "styles.starterMinimal", icon: "", style: "minimal", font: "sans", size: "sm", color: "#334155" }
+    ];
+    let savedStyles = STARTER_STYLES.map((st) => ({ ...st }));
+    const STYLE_FIELDS = ["icon", "style", "font", "size", "color"];
+
+    function styleName(st) {
+      return st.nameKey ? t(st.nameKey) : st.name;
+    }
+
+    function styleFields(st) {
+      const out = {};
+      STYLE_FIELDS.forEach((k) => (out[k] = st[k] || ""));
+      if (!out.style) out.style = "pill";
+      if (!out.font) out.font = "sans";
+      if (!out.size) out.size = "md";
+      return out;
+    }
+
+    function findSavedStyle(id) {
+      return savedStyles.find((st) => st.id === id) || null;
+    }
+
+    function styleOptionsHtml(firstLabel) {
+      return `<option value="">${escapeHtml(firstLabel)}</option>` +
+        savedStyles.map((st) => `<option value="${st.id}">${escapeHtml(`${st.icon ? st.icon + " " : ""}${styleName(st)}`)}</option>`).join("");
+    }
+
+    // Chips in the day editor: click applies the look to the event being edited.
+    function renderSavedStylesRow() {
+      const row = document.getElementById("savedStylesRow");
+      if (!row) return;
+      document.getElementById("savedStylesLabel").textContent = t("styles.title");
+      row.innerHTML = "";
+      savedStyles.forEach((st) => {
+        const chip = document.createElement("span");
+        chip.className = "saved-style-chip";
+        const apply = document.createElement("button");
+        apply.type = "button";
+        apply.className = "chip-apply";
+        apply.title = t("styles.hint");
+        apply.appendChild(buildEventBadgeElement({ ...styleFields(st), title: styleName(st), type: "special" }));
+        apply.addEventListener("click", () => {
+          Object.assign(modalDraftEvent, styleFields(st));
+          syncModalControlsFromDrafts();
+        });
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "chip-delete";
+        del.title = t("styles.deleteTitle");
+        del.textContent = "×";
+        del.addEventListener("click", async () => {
+          if (!(await appDialog({ message: t("styles.confirmDelete", { name: styleName(st) }), danger: true, okText: t("deleteBtn") }))) return;
+          savedStyles = savedStyles.filter((x) => x.id !== st.id);
+          renderSavedStylesRow();
+          scheduleSave();
+        });
+        chip.append(apply, del);
+        row.appendChild(chip);
+      });
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "btn-mini";
+      save.textContent = t("styles.saveCurrent");
+      save.addEventListener("click", async () => {
+        const name = await appDialog({
+          message: t("styles.namePrompt"),
+          input: { value: t("styles.defaultName", { n: savedStyles.length + 1 }) }
+        });
+        if (!name) return;
+        savedStyles.push({ id: `style-${Date.now()}`, name, ...styleFields(modalDraftEvent) });
+        renderSavedStylesRow();
+        scheduleSave();
+        showToast(t("styles.saved", { name }));
+      });
+      row.appendChild(save);
+    }
+
+    function refreshStyleSelects() {
+      ["evmQuickStyle", "evmPasteStyle"].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = styleOptionsHtml(t("styles.byType"));
+        if (findSavedStyle(prev)) sel.value = prev;
+      });
+      document.querySelectorAll("[data-i18n-style-label]").forEach((el) => (el.textContent = t("styles.forNew")));
+    }
+
+    /* ==========================================================================
+       23. BULK SELECTION IN "ALL EVENTS"
+       ========================================================================== */
+    const evmSelection = new Set(); // "c:<eventId>" or "b:<builtinId>"
+
+    function evmRowKey(ev) {
+      return ev.isBuiltin ? `b:${ev.builtinId}` : `c:${ev.id}`;
+    }
+
+    function evmVisibleRows() {
+      const q = fold(evmEl("evmSearch").value.trim());
+      const all = evmAllRows();
+      return q ? all.filter(({ ev }) => fold(ev.title).includes(q) || fold(ev.defaultTitle || "").includes(q)) : all;
+    }
+
+    function evmUpdateBulkBar() {
+      const visibleKeys = new Set(evmAllRows().map(({ ev }) => evmRowKey(ev)));
+      [...evmSelection].forEach((k) => !visibleKeys.has(k) && evmSelection.delete(k));
+      const n = evmSelection.size;
+      evmEl("evmBulkBar").hidden = n === 0;
+      evmEl("evmBulkCount").textContent = t("evm.selectedCount", { n });
+      const shownKeys = evmVisibleRows().map(({ ev }) => evmRowKey(ev));
+      const all = evmEl("evmSelectAll");
+      const selectedShown = shownKeys.filter((k) => evmSelection.has(k)).length;
+      all.checked = shownKeys.length > 0 && selectedShown === shownKeys.length;
+      all.indeterminate = selectedShown > 0 && selectedShown < shownKeys.length;
+      evmEl("evmSelectAllLabel").textContent = t("evm.selectAll");
+      evmEl("evmBulkType").innerHTML = `<option value="">${escapeHtml(t("evm.bulkType"))}</option>` + evmTypeOptions("").replace(/ selected/g, "");
+      evmEl("evmBulkIcon").innerHTML = `<option value="__">${escapeHtml(t("evm.bulkIcon"))}</option>` +
+        EVENT_ICONS.map((ic) => `<option value="${ic}">${ic || "—"}</option>`).join("");
+      evmEl("evmBulkStyle").innerHTML = styleOptionsHtml(t("evm.bulkStyle"));
+      evmEl("evmBulkRestore").textContent = t("evm.bulkRestore");
+      evmEl("evmBulkRestore").hidden = ![...evmSelection].some((k) => k.startsWith("b:") && builtinPrefs.overrides[k.slice(2)]);
+      evmEl("evmBulkRemove").textContent = t("evm.bulkRemove");
+      evmEl("evmBulkClear").textContent = t("evm.clearSelection");
+    }
+
+    // Applies fn(ev, dateKey) to every selected row; built-ins get overrides.
+    function evmApplyToSelection(customFn, builtinPatchFn) {
+      let n = 0;
+      evmAllRows().forEach(({ dateKey, ev }) => {
+        if (!evmSelection.has(evmRowKey(ev))) return;
+        if (ev.isBuiltin) {
+          const patch = builtinPatchFn(ev);
+          if (patch) setBuiltinOverride(ev.builtinId, patch);
+        } else {
+          customFn(ev, dateKey);
+        }
+        n++;
+      });
+      for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+      scheduleSave();
+      evmTranslateStatic();
+      evmRenderList();
+      if (n) showToast(t("evm.bulkDone", { n }));
+    }
+
+    function initBulkAndStyles() {
+      evmEl("evmSelectAll").addEventListener("change", (e) => {
+        evmVisibleRows().forEach(({ ev }) => (e.target.checked ? evmSelection.add(evmRowKey(ev)) : evmSelection.delete(evmRowKey(ev))));
+        evmRenderList();
+      });
+      evmEl("evmBulkClear").addEventListener("click", () => {
+        evmSelection.clear();
+        evmRenderList();
+      });
+      evmEl("evmBulkType").addEventListener("change", (e) => {
+        const type = e.target.value;
+        if (!type) return;
+        const d = EVENT_TYPE_DEFAULTS[type];
+        evmApplyToSelection(
+          (ev) => {
+            const old = EVENT_TYPE_DEFAULTS[ev.type] || {};
+            if (!ev.icon || ev.icon === old.icon) ev.icon = d.icon;
+            if (!ev.color || ev.color === old.color) ev.color = d.color;
+            ev.type = type;
+          },
+          () => ({ type, color: d.color })
+        );
+      });
+      evmEl("evmBulkIcon").addEventListener("change", (e) => {
+        const icon = e.target.value;
+        if (icon === "__") return;
+        evmApplyToSelection((ev) => (ev.icon = icon), () => ({ icon }));
+      });
+      evmEl("evmBulkStyle").addEventListener("change", (e) => {
+        const st = findSavedStyle(e.target.value);
+        if (!st) return;
+        const fields = styleFields(st);
+        if (!fields.icon) delete fields.icon; // a style without an icon keeps each event's icon
+        evmApplyToSelection((ev) => Object.assign(ev, fields), () => ({ ...fields }));
+      });
+      evmEl("evmBulkRestore").addEventListener("click", () => {
+        [...evmSelection].forEach((k) => k.startsWith("b:") && delete builtinPrefs.overrides[k.slice(2)]);
+        evmApplyToSelection(() => {}, () => null);
+      });
+      evmEl("evmBulkRemove").addEventListener("click", async () => {
+        const n = evmSelection.size;
+        if (!(await appDialog({ message: t("evm.confirmBulkRemove", { n }), danger: true, okText: t("evm.bulkRemove") }))) return;
+        evmAllRows().forEach(({ dateKey, ev }) => {
+          if (!evmSelection.has(evmRowKey(ev))) return;
+          if (ev.isBuiltin) setBuiltinOverride(ev.builtinId, { hidden: true });
+          else {
+            customEventsByDate[dateKey] = customEventsByDate[dateKey].filter((e2) => e2.id !== ev.id);
+            if (!customEventsByDate[dateKey].length) delete customEventsByDate[dateKey];
+          }
+        });
+        evmSelection.clear();
+        for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+        scheduleSave();
+        evmTranslateStatic();
+        evmRenderList();
+      });
+    }
+
     window.addEventListener("load", () => {
+      initBulkAndStyles();
       initEventsManager();
       initPhotoSheet();
       initPersistence();
