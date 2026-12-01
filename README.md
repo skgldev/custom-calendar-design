@@ -21,6 +21,8 @@ No install, no account, no build step. It is one self-contained `index.html`, so
   - *All events*: search, edit, re-date or delete any event; export to CSV
 - Per-day styling: emoji, badge style, font, size and colour, plus patterned or photo backgrounds for special days
 - Public holidays for **Poland, Turkey, Spain, Ukraine and the USA** (or none), calculated for the chosen year
+- Each country's own special days, e.g. Mother's Day (26 May in Poland, 2nd Sunday of May in Turkey/Ukraine/USA, 1st Sunday in Spain), Father's Day, Valentine's, Grandparents' Day, Teachers' Day, Halloween…
+- Built-in holidays and special days work like your own events: rename, restyle, move or hide any of them (and restore them later), or switch either category off
 
 **Calendar**
 - Choose the year (2026–2030); your events move with it

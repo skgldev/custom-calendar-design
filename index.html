@@ -2126,6 +2126,28 @@
     .evm-preview-type { margin-left: auto; font-size: 11px; opacity: 0.8; white-space: nowrap; }
     .evm-style-btn { white-space: nowrap; }
     .btn-modal-save:disabled { opacity: 0.45; cursor: not-allowed; }
+    .builtin-tag.is-observance { color: #5b21b6; background: #ede9fe; }
+    .existing-event-info { flex-wrap: wrap; }
+    .evm-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #334155; cursor: pointer; }
+    .evm-check input { width: 16px; height: 16px; }
+    .evm-title-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .evm-title-cell .form-input { flex: 1 1 auto; }
+    .evm-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      color: #991b1b;
+      background: #fee2e2;
+    }
+    .evm-badge.is-observance { color: #5b21b6; background: #ede9fe; }
+    .evm-badge.is-edited { color: #1e40af; background: #dbeafe; }
+    .evm-badge.is-hidden { color: #475569; background: #e2e8f0; }
+    .evm-row.is-builtin { background: #fafaf9; border-radius: 8px; }
+    .evm-row.is-hidden > :not(.evm-icon-btn) { opacity: 0.45; }
+    .evm-row.is-hidden .evm-badge { opacity: 1; }
+
 
 
     /* ==========================================================================
@@ -2294,7 +2316,7 @@
       .evm-list .evm-row > input[type="date"] {
         grid-column: 1 / 3;
       }
-      .evm-list .evm-row > input[type="text"] {
+      .evm-list .evm-row > .evm-title-cell {
         grid-column: 1 / -1;
       }
       .evm-list .evm-row > .evm-style-btn {
@@ -2453,6 +2475,12 @@
           </div>
         </section>
         <section class="evm-panel" data-evm-panel="list" hidden>
+          <div class="evm-inline evm-builtin-tools">
+            <label class="evm-check"><input type="checkbox" id="evmShowHolidays" /> <span id="evmShowHolidaysLabel"></span></label>
+            <label class="evm-check"><input type="checkbox" id="evmShowObservances" /> <span id="evmShowObservancesLabel"></span></label>
+            <button type="button" class="btn-mini" id="evmRestoreAll" hidden></button>
+          </div>
+          <p class="evm-hint" id="evmBuiltinHint"></p>
           <div class="evm-inline evm-list-tools">
             <input type="search" class="form-input" id="evmSearch" />
             <button type="button" class="btn-mini" id="evmExportCsv"></button>
@@ -3561,7 +3589,29 @@
         "tr": "(resmî tatil)",
         "es": "(día festivo trasladado)",
         "uk": "(вихідний)"
-      }
+      },
+      "valentines": {"en": "Valentine's Day", "pl": "Walentynki", "tr": "Sevgililer Günü", "es": "San Valentín", "uk": "День закоханих"},
+      "grandmaDay": {"en": "Grandmother's Day", "pl": "Dzień Babci", "tr": "Büyükanneler Günü", "es": "Día de la Abuela", "uk": "День бабусі"},
+      "grandpaDay": {"en": "Grandfather's Day", "pl": "Dzień Dziadka", "tr": "Büyükbabalar Günü", "es": "Día del Abuelo", "uk": "День дідуся"},
+      "fatThursday": {"en": "Fat Thursday", "pl": "Tłusty Czwartek", "tr": "Yağlı Perşembe", "es": "Jueves Lardero", "uk": "Жирний четвер"},
+      "womensDayObs": {"en": "International Women's Day", "pl": "Dzień Kobiet", "tr": "Dünya Kadınlar Günü", "es": "Día Internacional de la Mujer", "uk": "Міжнародний жіночий день"},
+      "motherDay": {"en": "Mother's Day", "pl": "Dzień Matki", "tr": "Anneler Günü", "es": "Día de la Madre", "uk": "День матері"},
+      "childrensDay": {"en": "Children's Day", "pl": "Dzień Dziecka", "tr": "Çocuklar Günü", "es": "Día del Niño", "uk": "День захисту дітей"},
+      "fatherDay": {"en": "Father's Day", "pl": "Dzień Ojca", "tr": "Babalar Günü", "es": "Día del Padre", "uk": "День батька"},
+      "teachersDay": {"en": "Teachers' Day", "pl": "Dzień Nauczyciela", "tr": "Öğretmenler Günü", "es": "Día del Maestro", "uk": "День учителя"},
+      "stNicholas": {"en": "St. Nicholas Day", "pl": "Mikołajki", "tr": "Aziz Nikolaos Günü", "es": "San Nicolás", "uk": "День святого Миколая"},
+      "newYearsEve": {"en": "New Year's Eve", "pl": "Sylwester", "tr": "Yılbaşı Gecesi", "es": "Nochevieja", "uk": "Переддень Нового року"},
+      "christmasEveObs": {"en": "Christmas Eve", "pl": "Wigilia", "tr": "Noel Arifesi", "es": "Nochebuena", "uk": "Святвечір"},
+      "canakkale": {"en": "Çanakkale Victory and Martyrs' Day", "pl": "Dzień Zwycięstwa pod Çanakkale", "tr": "Çanakkale Zaferi ve Şehitleri Anma Günü", "es": "Día de la Victoria de Çanakkale", "uk": "День перемоги під Чанаккале"},
+      "ataturkMemorial": {"en": "Atatürk Memorial Day", "pl": "Dzień Pamięci Atatürka", "tr": "Atatürk'ü Anma Günü", "es": "Día en Memoria de Atatürk", "uk": "День пам'яті Ататюрка"},
+      "holyThursday": {"en": "Holy Thursday", "pl": "Wielki Czwartek", "tr": "Kutsal Perşembe", "es": "Jueves Santo", "uk": "Чистий четвер"},
+      "easterObs": {"en": "Easter Sunday", "pl": "Wielkanoc", "tr": "Paskalya", "es": "Domingo de Resurrección", "uk": "Великдень"},
+      "stPatricks": {"en": "St. Patrick's Day", "pl": "Dzień Świętego Patryka", "tr": "Aziz Patrick Günü", "es": "Día de San Patricio", "uk": "День святого Патрика"},
+      "halloween": {"en": "Halloween", "pl": "Halloween", "tr": "Cadılar Bayramı", "es": "Halloween", "uk": "Гелловін"},
+      "unityUA": {"en": "Day of Unity of Ukraine", "pl": "Dzień Zjednoczenia Ukrainy", "tr": "Ukrayna Birlik Günü", "es": "Día de la Unidad de Ucrania", "uk": "День Соборності України"},
+      "vyshyvanka": {"en": "Vyshyvanka Day", "pl": "Dzień Wyszywanki", "tr": "Vışıvanka Günü", "es": "Día de la Vyshyvanka", "uk": "День вишиванки"},
+      "flagUA": {"en": "National Flag Day", "pl": "Dzień Flagi Państwowej", "tr": "Ulusal Bayrak Günü", "es": "Día de la Bandera", "uk": "День Державного Прапора України"},
+      "holodomor": {"en": "Holodomor Remembrance Day", "pl": "Dzień Pamięci Ofiar Hołodomoru", "tr": "Holodomor Kurbanlarını Anma Günü", "es": "Día del Recuerdo del Holodomor", "uk": "День пам'яті жертв голодоморів"}
     };
 
     /*
@@ -3627,11 +3677,15 @@
       const cacheKey = `${country}-${year}`;
       if (holidayCache[cacheKey]) return holidayCache[cacheKey];
       const map = {};
-      const add = (dateKey, key, n, observed) => {
+      const add = (dateKey, key, n, observed, kind = "holiday") => {
         if (!dateKey.startsWith(`${year}-`)) return;
-        (map[dateKey] = map[dateKey] || []).push({ key, n, observed });
+        (map[dateKey] = map[dateKey] || []).push({ key, n, observed, kind });
       };
       const fixed = (mmdd, key) => add(`${year}-${mmdd}`, key);
+      // Observances: well-known special days that are not days off.
+      const obsDate = (date, key) => add(dateKeyFromDate(date), key, undefined, false, "observance");
+      const obs = (mmdd, key) => add(`${year}-${mmdd}`, key, undefined, false, "observance");
+      const nthSunday = (monthIndex, n) => nthWeekdayOfMonth(year, monthIndex, 0, n);
       const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
       if (country === "PL") {
@@ -3650,6 +3704,17 @@
         if (year >= 2025) fixed("12-24", "christmasEve"); // public holiday since 2025
         fixed("12-25", "christmas");
         fixed("12-26", "christmas2");
+        obs("01-21", "grandmaDay");
+        obs("01-22", "grandpaDay");
+        obsDate(addDays(easter, -52), "fatThursday");
+        obs("02-14", "valentines");
+        obs("03-08", "womensDayObs");
+        obs("05-26", "motherDay");
+        obs("06-01", "childrensDay");
+        obs("06-23", "fatherDay");
+        obs("10-14", "teachersDay");
+        obs("12-06", "stNicholas");
+        obs("12-31", "newYearsEve");
       } else if (country === "ES") {
         // National holidays (regional and local holidays vary by community).
         const easter = computeEasterSunday(year);
@@ -3663,6 +3728,15 @@
         fixed("12-06", "constitutionES");
         fixed("12-08", "immaculate");
         fixed("12-25", "christmas");
+        obs("02-14", "valentines");
+        obs("03-08", "womensDayObs");
+        obs("03-19", "fatherDay");
+        obsDate(addDays(easter, -3), "holyThursday"); // holiday in most regions
+        obsDate(easter, "easterObs");
+        obsDate(nthSunday(4, 1), "motherDay");
+        obs("11-27", "teachersDay");
+        obs("12-24", "christmasEveObs");
+        obs("12-31", "newYearsEve");
       } else if (country === "UA") {
         // Labour Code art. 73 as amended in 2023 (Christmas on Dec 25, Defenders Day on Oct 1).
         const pascha = computeOrthodoxEaster(year);
@@ -3677,6 +3751,16 @@
         fixed("08-24", "independenceUA");
         fixed("10-01", "defenders");
         fixed("12-25", "christmas");
+        obs("01-22", "unityUA");
+        obs("02-14", "valentines");
+        obsDate(nthSunday(4, 2), "motherDay");
+        obsDate(nthWeekdayOfMonth(year, 4, 4, 3), "vyshyvanka");
+        obs("06-01", "childrensDay");
+        obsDate(nthSunday(5, 3), "fatherDay");
+        obs("08-23", "flagUA");
+        obsDate(nthWeekdayOfMonth(year, 10, 6, 4), "holodomor");
+        obs("12-24", "christmasEveObs");
+        obs("12-31", "newYearsEve");
       } else if (country === "US") {
         // Federal holidays, plus the weekday they are observed on when they fall on a weekend.
         const fixedUS = [["01-01", "newYear"], ["06-19", "juneteenth"], ["07-04", "independenceUS"], ["11-11", "veterans"], ["12-25", "christmas"]];
@@ -3696,6 +3780,14 @@
         add(dateKeyFromDate(nthWeekdayOfMonth(year, 8, 1, 1)), "labourUS");
         add(dateKeyFromDate(nthWeekdayOfMonth(year, 9, 1, 2)), "columbus");
         add(dateKeyFromDate(nthWeekdayOfMonth(year, 10, 4, 4)), "thanksgiving");
+        obs("02-14", "valentines");
+        obs("03-17", "stPatricks");
+        obsDate(computeEasterSunday(year), "easterObs");
+        obsDate(nthSunday(4, 2), "motherDay");
+        obsDate(nthSunday(5, 3), "fatherDay");
+        obs("10-31", "halloween");
+        obs("12-24", "christmasEveObs");
+        obs("12-31", "newYearsEve");
       } else if (country === "TR") {
         fixed("01-01", "newYear");
         fixed("04-23", "sovereignty");
@@ -3705,6 +3797,14 @@
         fixed("08-30", "victory");
         fixed("10-28", "republicEve");
         fixed("10-29", "republic");
+        obs("02-14", "valentines");
+        obs("03-08", "womensDayObs");
+        obs("03-18", "canakkale");
+        obsDate(nthSunday(4, 2), "motherDay");
+        obsDate(nthSunday(5, 3), "fatherDay");
+        obs("11-10", "ataturkMemorial");
+        obs("11-24", "teachersDay");
+        obs("12-31", "newYearsEve");
         const rel = TR_RELIGIOUS_HOLIDAYS[year];
         if (rel) {
           [["ramadan", "ramadanEve", "ramadanDay"], ["sacrifice", "sacrificeEve", "sacrificeDay"]].forEach(
@@ -4120,24 +4220,69 @@
       }
     }
 
+    /* Built-in days (public holidays + special days) can be renamed, restyled
+       or hidden per country. Overrides are keyed by a stable id that does not
+       include the year, so a hidden "Valentine's Day" stays hidden every year. */
+    let builtinPrefs = { showHolidays: true, showObservances: true, overrides: {} };
+
+    const BUILTIN_DEFAULT_LOOK = {
+      holiday: { type: "holiday", icon: "", style: "pill", font: "sans", size: "md", color: "#dc2626" },
+      observance: { type: "special", icon: "", style: "pill", font: "sans", size: "md", color: "#7c3aed" }
+    };
+    const OBSERVANCE_ICONS = {
+      valentines: "💘", grandmaDay: "👵", grandpaDay: "👴", fatThursday: "🍩", womensDayObs: "🌷", motherDay: "💐",
+      childrensDay: "🧸", fatherDay: "👔", teachersDay: "🍎", stNicholas: "🎅", newYearsEve: "🥂", christmasEveObs: "🎄",
+      canakkale: "🕊️", ataturkMemorial: "🕯️", holyThursday: "✝️", easterObs: "🐣", stPatricks: "☘️", halloween: "🎃",
+      unityUA: "🤝", vyshyvanka: "🌻", flagUA: "🇺🇦", holodomor: "🕯️"
+    };
+
+    // Returns every built-in entry for a date (hidden ones included, flagged),
+    // skipping categories the user switched off unless includeDisabled is set.
+    function getBuiltinEntries(dateKey, includeDisabled = false) {
+      const dayHolidays = getHolidaysForYear(currentCountry, currentYear)[dateKey] || [];
+      const out = [];
+      dayHolidays.forEach((h) => {
+        const kind = h.kind || "holiday";
+        if (!includeDisabled && kind === "holiday" && !builtinPrefs.showHolidays) return;
+        if (!includeDisabled && kind === "observance" && !builtinPrefs.showObservances) return;
+        const names = HOLIDAY_NAMES[h.key];
+        let defaultTitle = (names[currentLang] || names.en).replace("{n}", String(h.n || ""));
+        if (h.observed) defaultTitle += ` ${HOLIDAY_NAMES.observed[currentLang] || HOLIDAY_NAMES.observed.en}`;
+        const builtinId = `${currentCountry}:${h.key}${h.n ? "#" + h.n : ""}${h.observed ? ":observed" : ""}`;
+        const override = builtinPrefs.overrides[builtinId] || {};
+        const look = { ...BUILTIN_DEFAULT_LOOK[kind], icon: kind === "observance" ? OBSERVANCE_ICONS[h.key] || "" : "" };
+        const { hidden, ...edits } = override;
+        out.push({
+          ...look,
+          title: defaultTitle,
+          ...edits,
+          id: `builtin:${builtinId}`,
+          builtinId,
+          builtinKind: kind,
+          defaultTitle,
+          isBuiltin: true,
+          isHidden: Boolean(hidden),
+          isEdited: Object.keys(edits).length > 0
+        });
+      });
+      return out;
+    }
+
+    function setBuiltinOverride(builtinId, patch) {
+      const next = { ...(builtinPrefs.overrides[builtinId] || {}), ...patch };
+      Object.keys(next).forEach((k) => next[k] === undefined && delete next[k]);
+      if (Object.keys(next).length) builtinPrefs.overrides[builtinId] = next;
+      else delete builtinPrefs.overrides[builtinId];
+    }
+
+    function builtinTagText(ev) {
+      return ev.builtinKind === "observance" ? t("builtinObservanceTag") : t("builtinHolidayTag");
+    }
+
     function getEventsForDateKey(dateKey) {
       const list = [];
-      const dayHolidays = getHolidaysForYear(currentCountry, currentYear)[dateKey] || [];
-      dayHolidays.forEach((h, hIdx) => {
-        const names = HOLIDAY_NAMES[h.key];
-        let hTitle = (names[currentLang] || names.en).replace("{n}", String(h.n || ""));
-        if (h.observed) hTitle += ` ${HOLIDAY_NAMES.observed[currentLang] || HOLIDAY_NAMES.observed.en}`;
-        list.push({
-          id: `builtin-${currentCountry}-${dateKey}-${hIdx}`,
-          title: hTitle,
-          type: "holiday",
-          icon: "",
-          style: "pill",
-          font: "sans",
-          size: "md",
-          color: "#dc2626",
-          isBuiltin: true
-        });
+      getBuiltinEntries(dateKey).forEach((ev) => {
+        if (!ev.isHidden) list.push(ev);
       });
       const customList = customEventsByDate[dateKey] || [];
       customList.forEach((ev) => {
@@ -5806,10 +5951,11 @@
 
         if (ev.isBuiltin) {
           const tag = document.createElement("span");
-          tag.className = "builtin-tag";
-          tag.textContent = t("builtinHolidayTag");
-          row.appendChild(tag);
-        } else {
+          tag.className = "builtin-tag" + (ev.builtinKind === "observance" ? " is-observance" : "");
+          tag.textContent = builtinTagText(ev);
+          info.appendChild(tag);
+        }
+        {
           const actions = document.createElement("div");
           actions.className = "existing-event-actions";
 
@@ -5822,7 +5968,7 @@
           const btnDel = document.createElement("button");
           btnDel.type = "button";
           btnDel.className = "btn-mini danger";
-          btnDel.textContent = t("deleteBtn");
+          btnDel.textContent = ev.isBuiltin ? t("hideBtn") : t("deleteBtn");
           btnDel.addEventListener("click", () => deleteEventFromModal(ev.id));
 
           actions.appendChild(btnEdit);
@@ -5893,7 +6039,17 @@
         color: modalDraftEvent.color || "#d97706"
       };
 
-      if (title) {
+      const editingBuiltin = editingEventId && editingEventId.startsWith("builtin:");
+      if (editingBuiltin) {
+        const { title: newTitle, ...look } = eventPayload;
+        const builtin = getBuiltinEntries(activeModalDateKey, true).find((e) => e.id === editingEventId);
+        if (builtin) {
+          setBuiltinOverride(builtin.builtinId, {
+            ...look,
+            title: newTitle && newTitle !== builtin.defaultTitle ? newTitle : undefined
+          });
+        }
+      } else if (title) {
         if (!customEventsByDate[activeModalDateKey]) {
           customEventsByDate[activeModalDateKey] = [];
         }
@@ -5929,6 +6085,18 @@
     }
 
     function deleteEventFromModal(eventId) {
+      if (activeModalDateKey && eventId.startsWith("builtin:")) {
+        const builtin = getBuiltinEntries(activeModalDateKey, true).find((e) => e.id === eventId);
+        if (builtin) {
+          setBuiltinOverride(builtin.builtinId, { hidden: true });
+          renderMonthCalendar(parseInt(activeModalDateKey.split("-")[1], 10) - 1);
+          if (editingEventId === eventId) resetModalToNewEventMode();
+          renderModalExistingEvents();
+          showToast(t("toasts.hiddenBuiltin", { title: builtin.title }));
+          if (typeof scheduleSave === "function") scheduleSave();
+        }
+        return;
+      }
       if (!activeModalDateKey || !customEventsByDate[activeModalDateKey]) return;
 
       customEventsByDate[activeModalDateKey] = customEventsByDate[activeModalDateKey].filter((e) => e.id !== eventId);
@@ -7009,6 +7177,104 @@
       }
     };
 
+    const I18N_BUILTIN_KEYS = {
+      "en": {
+        "builtinObservanceTag": "Special day",
+        "hideBtn": "Hide",
+        "evm": {
+          "showHolidays": "Public holidays",
+          "showObservances": "Special days (Mother's Day, Valentine's…)",
+          "builtinHint": "Built-in days come with the holiday country. Rename, restyle or move any of them, or hide the ones you don't want.",
+          "hiddenTag": "Hidden",
+          "editedTag": "Edited",
+          "restoreBtn": "Restore",
+          "restoreAll": "Restore built-in days ({n})",
+          "confirmDeleteAll": "Delete all {n} of your own events? Built-in holidays and special days stay (hide them one by one if needed).",
+          "deleteAll": "Delete my events"
+        },
+        "toasts": {
+          "hiddenBuiltin": "\"{title}\" hidden. Restore it any time in Events & Dates.",
+          "movedBuiltin": "\"{title}\" moved to {date}. The original built-in day is hidden."
+        }
+      },
+      "pl": {
+        "builtinObservanceTag": "Dzień okolicznościowy",
+        "hideBtn": "Ukryj",
+        "evm": {
+          "showHolidays": "Święta ustawowe",
+          "showObservances": "Dni okolicznościowe (Dzień Matki, Walentynki…)",
+          "builtinHint": "Wbudowane dni zależą od wybranego kraju. Każdy możesz przemianować, zmienić jego styl, przenieść lub ukryć.",
+          "hiddenTag": "Ukryte",
+          "editedTag": "Zmienione",
+          "restoreBtn": "Przywróć",
+          "restoreAll": "Przywróć wbudowane dni ({n})",
+          "confirmDeleteAll": "Usunąć wszystkie Twoje wydarzenia ({n})? Wbudowane święta i dni okolicznościowe zostaną (w razie potrzeby ukryj je pojedynczo).",
+          "deleteAll": "Usuń moje wydarzenia"
+        },
+        "toasts": {
+          "hiddenBuiltin": "Ukryto „{title}”. Możesz to przywrócić w Wydarzeniach i datach.",
+          "movedBuiltin": "Przeniesiono „{title}” na {date}. Pierwotny wbudowany dzień jest ukryty."
+        }
+      },
+      "tr": {
+        "builtinObservanceTag": "Özel gün",
+        "hideBtn": "Gizle",
+        "evm": {
+          "showHolidays": "Resmî tatiller",
+          "showObservances": "Özel günler (Anneler Günü, Sevgililer Günü…)",
+          "builtinHint": "Hazır günler seçilen ülkeye göre gelir. İstediğinizi yeniden adlandırabilir, stilini değiştirebilir, taşıyabilir veya gizleyebilirsiniz.",
+          "hiddenTag": "Gizli",
+          "editedTag": "Düzenlendi",
+          "restoreBtn": "Geri getir",
+          "restoreAll": "Hazır günleri geri getir ({n})",
+          "confirmDeleteAll": "Kendi eklediğiniz {n} etkinliğin tümü silinsin mi? Hazır tatiller ve özel günler kalır (gerekirse tek tek gizleyin).",
+          "deleteAll": "Etkinliklerimi sil"
+        },
+        "toasts": {
+          "hiddenBuiltin": "\"{title}\" gizlendi. Etkinlikler ve Tarihler'den istediğiniz zaman geri getirebilirsiniz.",
+          "movedBuiltin": "\"{title}\" {date} tarihine taşındı. Asıl hazır gün gizlendi."
+        }
+      },
+      "es": {
+        "builtinObservanceTag": "Día señalado",
+        "hideBtn": "Ocultar",
+        "evm": {
+          "showHolidays": "Festivos oficiales",
+          "showObservances": "Días señalados (Día de la Madre, San Valentín…)",
+          "builtinHint": "Los días predefinidos dependen del país elegido. Puedes renombrar, cambiar el estilo, mover u ocultar cualquiera de ellos.",
+          "hiddenTag": "Oculto",
+          "editedTag": "Editado",
+          "restoreBtn": "Restaurar",
+          "restoreAll": "Restaurar días predefinidos ({n})",
+          "confirmDeleteAll": "¿Eliminar tus {n} eventos? Los festivos y días señalados predefinidos se mantienen (ocúltalos uno a uno si quieres).",
+          "deleteAll": "Eliminar mis eventos"
+        },
+        "toasts": {
+          "hiddenBuiltin": "\"{title}\" oculto. Puedes restaurarlo cuando quieras en Eventos y fechas.",
+          "movedBuiltin": "\"{title}\" se ha movido al {date}. El día predefinido original queda oculto."
+        }
+      },
+      "uk": {
+        "builtinObservanceTag": "Пам'ятна дата",
+        "hideBtn": "Приховати",
+        "evm": {
+          "showHolidays": "Державні свята",
+          "showObservances": "Пам'ятні дати (День матері, День закоханих…)",
+          "builtinHint": "Вбудовані дні залежать від вибраної країни. Будь-який можна перейменувати, змінити стиль, перенести або приховати.",
+          "hiddenTag": "Приховано",
+          "editedTag": "Змінено",
+          "restoreBtn": "Відновити",
+          "restoreAll": "Відновити вбудовані дні ({n})",
+          "confirmDeleteAll": "Видалити всі ваші події ({n})? Вбудовані свята й пам'ятні дати залишаться (за потреби приховайте їх по одній).",
+          "deleteAll": "Видалити мої події"
+        },
+        "toasts": {
+          "hiddenBuiltin": "«{title}» приховано. Відновити можна будь-коли в «Події та дати».",
+          "movedBuiltin": "«{title}» перенесено на {date}. Початковий вбудований день приховано."
+        }
+      }
+    };
+
     (function mergeExtraTranslations() {
       const merge = (target, src) => {
         Object.keys(src).forEach((k) => {
@@ -7024,6 +7290,7 @@
       Object.keys(I18N_NEW_LANGS).forEach((lang) => merge(I18N[lang], I18N_NEW_LANGS[lang]));
       Object.keys(I18N_EXTRA).forEach((lang) => merge(I18N[lang], I18N_EXTRA[lang]));
       Object.keys(I18N_NEW_KEYS).forEach((lang) => merge(I18N[lang], I18N_NEW_KEYS[lang]));
+      Object.keys(I18N_BUILTIN_KEYS).forEach((lang) => merge(I18N[lang], I18N_BUILTIN_KEYS[lang]));
     })();
 
     /* ==========================================================================
@@ -7316,7 +7583,7 @@
       const n = countCustomEvents();
       evmEl("evmTitle").textContent = t("evm.title");
       evmEl("evmSubtitle").textContent = t("evm.subtitle", { n });
-      const tabs = { quick: t("evm.tabQuick"), paste: t("evm.tabPaste"), list: t("evm.tabList", { n }) };
+      const tabs = { quick: t("evm.tabQuick"), paste: t("evm.tabPaste"), list: t("evm.tabList", { n: evmAllRows().length }) };
       document.querySelectorAll(".evm-tab").forEach((b) => (b.textContent = tabs[b.dataset.evmTab]));
       evmEl("evmQuickHint").textContent = t("evm.quickHint");
       evmEl("evmAddRow").textContent = t("evm.addRow");
@@ -7329,6 +7596,14 @@
       evmEl("evmSearch").placeholder = t("evm.searchPlaceholder");
       evmEl("evmExportCsv").textContent = t("evm.exportCsv");
       evmEl("evmDeleteAll").textContent = t("evm.deleteAll");
+      evmEl("evmShowHolidaysLabel").textContent = t("evm.showHolidays");
+      evmEl("evmShowObservancesLabel").textContent = t("evm.showObservances");
+      evmEl("evmShowHolidays").checked = builtinPrefs.showHolidays;
+      evmEl("evmShowObservances").checked = builtinPrefs.showObservances;
+      evmEl("evmBuiltinHint").textContent = t("evm.builtinHint");
+      const nChanged = Object.keys(builtinPrefs.overrides).filter((id) => id.startsWith(`${currentCountry}:`)).length;
+      evmEl("evmRestoreAll").hidden = nChanged === 0;
+      evmEl("evmRestoreAll").textContent = t("evm.restoreAll", { n: nChanged });
       // Re-translate rows already on screen.
       evmEl("evmQuickRows").querySelectorAll(".evm-row").forEach((row) => {
         const sel = row.querySelector("select");
@@ -7470,6 +7745,17 @@
       return rows;
     }
 
+    // Custom events + built-in days of the current year/country, sorted by date
+    // (built-in days first on the same date).
+    function evmAllRows() {
+      const rows = [];
+      Object.keys(getHolidaysForYear(currentCountry, currentYear)).forEach((dateKey) =>
+        getBuiltinEntries(dateKey).forEach((ev) => rows.push({ dateKey, ev }))
+      );
+      evmAllEventsSorted().forEach((r) => rows.push(r));
+      return rows.sort((x, y) => x.dateKey.localeCompare(y.dateKey) || Number(Boolean(y.ev.isBuiltin)) - Number(Boolean(x.ev.isBuiltin)));
+    }
+
     function evmMoveEvent(oldKey, newKey, ev) {
       if (oldKey === newKey) return;
       customEventsByDate[oldKey] = customEventsByDate[oldKey].filter((e) => e.id !== ev.id);
@@ -7482,11 +7768,11 @@
     function evmRenderList() {
       const list = evmEl("evmList");
       list.innerHTML = "";
-      const all = evmAllEventsSorted();
+      const all = evmAllRows();
       const q = fold(evmEl("evmSearch").value.trim());
-      const shown = q ? all.filter(({ ev }) => fold(ev.title).includes(q)) : all;
-      evmEl("evmDeleteAll").disabled = all.length === 0;
-      evmEl("evmExportCsv").disabled = all.length === 0;
+      const shown = q ? all.filter(({ ev }) => fold(ev.title).includes(q) || fold(ev.defaultTitle || "").includes(q)) : all;
+      evmEl("evmDeleteAll").disabled = countCustomEvents() === 0;
+      evmEl("evmExportCsv").disabled = countCustomEvents() === 0;
       if (!shown.length) {
         list.innerHTML = `<div class="evm-empty">${escapeHtml(all.length ? t("evm.noMatches") : t("evm.empty"))}</div>`;
         return;
@@ -7501,72 +7787,147 @@
           h.textContent = I18N[currentLang].months[month];
           list.appendChild(h);
         }
-        const row = document.createElement("div");
-        row.className = "evm-row";
-        row.innerHTML = `
-          <input type="date" class="form-input" min="${currentYear}-01-01" max="${currentYear}-12-31" value="${dateKey}" />
-          <select class="modal-select" aria-label="${escapeHtml(t("iconPickerLabel"))}">
-            ${EVENT_ICONS.map((ic) => `<option value="${ic}" ${ic === (ev.icon || "") ? "selected" : ""}>${ic || "—"}</option>`).join("")}
-          </select>
+        list.appendChild(ev.isBuiltin ? evmBuiltinRow(dateKey, ev) : evmCustomRow(dateKey, ev));
+      });
+    }
+
+    function evmRowSkeleton(dateKey, ev, badgesHtml, lastBtn) {
+      const row = document.createElement("div");
+      row.className = "evm-row";
+      row.innerHTML = `
+        <input type="date" class="form-input" min="${currentYear}-01-01" max="${currentYear}-12-31" value="${dateKey}" />
+        <select class="modal-select" aria-label="${escapeHtml(t("iconPickerLabel"))}">
+          ${[...new Set([...EVENT_ICONS, ev.icon || ""])].map((ic) => `<option value="${ic}" ${ic === (ev.icon || "") ? "selected" : ""}>${ic || "—"}</option>`).join("")}
+        </select>
+        <div class="evm-title-cell">
           <input type="text" class="form-input" maxlength="64" value="${escapeHtml(ev.title)}" />
-          <select class="modal-select">${evmTypeOptions(ev.type)}</select>
-          <button type="button" class="btn-mini evm-style-btn">${escapeHtml(t("evm.styleBtn"))}</button>
-          <button type="button" class="evm-icon-btn" title="${escapeHtml(t("evm.deleteBtn"))}">🗑</button>`;
-        const [dateIn, iconSel, titleIn, typeSel, styleBtn, delBtn] = row.children;
-        let currentKey = dateKey;
-        const commit = () => {
-          renderMonthCalendar(Number(currentKey.slice(5, 7)) - 1);
-          scheduleSave();
-        };
-        dateIn.addEventListener("change", () => {
-          const v = dateIn.value;
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !v.startsWith(String(currentYear))) {
-            dateIn.value = currentKey;
-            return;
-          }
-          evmMoveEvent(currentKey, v, ev);
-          currentKey = v;
-          scheduleSave();
-          evmRenderList();
-        });
-        iconSel.addEventListener("change", () => {
-          ev.icon = iconSel.value;
-          commit();
-        });
-        titleIn.addEventListener("change", () => {
-          const v = titleIn.value.trim();
-          if (!v) {
-            titleIn.value = ev.title;
-            return;
-          }
-          ev.title = v;
-          commit();
-        });
-        typeSel.addEventListener("change", () => {
-          // Switching type also switches to that type's colour (and icon if it was the old default).
-          const oldDefaults = EVENT_TYPE_DEFAULTS[ev.type] || {};
-          const newDefaults = EVENT_TYPE_DEFAULTS[typeSel.value];
-          if (!ev.icon || ev.icon === oldDefaults.icon) ev.icon = newDefaults.icon;
-          if (!ev.color || ev.color === oldDefaults.color) ev.color = newDefaults.color;
-          ev.type = typeSel.value;
-          iconSel.value = ev.icon;
-          commit();
-        });
-        styleBtn.addEventListener("click", () => {
-          closeEventsManager();
-          openEventModal(currentKey);
-          const fresh = (customEventsByDate[currentKey] || []).find((e) => e.id === ev.id);
-          if (fresh) startEditingExistingEvent(fresh);
-        });
-        delBtn.addEventListener("click", () => {
-          customEventsByDate[currentKey] = customEventsByDate[currentKey].filter((e) => e.id !== ev.id);
-          if (!customEventsByDate[currentKey].length) delete customEventsByDate[currentKey];
-          commit();
+          ${badgesHtml}
+        </div>
+        <select class="modal-select">${evmTypeOptions(ev.type)}</select>
+        <button type="button" class="btn-mini evm-style-btn">${escapeHtml(t("evm.styleBtn"))}</button>
+        <button type="button" class="evm-icon-btn" title="${escapeHtml(lastBtn.title)}">${lastBtn.icon}</button>`;
+      const [dateIn, iconSel, titleCell, typeSel, styleBtn, lastBtnEl] = row.children;
+      return { row, dateIn, iconSel, titleIn: titleCell.querySelector("input"), typeSel, styleBtn, lastBtnEl };
+    }
+
+    function evmAfterChange(dateKey) {
+      renderMonthCalendar(Number(dateKey.slice(5, 7)) - 1);
+      scheduleSave();
+    }
+
+    function evmCustomRow(dateKey, ev) {
+      const { row, dateIn, iconSel, titleIn, typeSel, styleBtn, lastBtnEl } = evmRowSkeleton(dateKey, ev, "", {
+        title: t("evm.deleteBtn"),
+        icon: "🗑"
+      });
+      let currentKey = dateKey;
+      dateIn.addEventListener("change", () => {
+        const v = dateIn.value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !v.startsWith(String(currentYear))) {
+          dateIn.value = currentKey;
+          return;
+        }
+        evmMoveEvent(currentKey, v, ev);
+        currentKey = v;
+        scheduleSave();
+        evmRenderList();
+      });
+      iconSel.addEventListener("change", () => {
+        ev.icon = iconSel.value;
+        evmAfterChange(currentKey);
+      });
+      titleIn.addEventListener("change", () => {
+        const v = titleIn.value.trim();
+        if (!v) {
+          titleIn.value = ev.title;
+          return;
+        }
+        ev.title = v;
+        evmAfterChange(currentKey);
+      });
+      typeSel.addEventListener("change", () => {
+        // Switching type also switches to that type's colour (and icon if it was the old default).
+        const oldDefaults = EVENT_TYPE_DEFAULTS[ev.type] || {};
+        const newDefaults = EVENT_TYPE_DEFAULTS[typeSel.value];
+        if (!ev.icon || ev.icon === oldDefaults.icon) ev.icon = newDefaults.icon;
+        if (!ev.color || ev.color === oldDefaults.color) ev.color = newDefaults.color;
+        ev.type = typeSel.value;
+        iconSel.value = ev.icon;
+        evmAfterChange(currentKey);
+      });
+      styleBtn.addEventListener("click", () => {
+        closeEventsManager();
+        openEventModal(currentKey);
+        const fresh = (customEventsByDate[currentKey] || []).find((e) => e.id === ev.id);
+        if (fresh) startEditingExistingEvent(fresh);
+      });
+      lastBtnEl.addEventListener("click", () => {
+        customEventsByDate[currentKey] = customEventsByDate[currentKey].filter((e) => e.id !== ev.id);
+        if (!customEventsByDate[currentKey].length) delete customEventsByDate[currentKey];
+        evmAfterChange(currentKey);
+        evmTranslateStatic();
+        evmRenderList();
+      });
+      return row;
+    }
+
+    function evmBuiltinRow(dateKey, ev) {
+      const kindClass = ev.builtinKind === "observance" ? " is-observance" : "";
+      let badges = `<span class="evm-badge${kindClass}">${escapeHtml(builtinTagText(ev))}</span>`;
+      if (ev.isHidden) badges += `<span class="evm-badge is-hidden">${escapeHtml(t("evm.hiddenTag"))}</span>`;
+      else if (ev.isEdited) badges += `<span class="evm-badge is-edited">${escapeHtml(t("evm.editedTag"))}</span>`;
+      const canRestore = ev.isHidden || ev.isEdited;
+      const parts = evmRowSkeleton(dateKey, ev, badges, canRestore
+        ? { title: t("evm.restoreBtn"), icon: "↺" }
+        : { title: t("hideBtn"), icon: "🙈" });
+      const { row, dateIn, iconSel, titleIn, typeSel, styleBtn, lastBtnEl } = parts;
+      row.classList.add("is-builtin");
+      if (ev.isHidden) {
+        row.classList.add("is-hidden");
+        [dateIn, iconSel, titleIn, typeSel, styleBtn].forEach((el) => (el.disabled = true));
+      }
+      const changed = (patch) => {
+        setBuiltinOverride(ev.builtinId, patch);
+        evmAfterChange(dateKey);
+        evmTranslateStatic();
+        evmRenderList();
+      };
+      iconSel.addEventListener("change", () => changed({ icon: iconSel.value }));
+      titleIn.addEventListener("change", () => {
+        const v = titleIn.value.trim();
+        changed({ title: v && v !== ev.defaultTitle ? v : undefined });
+      });
+      typeSel.addEventListener("change", () => changed({ type: typeSel.value, color: (EVENT_TYPE_DEFAULTS[typeSel.value] || {}).color }));
+      // Moving a built-in day: add it as your own event on the new date and hide the original.
+      dateIn.addEventListener("change", () => {
+        const v = dateIn.value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !v.startsWith(String(currentYear)) || v === dateKey) {
+          dateIn.value = dateKey;
+          return;
+        }
+        const { title, type, icon, style, font, size, color } = ev;
+        (customEventsByDate[v] = customEventsByDate[v] || []).push({ id: newEventId(), title, type, icon, style, font, size, color });
+        renderMonthCalendar(Number(v.slice(5, 7)) - 1);
+        showToast(t("toasts.movedBuiltin", { title, date: shortDateLabel(v) }));
+        changed({ hidden: true });
+      });
+      styleBtn.addEventListener("click", () => {
+        closeEventsManager();
+        openEventModal(dateKey);
+        startEditingExistingEvent(ev);
+      });
+      lastBtnEl.addEventListener("click", () => {
+        if (canRestore) {
+          delete builtinPrefs.overrides[ev.builtinId];
+          evmAfterChange(dateKey);
           evmTranslateStatic();
           evmRenderList();
-        });
-        list.appendChild(row);
+        } else {
+          changed({ hidden: true });
+          showToast(t("toasts.hiddenBuiltin", { title: ev.title }));
+        }
       });
+      return row;
     }
 
     function csvField(v) {
@@ -7625,6 +7986,25 @@
       evmEl("evmSearch").addEventListener("input", evmRenderList);
       evmEl("evmExportCsv").addEventListener("click", evmExportCsv);
       evmEl("evmDeleteAll").addEventListener("click", evmDeleteAll);
+      const onCategory = () => {
+        builtinPrefs.showHolidays = evmEl("evmShowHolidays").checked;
+        builtinPrefs.showObservances = evmEl("evmShowObservances").checked;
+        for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+        scheduleSave();
+        evmTranslateStatic();
+        evmRenderList();
+      };
+      evmEl("evmShowHolidays").addEventListener("change", onCategory);
+      evmEl("evmShowObservances").addEventListener("change", onCategory);
+      evmEl("evmRestoreAll").addEventListener("click", () => {
+        Object.keys(builtinPrefs.overrides)
+          .filter((id) => id.startsWith(`${currentCountry}:`))
+          .forEach((id) => delete builtinPrefs.overrides[id]);
+        for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+        scheduleSave();
+        evmTranslateStatic();
+        evmRenderList();
+      });
     }
 
     /* ==========================================================================
@@ -7705,6 +8085,7 @@
         lang: currentLang,
         country: currentCountry,
         weekStartsSunday,
+        builtinPrefs,
         globalThemeId,
         zoom: previewZoomMode,
         events: customEventsByDate,
@@ -7738,6 +8119,13 @@
       if (I18N[s.lang]) currentLang = s.lang;
       if (COUNTRIES.some((c) => c.id === s.country)) currentCountry = s.country;
       if (typeof s.weekStartsSunday === "boolean") weekStartsSunday = s.weekStartsSunday;
+      if (s.builtinPrefs && typeof s.builtinPrefs === "object") {
+        builtinPrefs = {
+          showHolidays: s.builtinPrefs.showHolidays !== false,
+          showObservances: s.builtinPrefs.showObservances !== false,
+          overrides: s.builtinPrefs.overrides || {}
+        };
+      }
       if (s.globalThemeId) globalThemeId = s.globalThemeId;
       if (s.zoom) previewZoomMode = s.zoom;
       customEventsByDate = s.events || {};
