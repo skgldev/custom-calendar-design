@@ -17,14 +17,15 @@ No install, no account, no build step. It is one self-contained `index.html`, so
 **Dates & events**
 - **Events & Dates manager** for adding many dates at once:
   - *Quick add*: a row per event, press Enter for the next row
-  - *Paste a list*: one event per line, straight from your notes or a spreadsheet, e.g. `12.03 Mom's birthday`, `5 May – Grandpa`, `Anna; 24/12; birthday` (EN/PL/TR month names, CSV, live preview)
+  - *Paste a list*: one event per line, straight from your notes or a spreadsheet, e.g. `12.03 Mom's birthday`, `5 May – Grandpa`, `Anna; 24/12; birthday` (month names in all five languages, CSV, live preview)
   - *All events*: search, edit, re-date or delete any event; export to CSV
 - Per-day styling: emoji, badge style, font, size and colour, plus patterned or photo backgrounds for special days
-- Public holidays for **Poland** and **Turkey** (or none), calculated for the chosen year
+- Public holidays for **Poland, Turkey, Spain, Ukraine and the USA** (or none), calculated for the chosen year
 
 **Calendar**
 - Choose the year (2026–2030); your events move with it
-- Interface in **English, Polish and Turkish**
+- Interface in **English, Polish, Turkish, Spanish and Ukrainian**; on first visit the language and holidays follow your browser
+- Weeks start on Monday or Sunday (switches automatically to Sunday for the USA)
 - Choose which months to include and export them as A3 pages
 
 **Your work is saved**
@@ -42,6 +43,11 @@ Click **Export Selected to A3 PDF**. This opens the browser's print dialog, wher
 Chrome / Edge give the most reliable results. For sharp prints, use your own photos at least ~2500 px wide.
 
 ## Notes
+
+- **Spain:** national holidays only. Regional and local holidays differ between autonomous communities; add yours via *Events & Dates*.
+- **Ukraine:** holidays follow the Labour Code as amended in 2023 (Christmas on 25 December, Defenders Day on 1 October). Easter and Trinity use the Orthodox date. Under martial law these days are currently not days off, but they are still marked on the calendar.
+- **USA:** federal holidays. When one falls on a weekend, the weekday it's observed on is marked too.
+- Dates typed as `12.03` are read day-first everywhere. `3/12` is read month-first when the holidays are set to the USA, and day-first otherwise.
 
 - Turkish religious holidays (Ramazan / Kurban Bayramı) follow the lunar calendar and are included for years with officially published dates (currently 2026 and 2027). For later years, add them via *Events & Dates* once announced.
 - Theme photos come from [LoremFlickr](https://loremflickr.com/) (Flickr photos by keyword); quality varies, so replace any you don't like.

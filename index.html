@@ -3233,31 +3233,335 @@
 
     /* Public holiday names (EN / PL / TR) */
     const HOLIDAY_NAMES = {
-      newYear: { en: "New Year's Day", pl: "Nowy Rok", tr: "Yılbaşı" },
-      epiphany: { en: "Epiphany", pl: "Trzech Króli", tr: "Epifani" },
-      easterSunday: { en: "Easter Sunday", pl: "Wielkanoc", tr: "Paskalya Pazarı" },
-      easterMonday: { en: "Easter Monday", pl: "Poniedziałek Wielkanocny", tr: "Paskalya Pazartesisi" },
-      labourPL: { en: "Labour Day", pl: "Święto Pracy", tr: "Emek ve Dayanışma Günü" },
-      constitution: { en: "Constitution Day", pl: "Święto Konstytucji 3 Maja", tr: "3 Mayıs Anayasa Günü" },
-      pentecost: { en: "Whit Sunday (Pentecost)", pl: "Zesłanie Ducha Świętego", tr: "Hamsin Yortusu" },
-      corpusChristi: { en: "Corpus Christi", pl: "Boże Ciało", tr: "Boże Cismi Yortusu" },
-      assumption: { en: "Assumption of Mary", pl: "Wniebowzięcie NMP", tr: "Meryem'in Göğe Kabulü" },
-      allSaints: { en: "All Saints' Day", pl: "Wszystkich Świętych", tr: "Azizler Günü" },
-      independencePL: { en: "Independence Day", pl: "Narodowe Święto Niepodległości", tr: "Bağımsızlık Günü" },
-      christmasEve: { en: "Christmas Eve", pl: "Wigilia Bożego Narodzenia", tr: "Noel Arifesi" },
-      christmas: { en: "Christmas Day", pl: "Boże Narodzenie (pierwszy dzień)", tr: "Noel" },
-      christmas2: { en: "St. Stephen's Day", pl: "Boże Narodzenie (drugi dzień)", tr: "Noel 2. Gün" },
-      sovereignty: { en: "National Sovereignty & Children's Day", pl: "Dzień Suwerenności i Dziecka", tr: "Ulusal Egemenlik ve Çocuk Bayramı" },
-      labourTR: { en: "Labour and Solidarity Day", pl: "Święto Pracy i Solidarności", tr: "Emek ve Dayanışma Günü" },
-      youth: { en: "Commemoration of Atatürk, Youth & Sports Day", pl: "Dzień Pamięci Atatürka, Młodzieży i Sportu", tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı" },
-      democracy: { en: "Democracy and National Unity Day", pl: "Dzień Demokracji i Jedności Narodowej", tr: "Demokrasi ve Millî Birlik Günü" },
-      victory: { en: "Victory Day", pl: "Dzień Zwycięstwa", tr: "Zafer Bayramı" },
-      republicEve: { en: "Republic Day Eve (Half Day)", pl: "Wigilia Święta Republiki (pół dnia)", tr: "Cumhuriyet Bayramı Arifesi (Yarım Gün)" },
-      republic: { en: "Republic Day", pl: "Święto Republiki", tr: "Cumhuriyet Bayramı" },
-      ramadanEve: { en: "Ramadan Feast Eve (Half Day)", pl: "Wigilia Ramadan Bajramu", tr: "Ramazan Bayramı Arifesi" },
-      ramadanDay: { en: "Ramadan Feast (Day {n})", pl: "Ramadan Bajram ({n}. dzień)", tr: "Ramazan Bayramı {n}. Gün" },
-      sacrificeEve: { en: "Feast of the Sacrifice Eve (Half Day)", pl: "Wigilia Święta Ofiarowania", tr: "Kurban Bayramı Arifesi" },
-      sacrificeDay: { en: "Feast of the Sacrifice (Day {n})", pl: "Święto Ofiarowania ({n}. dzień)", tr: "Kurban Bayramı {n}. Gün" }
+      "newYear": {
+        "en": "New Year's Day",
+        "pl": "Nowy Rok",
+        "tr": "Yılbaşı",
+        "es": "Año Nuevo",
+        "uk": "Новий рік"
+      },
+      "epiphany": {
+        "en": "Epiphany",
+        "pl": "Trzech Króli",
+        "tr": "Epifani",
+        "es": "Epifanía del Señor",
+        "uk": "Богоявлення"
+      },
+      "easterSunday": {
+        "en": "Easter Sunday",
+        "pl": "Wielkanoc",
+        "tr": "Paskalya Pazarı",
+        "es": "Domingo de Pascua",
+        "uk": "Великдень"
+      },
+      "easterMonday": {
+        "en": "Easter Monday",
+        "pl": "Poniedziałek Wielkanocny",
+        "tr": "Paskalya Pazartesisi",
+        "es": "Lunes de Pascua",
+        "uk": "Великодній понеділок"
+      },
+      "labourPL": {
+        "en": "Labour Day",
+        "pl": "Święto Pracy",
+        "tr": "Emek ve Dayanışma Günü",
+        "es": "Día del Trabajo",
+        "uk": "День праці"
+      },
+      "constitution": {
+        "en": "Constitution Day",
+        "pl": "Święto Konstytucji 3 Maja",
+        "tr": "3 Mayıs Anayasa Günü",
+        "es": "Día de la Constitución de Polonia",
+        "uk": "День Конституції 3 травня"
+      },
+      "pentecost": {
+        "en": "Whit Sunday (Pentecost)",
+        "pl": "Zesłanie Ducha Świętego",
+        "tr": "Hamsin Yortusu",
+        "es": "Domingo de Pentecostés",
+        "uk": "Зелені свята (П'ятидесятниця)"
+      },
+      "corpusChristi": {
+        "en": "Corpus Christi",
+        "pl": "Boże Ciało",
+        "tr": "Boże Cismi Yortusu",
+        "es": "Corpus Christi",
+        "uk": "Свято Тіла і Крові Христових"
+      },
+      "assumption": {
+        "en": "Assumption of Mary",
+        "pl": "Wniebowzięcie NMP",
+        "tr": "Meryem'in Göğe Kabulü",
+        "es": "Asunción de la Virgen",
+        "uk": "Успіння Пресвятої Богородиці"
+      },
+      "allSaints": {
+        "en": "All Saints' Day",
+        "pl": "Wszystkich Świętych",
+        "tr": "Azizler Günü",
+        "es": "Todos los Santos",
+        "uk": "День усіх святих"
+      },
+      "independencePL": {
+        "en": "Independence Day",
+        "pl": "Narodowe Święto Niepodległości",
+        "tr": "Bağımsızlık Günü",
+        "es": "Día de la Independencia",
+        "uk": "День незалежності"
+      },
+      "christmasEve": {
+        "en": "Christmas Eve",
+        "pl": "Wigilia Bożego Narodzenia",
+        "tr": "Noel Arifesi",
+        "es": "Nochebuena",
+        "uk": "Святвечір"
+      },
+      "christmas": {
+        "en": "Christmas Day",
+        "pl": "Boże Narodzenie",
+        "tr": "Noel",
+        "es": "Navidad",
+        "uk": "Різдво Христове"
+      },
+      "christmas2": {
+        "en": "St. Stephen's Day",
+        "pl": "Boże Narodzenie (drugi dzień)",
+        "tr": "Noel 2. Gün",
+        "es": "San Esteban",
+        "uk": "Другий день Різдва"
+      },
+      "sovereignty": {
+        "en": "National Sovereignty & Children's Day",
+        "pl": "Dzień Suwerenności i Dziecka",
+        "tr": "Ulusal Egemenlik ve Çocuk Bayramı",
+        "es": "Día de la Soberanía Nacional y de la Infancia",
+        "uk": "День національного суверенітету і дітей"
+      },
+      "labourTR": {
+        "en": "Labour and Solidarity Day",
+        "pl": "Święto Pracy i Solidarności",
+        "tr": "Emek ve Dayanışma Günü",
+        "es": "Día del Trabajo y la Solidaridad",
+        "uk": "День праці та солідарності"
+      },
+      "youth": {
+        "en": "Commemoration of Atatürk, Youth & Sports Day",
+        "pl": "Dzień Pamięci Atatürka, Młodzieży i Sportu",
+        "tr": "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
+        "es": "Día de Atatürk, la Juventud y el Deporte",
+        "uk": "День пам'яті Ататюрка, молоді та спорту"
+      },
+      "democracy": {
+        "en": "Democracy and National Unity Day",
+        "pl": "Dzień Demokracji i Jedności Narodowej",
+        "tr": "Demokrasi ve Millî Birlik Günü",
+        "es": "Día de la Democracia y la Unidad Nacional",
+        "uk": "День демократії та національної єдності"
+      },
+      "victory": {
+        "en": "Victory Day",
+        "pl": "Dzień Zwycięstwa",
+        "tr": "Zafer Bayramı",
+        "es": "Día de la Victoria",
+        "uk": "День Перемоги"
+      },
+      "republicEve": {
+        "en": "Republic Day Eve (Half Day)",
+        "pl": "Wigilia Święta Republiki (pół dnia)",
+        "tr": "Cumhuriyet Bayramı Arifesi (Yarım Gün)",
+        "es": "Víspera del Día de la República (medio día)",
+        "uk": "Переддень Дня Республіки (півдня)"
+      },
+      "republic": {
+        "en": "Republic Day",
+        "pl": "Święto Republiki",
+        "tr": "Cumhuriyet Bayramı",
+        "es": "Día de la República",
+        "uk": "День Республіки"
+      },
+      "ramadanEve": {
+        "en": "Ramadan Feast Eve (Half Day)",
+        "pl": "Wigilia Ramadan Bajramu",
+        "tr": "Ramazan Bayramı Arifesi",
+        "es": "Víspera de la Fiesta del Ramadán",
+        "uk": "Переддень Рамазан-байраму"
+      },
+      "ramadanDay": {
+        "en": "Ramadan Feast (Day {n})",
+        "pl": "Ramadan Bajram ({n}. dzień)",
+        "tr": "Ramazan Bayramı {n}. Gün",
+        "es": "Fiesta del Ramadán (día {n})",
+        "uk": "Рамазан-байрам ({n}-й день)"
+      },
+      "sacrificeEve": {
+        "en": "Feast of the Sacrifice Eve (Half Day)",
+        "pl": "Wigilia Święta Ofiarowania",
+        "tr": "Kurban Bayramı Arifesi",
+        "es": "Víspera de la Fiesta del Sacrificio",
+        "uk": "Переддень Курбан-байраму"
+      },
+      "sacrificeDay": {
+        "en": "Feast of the Sacrifice (Day {n})",
+        "pl": "Święto Ofiarowania ({n}. dzień)",
+        "tr": "Kurban Bayramı {n}. Gün",
+        "es": "Fiesta del Sacrificio (día {n})",
+        "uk": "Курбан-байрам ({n}-й день)"
+      },
+      "goodFriday": {
+        "en": "Good Friday",
+        "pl": "Wielki Piątek",
+        "tr": "Kutsal Cuma",
+        "es": "Viernes Santo",
+        "uk": "Страсна п'ятниця"
+      },
+      "nationalDayES": {
+        "en": "National Day of Spain",
+        "pl": "Święto Narodowe Hiszpanii",
+        "tr": "İspanya Ulusal Günü",
+        "es": "Fiesta Nacional de España",
+        "uk": "Національне свято Іспанії"
+      },
+      "constitutionES": {
+        "en": "Constitution Day",
+        "pl": "Dzień Konstytucji",
+        "tr": "Anayasa Günü",
+        "es": "Día de la Constitución",
+        "uk": "День Конституції"
+      },
+      "immaculate": {
+        "en": "Immaculate Conception",
+        "pl": "Niepokalane Poczęcie NMP",
+        "tr": "Lekesiz Hamilelik",
+        "es": "Inmaculada Concepción",
+        "uk": "Непорочне зачаття Діви Марії"
+      },
+      "womensDay": {
+        "en": "International Women's Day",
+        "pl": "Międzynarodowy Dzień Kobiet",
+        "tr": "Dünya Kadınlar Günü",
+        "es": "Día Internacional de la Mujer",
+        "uk": "Міжнародний жіночий день"
+      },
+      "orthodoxEaster": {
+        "en": "Easter (Orthodox)",
+        "pl": "Wielkanoc (prawosławna)",
+        "tr": "Paskalya (Ortodoks)",
+        "es": "Pascua (ortodoxa)",
+        "uk": "Великдень"
+      },
+      "trinity": {
+        "en": "Trinity Sunday",
+        "pl": "Zielone Świątki (prawosławne)",
+        "tr": "Teslis Yortusu",
+        "es": "Trinidad (ortodoxa)",
+        "uk": "Трійця"
+      },
+      "remembranceUA": {
+        "en": "Day of Remembrance and Victory over Nazism",
+        "pl": "Dzień Pamięci i Zwycięstwa nad Nazizmem",
+        "tr": "Nazizme Karşı Zafer ve Anma Günü",
+        "es": "Día del Recuerdo y la Victoria sobre el Nazismo",
+        "uk": "День пам'яті та перемоги над нацизмом"
+      },
+      "constitutionUA": {
+        "en": "Constitution Day",
+        "pl": "Dzień Konstytucji",
+        "tr": "Anayasa Günü",
+        "es": "Día de la Constitución",
+        "uk": "День Конституції України"
+      },
+      "statehood": {
+        "en": "Statehood Day",
+        "pl": "Dzień Państwowości Ukrainy",
+        "tr": "Devlet Günü",
+        "es": "Día de la Estatalidad",
+        "uk": "День Української Державності"
+      },
+      "independenceUA": {
+        "en": "Independence Day",
+        "pl": "Dzień Niepodległości Ukrainy",
+        "tr": "Bağımsızlık Günü",
+        "es": "Día de la Independencia",
+        "uk": "День Незалежності України"
+      },
+      "defenders": {
+        "en": "Defenders Day",
+        "pl": "Dzień Obrońców i Obrończyń Ukrainy",
+        "tr": "Ukrayna Savunucuları Günü",
+        "es": "Día de los Defensores de Ucrania",
+        "uk": "День захисників і захисниць України"
+      },
+      "mlk": {
+        "en": "Martin Luther King Jr. Day",
+        "pl": "Dzień Martina Luthera Kinga",
+        "tr": "Martin Luther King Günü",
+        "es": "Día de Martin Luther King Jr.",
+        "uk": "День Мартіна Лютера Кінга"
+      },
+      "presidents": {
+        "en": "Presidents' Day",
+        "pl": "Dzień Prezydentów",
+        "tr": "Başkanlar Günü",
+        "es": "Día de los Presidentes",
+        "uk": "День президентів"
+      },
+      "memorial": {
+        "en": "Memorial Day",
+        "pl": "Dzień Pamięci (Memorial Day)",
+        "tr": "Anma Günü (Memorial Day)",
+        "es": "Día de los Caídos",
+        "uk": "День пам'яті (Memorial Day)"
+      },
+      "juneteenth": {
+        "en": "Juneteenth",
+        "pl": "Juneteenth (Dzień Wyzwolenia)",
+        "tr": "Juneteenth (Özgürlük Günü)",
+        "es": "Juneteenth (Día de la Liberación)",
+        "uk": "Джунтінс (День звільнення)"
+      },
+      "independenceUS": {
+        "en": "Independence Day",
+        "pl": "Dzień Niepodległości USA",
+        "tr": "ABD Bağımsızlık Günü",
+        "es": "Día de la Independencia",
+        "uk": "День незалежності США"
+      },
+      "labourUS": {
+        "en": "Labor Day",
+        "pl": "Święto Pracy (Labor Day)",
+        "tr": "İşçi Bayramı (Labor Day)",
+        "es": "Día del Trabajo (Labor Day)",
+        "uk": "День праці (Labor Day)"
+      },
+      "columbus": {
+        "en": "Columbus Day / Indigenous Peoples' Day",
+        "pl": "Dzień Kolumba / Dzień Ludów Rdzennych",
+        "tr": "Kolomb Günü / Yerli Halklar Günü",
+        "es": "Día de Colón / de los Pueblos Indígenas",
+        "uk": "День Колумба / День корінних народів"
+      },
+      "veterans": {
+        "en": "Veterans Day",
+        "pl": "Dzień Weteranów",
+        "tr": "Gaziler Günü",
+        "es": "Día de los Veteranos",
+        "uk": "День ветеранів"
+      },
+      "thanksgiving": {
+        "en": "Thanksgiving Day",
+        "pl": "Święto Dziękczynienia",
+        "tr": "Şükran Günü",
+        "es": "Día de Acción de Gracias",
+        "uk": "День подяки"
+      },
+      "observed": {
+        "en": "(observed)",
+        "pl": "(dzień wolny)",
+        "tr": "(resmî tatil)",
+        "es": "(día festivo trasladado)",
+        "uk": "(вихідний)"
+      }
     };
 
     /*
@@ -3290,6 +3594,28 @@
       return new Date(year, month - 1, day);
     }
 
+    // Orthodox (Julian) Easter, converted to the Gregorian calendar (+13 days, valid 1900-2099).
+    function computeOrthodoxEaster(year) {
+      const a = year % 4;
+      const b = year % 7;
+      const c = year % 19;
+      const d = (19 * c + 15) % 30;
+      const e = (2 * a + 4 * b - d + 34) % 7;
+      const month = Math.floor((d + e + 114) / 31);
+      const day = ((d + e + 114) % 31) + 1;
+      return new Date(year, month - 1, day + 13);
+    }
+
+    // n-th given weekday of a month (n = -1 for the last one). weekday: 0 = Sunday.
+    function nthWeekdayOfMonth(year, monthIndex, weekday, n) {
+      if (n > 0) {
+        const first = new Date(year, monthIndex, 1).getDay();
+        return new Date(year, monthIndex, 1 + ((weekday - first + 7) % 7) + (n - 1) * 7);
+      }
+      const lastDate = new Date(year, monthIndex + 1, 0);
+      return new Date(year, monthIndex, lastDate.getDate() - ((lastDate.getDay() - weekday + 7) % 7));
+    }
+
     function dateKeyFromDate(d) {
       return formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
     }
@@ -3301,8 +3627,9 @@
       const cacheKey = `${country}-${year}`;
       if (holidayCache[cacheKey]) return holidayCache[cacheKey];
       const map = {};
-      const add = (dateKey, key, n) => {
-        (map[dateKey] = map[dateKey] || []).push({ key, n });
+      const add = (dateKey, key, n, observed) => {
+        if (!dateKey.startsWith(`${year}-`)) return;
+        (map[dateKey] = map[dateKey] || []).push({ key, n, observed });
       };
       const fixed = (mmdd, key) => add(`${year}-${mmdd}`, key);
       const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
@@ -3323,6 +3650,52 @@
         if (year >= 2025) fixed("12-24", "christmasEve"); // public holiday since 2025
         fixed("12-25", "christmas");
         fixed("12-26", "christmas2");
+      } else if (country === "ES") {
+        // National holidays (regional and local holidays vary by community).
+        const easter = computeEasterSunday(year);
+        fixed("01-01", "newYear");
+        fixed("01-06", "epiphany");
+        add(dateKeyFromDate(addDays(easter, -2)), "goodFriday");
+        fixed("05-01", "labourPL");
+        fixed("08-15", "assumption");
+        fixed("10-12", "nationalDayES");
+        fixed("11-01", "allSaints");
+        fixed("12-06", "constitutionES");
+        fixed("12-08", "immaculate");
+        fixed("12-25", "christmas");
+      } else if (country === "UA") {
+        // Labour Code art. 73 as amended in 2023 (Christmas on Dec 25, Defenders Day on Oct 1).
+        const pascha = computeOrthodoxEaster(year);
+        fixed("01-01", "newYear");
+        fixed("03-08", "womensDay");
+        add(dateKeyFromDate(pascha), "orthodoxEaster");
+        fixed("05-01", "labourPL");
+        fixed("05-08", "remembranceUA");
+        add(dateKeyFromDate(addDays(pascha, 49)), "trinity");
+        fixed("06-28", "constitutionUA");
+        fixed("07-15", "statehood");
+        fixed("08-24", "independenceUA");
+        fixed("10-01", "defenders");
+        fixed("12-25", "christmas");
+      } else if (country === "US") {
+        // Federal holidays, plus the weekday they are observed on when they fall on a weekend.
+        const fixedUS = [["01-01", "newYear"], ["06-19", "juneteenth"], ["07-04", "independenceUS"], ["11-11", "veterans"], ["12-25", "christmas"]];
+        fixedUS.forEach(([mmdd, key]) => {
+          [year, year + 1].forEach((y) => {
+            const [m, d] = mmdd.split("-").map(Number);
+            const date = new Date(y, m - 1, d);
+            if (y === year) add(dateKeyFromDate(date), key);
+            const dow = date.getDay();
+            if (dow === 6) add(dateKeyFromDate(addDays(date, -1)), key, undefined, true);
+            if (dow === 0 && y === year) add(dateKeyFromDate(addDays(date, 1)), key, undefined, true);
+          });
+        });
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 0, 1, 3)), "mlk");
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 1, 1, 3)), "presidents");
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 4, 1, -1)), "memorial");
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 8, 1, 1)), "labourUS");
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 9, 1, 2)), "columbus");
+        add(dateKeyFromDate(nthWeekdayOfMonth(year, 10, 4, 4)), "thanksgiving");
       } else if (country === "TR") {
         fixed("01-01", "newYear");
         fixed("04-23", "sovereignty");
@@ -3532,22 +3905,43 @@
     }
 
     const PHOTO_THEMES = [
-      { id: "dogs", labels: { en: "Dogs", pl: "Psy", tr: "Köpekler" }, tags: "dog" },
-      { id: "cats", labels: { en: "Cats", pl: "Koty", tr: "Kediler" }, tags: "cat" },
-      { id: "pets", labels: { en: "Pets", pl: "Zwierzęta domowe", tr: "Evcil Hayvanlar" }, tags: "puppy,kitten,pet" },
-      { id: "nature", labels: { en: "Nature", pl: "Natura", tr: "Doğa" }, tags: "nature,forest,landscape" },
-      { id: "nightLights", labels: { en: "Night Lights", pl: "Światła nocy", tr: "Gece Işıkları" }, tags: "night,stars,citylights" },
-      { id: "cityViews", labels: { en: "City Views", pl: "Widoki miast", tr: "Şehir Manzaraları" }, tags: "city,skyline" },
-      { id: "mountains", labels: { en: "Mountains", pl: "Góry", tr: "Dağlar" }, tags: "mountains" },
-      { id: "ocean", labels: { en: "Ocean & Beaches", pl: "Ocean i plaże", tr: "Okyanus ve Plajlar" }, tags: "beach,ocean" },
-      { id: "botanicals", labels: { en: "Botanicals", pl: "Rośliny i kwiaty", tr: "Bitkiler ve Çiçekler" }, tags: "flowers,botanical" },
-      { id: "wildlife", labels: { en: "Wildlife", pl: "Dzika przyroda", tr: "Vahşi Yaşam" }, tags: "wildlife,animal" },
-      { id: "architecture", labels: { en: "Architecture", pl: "Architektura", tr: "Mimari" }, tags: "architecture,building" },
-      { id: "seasons", labels: { en: "Seasons", pl: "Pory roku", tr: "Mevsimler" }, tags: "autumn,winter,spring,summer" }
+      { id: "dogs", labels: { en: "Dogs", pl: "Psy", tr: "Köpekler", es: "Perros", uk: "Собаки" }, tags: "dog" },
+      { id: "cats", labels: { en: "Cats", pl: "Koty", tr: "Kediler", es: "Gatos", uk: "Коти" }, tags: "cat" },
+      { id: "pets", labels: { en: "Pets", pl: "Zwierzęta domowe", tr: "Evcil Hayvanlar", es: "Mascotas", uk: "Домашні тварини" }, tags: "puppy,kitten,pet" },
+      { id: "nature", labels: { en: "Nature", pl: "Natura", tr: "Doğa", es: "Naturaleza", uk: "Природа" }, tags: "nature,forest,landscape" },
+      { id: "nightLights", labels: { en: "Night Lights", pl: "Światła nocy", tr: "Gece Işıkları", es: "Luces nocturnas", uk: "Нічні вогні" }, tags: "night,stars,citylights" },
+      { id: "cityViews", labels: { en: "City Views", pl: "Widoki miast", tr: "Şehir Manzaraları", es: "Vistas urbanas", uk: "Міські краєвиди" }, tags: "city,skyline" },
+      { id: "mountains", labels: { en: "Mountains", pl: "Góry", tr: "Dağlar", es: "Montañas", uk: "Гори" }, tags: "mountains" },
+      { id: "ocean", labels: { en: "Ocean & Beaches", pl: "Ocean i plaże", tr: "Okyanus ve Plajlar", es: "Mar y playas", uk: "Море та пляжі" }, tags: "beach,ocean" },
+      { id: "botanicals", labels: { en: "Botanicals", pl: "Rośliny i kwiaty", tr: "Bitkiler ve Çiçekler", es: "Plantas y flores", uk: "Рослини й квіти" }, tags: "flowers,botanical" },
+      { id: "wildlife", labels: { en: "Wildlife", pl: "Dzika przyroda", tr: "Vahşi Yaşam", es: "Fauna salvaje", uk: "Дика природа" }, tags: "wildlife,animal" },
+      { id: "architecture", labels: { en: "Architecture", pl: "Architektura", tr: "Mimari", es: "Arquitectura", uk: "Архітектура" }, tags: "architecture,building" },
+      { id: "seasons", labels: { en: "Seasons", pl: "Pory roku", tr: "Mevsimler", es: "Estaciones", uk: "Пори року" }, tags: "autumn,winter,spring,summer" }
     ];
 
     let currentLang = "en";
     let currentCountry = "PL";
+    // Week layout: Monday-first (Europe) or Sunday-first (USA).
+    let weekStartsSunday = false;
+    const COUNTRIES = [
+      { id: "PL", flag: "🇵🇱", key: "countryPL" },
+      { id: "TR", flag: "🇹🇷", key: "countryTR" },
+      { id: "ES", flag: "🇪🇸", key: "countryES" },
+      { id: "UA", flag: "🇺🇦", key: "countryUA" },
+      { id: "US", flag: "🇺🇸", key: "countryUS" },
+      { id: "NONE", flag: "", key: "countryNone" }
+    ];
+    const LANGUAGES = [
+      { id: "en", name: "English" },
+      { id: "pl", name: "Polski" },
+      { id: "tr", name: "Türkçe" },
+      { id: "es", name: "Español" },
+      { id: "uk", name: "Українська" }
+    ];
+    function countryName(id) {
+      const c = COUNTRIES.find((x) => x.id === id) || COUNTRIES[COUNTRIES.length - 1];
+      return t(c.key);
+    }
     let globalThemeId = "nature";
     let customEventsByDate = {};
     let cellBgByDate = {};
@@ -3644,8 +4038,10 @@
       const dict = I18N[currentLang] || I18N.en;
       const dayName = dict.weekdaysFull[dateObj.getDay()];
       const monthName = dict.months[m - 1];
-      if (currentLang === "pl") return `${dayName}, ${d} ${monthName.toLowerCase()} ${y}`;
+      const genitive = dict.monthsGenitive ? dict.monthsGenitive[m - 1] : monthName.toLowerCase();
+      if (currentLang === "pl" || currentLang === "uk") return `${dayName}, ${d} ${genitive} ${y}`;
       if (currentLang === "tr") return `${d} ${monthName} ${y}, ${dayName}`;
+      if (currentLang === "es") return `${dayName}, ${d} de ${monthName.toLowerCase()} de ${y}`;
       return `${dayName}, ${monthName} ${d}, ${y}`;
     }
 
@@ -3729,7 +4125,8 @@
       const dayHolidays = getHolidaysForYear(currentCountry, currentYear)[dateKey] || [];
       dayHolidays.forEach((h, hIdx) => {
         const names = HOLIDAY_NAMES[h.key];
-        const hTitle = (names[currentLang] || names.en).replace("{n}", String(h.n || ""));
+        let hTitle = (names[currentLang] || names.en).replace("{n}", String(h.n || ""));
+        if (h.observed) hTitle += ` ${HOLIDAY_NAMES.observed[currentLang] || HOLIDAY_NAMES.observed.en}`;
         list.push({
           id: `builtin-${currentCountry}-${dateKey}-${hIdx}`,
           title: hTitle,
@@ -3833,19 +4230,23 @@
           <div class="studio-group">
             <div class="studio-group">
               <span class="studio-label">${escapeHtml(t("langLabel"))}</span>
-              <div class="segmented-dark" role="group" aria-label="Language">
-                <button type="button" class="seg-dark-btn ${currentLang === "en" ? "active" : ""}" data-lang="en">EN</button>
-                <button type="button" class="seg-dark-btn ${currentLang === "pl" ? "active" : ""}" data-lang="pl">PL</button>
-                <button type="button" class="seg-dark-btn ${currentLang === "tr" ? "active" : ""}" data-lang="tr">TR</button>
-              </div>
+              <select id="langSelect" class="studio-select" aria-label="${escapeHtml(t("langLabel"))}">
+                ${LANGUAGES.map((l) => `<option value="${l.id}" ${l.id === currentLang ? "selected" : ""}>${escapeHtml(l.name)}</option>`).join("")}
+              </select>
             </div>
 
             <div class="studio-group">
               <span class="studio-label">${escapeHtml(t("countryLabel"))}</span>
-              <div class="segmented-dark" role="group" aria-label="Holiday country">
-                <button type="button" class="seg-dark-btn ${currentCountry === "PL" ? "active" : ""}" data-country="PL">🇵🇱 ${escapeHtml(t("countryPL"))}</button>
-                <button type="button" class="seg-dark-btn ${currentCountry === "TR" ? "active" : ""}" data-country="TR">🇹🇷 ${escapeHtml(t("countryTR"))}</button>
-                <button type="button" class="seg-dark-btn ${currentCountry === "NONE" ? "active" : ""}" data-country="NONE">${escapeHtml(t("countryNone"))}</button>
+              <select id="countrySelect" class="studio-select" aria-label="${escapeHtml(t("countryLabel"))}">
+                ${COUNTRIES.map((c) => `<option value="${c.id}" ${c.id === currentCountry ? "selected" : ""}>${c.flag ? c.flag + " " : ""}${escapeHtml(t(c.key))}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="studio-group">
+              <span class="studio-label">${escapeHtml(t("weekStartLabel"))}</span>
+              <div class="segmented-dark" role="group" aria-label="${escapeHtml(t("weekStartLabel"))}">
+                <button type="button" class="seg-dark-btn ${!weekStartsSunday ? "active" : ""}" data-week-start="mon">${escapeHtml(t("weekMon"))}</button>
+                <button type="button" class="seg-dark-btn ${weekStartsSunday ? "active" : ""}" data-week-start="sun">${escapeHtml(t("weekSun"))}</button>
               </div>
             </div>
 
@@ -3916,37 +4317,24 @@
         });
       });
 
-      header.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentLang = btn.dataset.lang;
-          renderStudioHeader();
-          updateModalStaticTranslations();
-          for (let m = 0; m < 12; m++) {
-            updateMonthPageTitle(m);
-            renderMonthControlBar(m);
-            renderMonthPhotos(m);
-            renderMonthCalendar(m);
-          }
-          updateExportSelectionState();
-          updateAllScales();
-        });
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        setLanguage(e.target.value);
       });
 
-      header.querySelectorAll("[data-country]").forEach((btn) => {
+      document.getElementById("countrySelect").addEventListener("change", (e) => {
+        setHolidayCountry(e.target.value, true);
+        showToast(
+          hasReligiousHolidayData(currentCountry, currentYear)
+            ? t("toasts.countrySwitched", { country: countryName(currentCountry) })
+            : t("toasts.noReligiousHolidays")
+        );
+      });
+
+      header.querySelectorAll("[data-week-start]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          currentCountry = btn.dataset.country;
+          weekStartsSunday = btn.dataset.weekStart === "sun";
           renderStudioHeader();
-          for (let m = 0; m < 12; m++) {
-            renderMonthCalendar(m);
-          }
-          updateExportSelectionState();
-          const cName =
-            currentCountry === "PL" ? t("countryPL") : currentCountry === "TR" ? t("countryTR") : t("countryNone");
-          showToast(
-            hasReligiousHolidayData(currentCountry, currentYear)
-              ? t("toasts.countrySwitched", { country: cName })
-              : t("toasts.noReligiousHolidays")
-          );
+          for (let m = 0; m < 12; m++) renderMonthCalendar(m);
         });
       });
 
@@ -4081,6 +4469,32 @@
           : t("toasts.noReligiousHolidays")
       );
       scheduleSave();
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      renderStudioHeader();
+      updateModalStaticTranslations();
+      for (let m = 0; m < 12; m++) {
+        updateMonthPageTitle(m);
+        renderMonthControlBar(m);
+        renderMonthPhotos(m);
+        renderMonthCalendar(m);
+      }
+      updateExportSelectionState();
+      updateAllScales();
+    }
+
+    // Switching country also switches to that country's usual week layout
+    // (Sunday-first in the USA, Monday-first elsewhere) unless told not to.
+    function setHolidayCountry(country, adjustWeekStart) {
+      if (!COUNTRIES.some((c) => c.id === country)) return;
+      currentCountry = country;
+      if (adjustWeekStart && country !== "NONE") weekStartsSunday = country === "US";
+      renderStudioHeader();
+      for (let m = 0; m < 12; m++) renderMonthCalendar(m);
+      updateExportSelectionState();
     }
 
     function applyThemeToMonth(monthIndex, themeId, staggerOffset = 0) {
@@ -5055,17 +5469,20 @@
       if (!grid) return;
 
       grid.innerHTML = "";
-      const weekdays = I18N[currentLang].weekdaysShort;
+      // weekdaysShort is Monday-first; rotate Sunday to the front for Sunday-first weeks.
+      const monFirst = I18N[currentLang].weekdaysShort;
+      const weekdays = weekStartsSunday ? [monFirst[6], ...monFirst.slice(0, 6)] : monFirst;
+      const isWeekendColumn = (col) => (weekStartsSunday ? col === 0 || col === 6 : col >= 5);
 
       weekdays.forEach((dayName, idx) => {
         const header = document.createElement("div");
-        header.className = "weekday-header" + (idx >= 5 ? " weekend" : "");
+        header.className = "weekday-header" + (isWeekendColumn(idx) ? " weekend" : "");
         header.textContent = dayName;
         grid.appendChild(header);
       });
 
       const firstDayRaw = new Date(currentYear, monthIndex, 1).getDay();
-      const startOffset = (firstDayRaw + 6) % 7;
+      const startOffset = weekStartsSunday ? firstDayRaw : (firstDayRaw + 6) % 7;
       const daysInMonth = new Date(currentYear, monthIndex + 1, 0).getDate();
       const totalRows = Math.ceil((startOffset + daysInMonth) / 7);
 
@@ -5084,7 +5501,7 @@
         const dayBg = cellBgByDate[dateKey];
 
         const cell = document.createElement("div");
-        cell.className = "day-cell" + (dayOfWeek >= 5 ? " weekend" : "");
+        cell.className = "day-cell" + (isWeekendColumn(dayOfWeek) ? " weekend" : "");
         cell.setAttribute("role", "button");
         cell.setAttribute("tabindex", "0");
 
@@ -5810,7 +6227,7 @@
           addRow: "+ Add row",
           saveRows: "Add {n} event(s)",
           namePlaceholder: "Name, e.g. Mom's birthday",
-          pasteHint: "Paste or type one event per line, e.g. from your phone's notes or a spreadsheet. Day comes before month (12.03 = 12 March). Birth years are ignored, so the same list works every year.",
+          pasteHint: "Paste or type one event per line, e.g. from your phone's notes or a spreadsheet. Birth years are ignored, so the same list works every year.",
           pasteExamples: "12.03 Mom's birthday\n2027-06-21 Wedding anniversary\n5 May – Grandpa\nAnna; 24/12; birthday",
           pastePlaceholder: "Paste your list here…",
           defaultTypeLabel: "Type for lines without a keyword:",
@@ -5865,7 +6282,7 @@
           addRow: "+ Dodaj wiersz",
           saveRows: "Dodaj wydarzenia: {n}",
           namePlaceholder: "Nazwa, np. Urodziny mamy",
-          pasteHint: "Wklej lub wpisz jedno wydarzenie w linii, np. z notatek w telefonie lub arkusza. Najpierw dzień, potem miesiąc (12.03 = 12 marca). Rok urodzenia jest pomijany, więc ta sama lista działa co roku.",
+          pasteHint: "Wklej lub wpisz jedno wydarzenie w linii, np. z notatek w telefonie lub arkusza. Rok urodzenia jest pomijany, więc ta sama lista działa co roku.",
           pasteExamples: "12.03 Urodziny mamy\n2027-06-21 Rocznica ślubu\n5 maja – Dziadek\nAnna; 24/12; urodziny",
           pastePlaceholder: "Wklej tutaj swoją listę…",
           defaultTypeLabel: "Typ dla linii bez słowa kluczowego:",
@@ -5920,7 +6337,7 @@
           addRow: "+ Satır ekle",
           saveRows: "{n} etkinlik ekle",
           namePlaceholder: "İsim, ör. Annemin doğum günü",
-          pasteHint: "Her satıra bir etkinlik gelecek şekilde yapıştırın veya yazın (ör. telefon notlarınızdan ya da bir tablodan). Önce gün, sonra ay yazılır (12.03 = 12 Mart). Doğum yılları yok sayılır; aynı liste her yıl çalışır.",
+          pasteHint: "Her satıra bir etkinlik gelecek şekilde yapıştırın veya yazın (ör. telefon notlarınızdan ya da bir tablodan). Doğum yılları yok sayılır; aynı liste her yıl çalışır.",
           pasteExamples: "12.03 Annemin doğum günü\n2027-06-21 Evlilik yıldönümü\n5 Mayıs – Dede\nAyşe; 24/12; doğum günü",
           pastePlaceholder: "Listenizi buraya yapıştırın…",
           defaultTypeLabel: "Anahtar kelime olmayan satırların türü:",
@@ -5963,6 +6380,635 @@
       }
     };
 
+    // Full dictionaries for Spanish and Ukrainian, plus keys added for every language.
+    const I18N_NEW_LANGS = { es: {
+      "appTitle": "Estudio de Calendario de Pared A3 {year}",
+      "a3Badge": "A3 vertical · 297×420mm",
+      "langLabel": "Idioma:",
+      "countryLabel": "Festivos:",
+      "countryPL": "Polonia",
+      "countryTR": "Turquía",
+      "fitBtn": "Ajustar",
+      "selectAll": "Seleccionar todo",
+      "selectNone": "Ninguno",
+      "pagesSelected": "{n} de 12 páginas seleccionadas",
+      "exportPdf": "Exportar selección a PDF A3",
+      "globalThemeLabel": "Tema global:",
+      "fillAllMonths": "Rellenar los 12 meses",
+      "resetAllArt": "Restablecer todo al dibujo predeterminado",
+      "projectFilesBtn": "Archivos del proyecto",
+      "downloadZipBtn": "Descargar proyecto (.ZIP)",
+      "includeInPdf": "Incluir en PDF",
+      "excludedBadge": "Excluido",
+      "photosLabel": "Fotos:",
+      "uploadPhotos": "+ Subir fotos",
+      "fillMonth": "Rellenar mes",
+      "defaultDrawing": "Dibujo predeterminado",
+      "layoutLabel": "Diseño:",
+      "customArrange": "Organización libre",
+      "gapLabel": "Espacio:",
+      "cornersLabel": "Esquinas:",
+      "cornerSharp": "Rectas",
+      "cornerSoft": "Suaves",
+      "cornerRound": "Redondas",
+      "applyStyleAll": "Aplicar estilo a todos los meses",
+      "heroBadge": "#1 ★ Principal",
+      "makeHero": "★ Principal",
+      "frontBtn": "Delante ↑",
+      "backBtn": "Detrás ↓",
+      "replaceBtn": "Cambiar",
+      "framingBtn": "Encuadre",
+      "artBtn": "Dibujo",
+      "movePill": "Mover #{n}",
+      "zoomLabel": "Zoom",
+      "panXLabel": "Desplazar X",
+      "panYLabel": "Desplazar Y",
+      "resetFraming": "Restablecer",
+      "editHint": "Editar",
+      "modalTitle": "Editar eventos del día",
+      "scheduledLabel": "Programado para este día",
+      "builtinHolidayTag": "Festivo oficial",
+      "addEventHeading": "Añadir evento",
+      "editEventHeading": "Editar evento",
+      "addAnotherHeading": "Añadir otro evento",
+      "eventPlaceholder": "p. ej., Cumpleaños de mamá, Viaje familiar, Aniversario...",
+      "categoryLabel": "Categoría de la etiqueta",
+      "catBirthday": "Cumpleaños",
+      "catHoliday": "Festivo",
+      "catSpecial": "Especial",
+      "cancelEdit": "Cancelar edición",
+      "closeBtn": "Cerrar",
+      "saveEvent": "Guardar cambios",
+      "updateEvent": "Actualizar evento",
+      "editBtn": "Editar",
+      "deleteBtn": "Eliminar",
+      "livePreviewHeading": "Vista previa de la casilla",
+      "livePreviewSubtext": "Así se verán la casilla y el título al imprimir.",
+      "iconPickerLabel": "Icono / Emoji",
+      "emojiNone": "Ninguno",
+      "titleStyleLabel": "Estilo del título",
+      "titleFontLabel": "Tipo de letra",
+      "titleSizeLabel": "Tamaño del texto",
+      "titleColorLabel": "Color del título",
+      "sizeSm": "Pequeño",
+      "sizeMd": "Mediano",
+      "sizeLg": "Grande",
+      "styleNames": {
+        "pill": "Píldora clásica",
+        "banner": "Cinta",
+        "overlay": "Flotante limpio",
+        "outline": "Etiqueta con borde",
+        "minimal": "Punto mínimo"
+      },
+      "fontNames": {
+        "sans": "Sans moderna",
+        "serif": "Serif editorial",
+        "script": "Caligráfica festiva",
+        "caps": "Mayúsculas en negrita"
+      },
+      "cellBgSectionTitle": "Fondo de la casilla",
+      "bgModeNone": "Ninguno",
+      "bgModePattern": "Patrón repetido",
+      "bgModeImage": "Imagen propia",
+      "patternColorLabel": "Color del patrón",
+      "patternScaleLabel": "Escala del patrón",
+      "pscaleSm": "Fina",
+      "pscaleMd": "Media",
+      "pscaleLg": "Grande",
+      "uploadCellBgImg": "+ Subir imagen desde el PC",
+      "removeBtn": "Quitar",
+      "bgOpacityLabel": "Opacidad del fondo",
+      "patternNames": {
+        "hearts": "Corazones",
+        "birthday": "Cumpleaños",
+        "balloons": "Globos",
+        "sparkles": "Destellos",
+        "floral": "Flores",
+        "gifts": "Regalos",
+        "rings": "Anillos",
+        "dots": "Confeti"
+      },
+      "months": [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre"
+      ],
+      "monthsUpper": [
+        "ENERO",
+        "FEBRERO",
+        "MARZO",
+        "ABRIL",
+        "MAYO",
+        "JUNIO",
+        "JULIO",
+        "AGOSTO",
+        "SEPTIEMBRE",
+        "OCTUBRE",
+        "NOVIEMBRE",
+        "DICIEMBRE"
+      ],
+      "monthsShort": [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dic"
+      ],
+      "weekdaysShort": [
+        "LUN",
+        "MAR",
+        "MIÉ",
+        "JUE",
+        "VIE",
+        "SÁB",
+        "DOM"
+      ],
+      "weekdaysFull": [
+        "Domingo",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado"
+      ],
+      "presetNames": {
+        "fullPanorama": "Panorama completo",
+        "sideBySide": "Lado a lado",
+        "heroLeft23": "Principal izq. 2/3",
+        "topBottom": "Arriba y abajo",
+        "heroLeft2": "Principal izq. + 2",
+        "wideTop2": "Ancha arriba + 2",
+        "threeCols": "3 columnas",
+        "grid2x2": "Cuadrícula 2×2",
+        "heroLeft3": "Principal izq. + 3",
+        "wideTop3": "Ancha arriba + 3",
+        "hero2x2": "Principal + 2×2",
+        "top2Bot3": "2 arriba + 3 abajo",
+        "top3Bot2": "3 arriba + 2 abajo",
+        "grid3x2": "Cuadrícula 3×2",
+        "hero5Mosaic": "Principal + mosaico de 5",
+        "top2Bot4": "2 arriba + 4 abajo",
+        "hero6Grid": "Principal + 6",
+        "top3Bot4": "3 arriba + 4 abajo",
+        "center6": "Central + 6",
+        "grid4x2": "Cuadrícula 4×2",
+        "twoHero6Bot": "2 principales + 6 abajo",
+        "grid3x3": "Cuadrícula 3×3",
+        "hero8Grid": "Principal + 8",
+        "wideTop8": "Ancha arriba + 8",
+        "filmstrip5x2": "Tira 5×2",
+        "top4Bot6": "4 arriba + 6 abajo",
+        "hero9Grid": "Principal + 9"
+      },
+      "toasts": {
+        "countrySwitched": "Calendario de festivos {year} cambiado a {country}.",
+        "allSelected": "Los 12 meses seleccionados para exportar a PDF A3.",
+        "noneSelected": "Ningún mes seleccionado.",
+        "selectAtLeastOne": "Selecciona al menos 1 mes antes de exportar a PDF A3.",
+        "loadingPhotos": "Cargando {n} fotos antes de exportar…",
+        "filledAllTheme": "Los 12 meses rellenados con el tema \"{theme}\".",
+        "resetAllArt": "Los 12 meses restablecidos al dibujo predeterminado.",
+        "filledMonthTheme": "{month} {year} rellenado con fotos de \"{theme}\".",
+        "resetMonthArt": "{month} {year} restablecido al dibujo predeterminado.",
+        "customArrangeOn": "Organización libre activa: arrastra las fotos para moverlas o arrastra bordes/esquinas para cambiar su tamaño en la cuadrícula de 60×12.",
+        "appliedStyleAll": "Espacio de {gap}mm y esquinas de {radius}mm aplicados a los 12 meses.",
+        "movedToHero": "Foto #{n} pasada a #1 ★ Principal.",
+        "swappedPhotos": "Fotos #{a} y #{b} intercambiadas.",
+        "loadedPhotos": "{n} foto(s) cargada(s) en {month} {year}.",
+        "invalidFiles": "Elige archivos de imagen válidos (JPG, PNG, WebP, SVG).",
+        "enterTitle": "Escribe un título para el evento antes de guardar.",
+        "savedEvent": "\"{title}\" guardado el {date}.",
+        "savedCellStyle": "Estilo de la casilla actualizado para el {date}.",
+        "deletedEvent": "Evento eliminado del calendario.",
+        "downloadedZip": "Proyecto descargado.",
+        "yearSwitched": "Calendario cambiado a {year}. Tus eventos se han trasladado.",
+        "noReligiousHolidays": "Las fechas de las fiestas religiosas turcas de {year} aún no se han publicado; añádelas en Eventos y fechas cuando se anuncien."
+      },
+      "yearLabel": "Año:",
+      "countryNone": "Ninguno",
+      "evm": {
+        "openBtn": "Eventos y fechas",
+        "title": "Eventos y fechas importantes",
+        "subtitle": "{n} evento(s) en {year}",
+        "tabQuick": "Añadir rápido",
+        "tabPaste": "Pegar una lista",
+        "tabList": "Todos los eventos ({n})",
+        "quickHint": "Añade varias fechas a la vez. Pulsa Intro en el campo del nombre para pasar a una fila nueva. Los eventos reciben el aspecto predeterminado de su tipo; puedes ajustar cualquiera después con Estilo.",
+        "addRow": "+ Añadir fila",
+        "saveRows": "Añadir {n} evento(s)",
+        "namePlaceholder": "Nombre, p. ej. Cumpleaños de mamá",
+        "pasteHint": "Pega o escribe un evento por línea, por ejemplo desde las notas del móvil o una hoja de cálculo. Los años de nacimiento se ignoran, así que la misma lista sirve cada año.",
+        "pasteExamples": "12.03 Cumpleaños de mamá\n2027-06-21 Aniversario de boda\n5 de mayo – Abuelo\nAna; 24/12; cumpleaños",
+        "pastePlaceholder": "Pega tu lista aquí…",
+        "defaultTypeLabel": "Tipo para líneas sin palabra clave:",
+        "pasteSave": "Añadir {n} evento(s)",
+        "previewNoDate": "No se encontró fecha",
+        "previewNoName": "Falta el nombre",
+        "previewInvalid": "No es una fecha válida en {year}",
+        "previewDuplicate": "Ya está en el calendario",
+        "searchPlaceholder": "Buscar eventos…",
+        "exportCsv": "Exportar CSV",
+        "deleteAll": "Eliminar todos",
+        "confirmDeleteAll": "¿Eliminar los {n} eventos? No se puede deshacer.",
+        "styleBtn": "Estilo…",
+        "deleteBtn": "Eliminar",
+        "empty": "Aún no hay eventos. Usa Añadir rápido o Pegar una lista para añadir cumpleaños, aniversarios y otras fechas de una vez.",
+        "noMatches": "Ningún evento coincide con la búsqueda.",
+        "added": "{n} evento(s) añadido(s) al calendario.",
+        "nothingToAdd": "Nada que añadir: primero escribe una fecha y un nombre."
+      },
+      "project": {
+        "saveBtn": "Guardar proyecto",
+        "openBtn": "Abrir proyecto",
+        "newBtn": "Nuevo",
+        "saveHint": "Descarga todo tu calendario (fotos, eventos, diseños) como un archivo que podrás abrir más tarde o en otro ordenador.",
+        "openHint": "Abre un archivo de proyecto de calendario guardado anteriormente.",
+        "saved": "Guardado",
+        "saving": "Guardando…",
+        "notSaved": "No guardado: el almacenamiento del navegador no está disponible",
+        "downloaded": "Archivo del proyecto descargado.",
+        "opened": "Proyecto abierto.",
+        "openFailed": "Este archivo no es un proyecto de calendario.",
+        "confirmNew": "¿Empezar un calendario nuevo? Se borrarán de este navegador tus fotos, eventos y diseños actuales. (Usa antes Guardar proyecto si quieres conservarlos.)",
+        "restored": "Bienvenido de nuevo: tu calendario se ha restaurado."
+      }
+    }, uk: {
+      "appTitle": "Студія настінного календаря A3 {year}",
+      "a3Badge": "A3 книжкова · 297×420 мм",
+      "langLabel": "Мова:",
+      "countryLabel": "Свята:",
+      "countryPL": "Польща",
+      "countryTR": "Туреччина",
+      "fitBtn": "Вмістити",
+      "selectAll": "Вибрати все",
+      "selectNone": "Зняти вибір",
+      "pagesSelected": "Вибрано сторінок: {n} з 12",
+      "exportPdf": "Експорт вибраного в PDF A3",
+      "globalThemeLabel": "Загальна тема:",
+      "fillAllMonths": "Заповнити всі 12 місяців",
+      "resetAllArt": "Скинути все до стандартного малюнка",
+      "projectFilesBtn": "Файли проєкту",
+      "downloadZipBtn": "Завантажити проєкт (.ZIP)",
+      "includeInPdf": "Включити в PDF",
+      "excludedBadge": "Виключено",
+      "photosLabel": "Фото:",
+      "uploadPhotos": "+ Завантажити фото",
+      "fillMonth": "Заповнити місяць",
+      "defaultDrawing": "Стандартний малюнок",
+      "layoutLabel": "Макет:",
+      "customArrange": "Вільне розташування",
+      "gapLabel": "Відступ:",
+      "cornersLabel": "Кути:",
+      "cornerSharp": "Гострі",
+      "cornerSoft": "М'які",
+      "cornerRound": "Круглі",
+      "applyStyleAll": "Застосувати стиль до всіх місяців",
+      "heroBadge": "#1 ★ Головне",
+      "makeHero": "★ Головне",
+      "frontBtn": "Вперед ↑",
+      "backBtn": "Назад ↓",
+      "replaceBtn": "Замінити",
+      "framingBtn": "Кадрування",
+      "artBtn": "Малюнок",
+      "movePill": "Перемістити #{n}",
+      "zoomLabel": "Масштаб",
+      "panXLabel": "Зсув X",
+      "panYLabel": "Зсув Y",
+      "resetFraming": "Скинути",
+      "editHint": "Змінити",
+      "modalTitle": "Події дня",
+      "scheduledLabel": "Заплановано на цей день",
+      "builtinHolidayTag": "Офіційне свято",
+      "addEventHeading": "Додати подію",
+      "editEventHeading": "Редагувати подію",
+      "addAnotherHeading": "Додати ще одну подію",
+      "eventPlaceholder": "напр., День народження мами, Сімейна подорож, Річниця...",
+      "categoryLabel": "Категорія позначки",
+      "catBirthday": "День народження",
+      "catHoliday": "Свято",
+      "catSpecial": "Особлива дата",
+      "cancelEdit": "Скасувати редагування",
+      "closeBtn": "Закрити",
+      "saveEvent": "Зберегти зміни",
+      "updateEvent": "Оновити подію",
+      "editBtn": "Змінити",
+      "deleteBtn": "Видалити",
+      "livePreviewHeading": "Попередній перегляд клітинки",
+      "livePreviewSubtext": "Так клітинка і назва виглядатимуть у друці.",
+      "iconPickerLabel": "Значок / емодзі",
+      "emojiNone": "Немає",
+      "titleStyleLabel": "Стиль назви",
+      "titleFontLabel": "Шрифт",
+      "titleSizeLabel": "Розмір тексту",
+      "titleColorLabel": "Колір назви",
+      "sizeSm": "Малий",
+      "sizeMd": "Середній",
+      "sizeLg": "Великий",
+      "styleNames": {
+        "pill": "Класична плашка",
+        "banner": "Стрічка",
+        "overlay": "Чистий текст",
+        "outline": "Контурна позначка",
+        "minimal": "Мінімальна крапка"
+      },
+      "fontNames": {
+        "sans": "Сучасний без засічок",
+        "serif": "Класичний із засічками",
+        "script": "Святковий рукописний",
+        "caps": "Жирні великі літери"
+      },
+      "cellBgSectionTitle": "Фон клітинки",
+      "bgModeNone": "Немає",
+      "bgModePattern": "Візерунок",
+      "bgModeImage": "Власне зображення",
+      "patternColorLabel": "Колір візерунка",
+      "patternScaleLabel": "Масштаб візерунка",
+      "pscaleSm": "Дрібний",
+      "pscaleMd": "Середній",
+      "pscaleLg": "Великий",
+      "uploadCellBgImg": "+ Завантажити зображення з ПК",
+      "removeBtn": "Прибрати",
+      "bgOpacityLabel": "Прозорість фону",
+      "patternNames": {
+        "hearts": "Серця",
+        "birthday": "День народження",
+        "balloons": "Кульки",
+        "sparkles": "Іскри",
+        "floral": "Квіти",
+        "gifts": "Подарунки",
+        "rings": "Обручки",
+        "dots": "Конфеті"
+      },
+      "months": [
+        "Січень",
+        "Лютий",
+        "Березень",
+        "Квітень",
+        "Травень",
+        "Червень",
+        "Липень",
+        "Серпень",
+        "Вересень",
+        "Жовтень",
+        "Листопад",
+        "Грудень"
+      ],
+      "monthsUpper": [
+        "СІЧЕНЬ",
+        "ЛЮТИЙ",
+        "БЕРЕЗЕНЬ",
+        "КВІТЕНЬ",
+        "ТРАВЕНЬ",
+        "ЧЕРВЕНЬ",
+        "ЛИПЕНЬ",
+        "СЕРПЕНЬ",
+        "ВЕРЕСЕНЬ",
+        "ЖОВТЕНЬ",
+        "ЛИСТОПАД",
+        "ГРУДЕНЬ"
+      ],
+      "monthsShort": [
+        "Січ",
+        "Лют",
+        "Бер",
+        "Кві",
+        "Тра",
+        "Чер",
+        "Лип",
+        "Сер",
+        "Вер",
+        "Жов",
+        "Лис",
+        "Гру"
+      ],
+      "monthsGenitive": [
+        "січня",
+        "лютого",
+        "березня",
+        "квітня",
+        "травня",
+        "червня",
+        "липня",
+        "серпня",
+        "вересня",
+        "жовтня",
+        "листопада",
+        "грудня"
+      ],
+      "weekdaysShort": [
+        "ПН",
+        "ВТ",
+        "СР",
+        "ЧТ",
+        "ПТ",
+        "СБ",
+        "НД"
+      ],
+      "weekdaysFull": [
+        "Неділя",
+        "Понеділок",
+        "Вівторок",
+        "Середа",
+        "Четвер",
+        "П'ятниця",
+        "Субота"
+      ],
+      "presetNames": {
+        "fullPanorama": "Панорама",
+        "sideBySide": "Поруч",
+        "heroLeft23": "Головне ліворуч 2/3",
+        "topBottom": "Згори й знизу",
+        "heroLeft2": "Головне ліворуч + 2",
+        "wideTop2": "Широке згори + 2",
+        "threeCols": "3 колонки",
+        "grid2x2": "Сітка 2×2",
+        "heroLeft3": "Головне ліворуч + 3",
+        "wideTop3": "Широке згори + 3",
+        "hero2x2": "Головне + 2×2",
+        "top2Bot3": "2 згори + 3 знизу",
+        "top3Bot2": "3 згори + 2 знизу",
+        "grid3x2": "Сітка 3×2",
+        "hero5Mosaic": "Головне + мозаїка з 5",
+        "top2Bot4": "2 згори + 4 знизу",
+        "hero6Grid": "Головне + 6",
+        "top3Bot4": "3 згори + 4 знизу",
+        "center6": "Центр + 6",
+        "grid4x2": "Сітка 4×2",
+        "twoHero6Bot": "2 головні + 6 знизу",
+        "grid3x3": "Сітка 3×3",
+        "hero8Grid": "Головне + 8",
+        "wideTop8": "Широке згори + 8",
+        "filmstrip5x2": "Плівка 5×2",
+        "top4Bot6": "4 згори + 6 знизу",
+        "hero9Grid": "Головне + 9"
+      },
+      "toasts": {
+        "countrySwitched": "Календар свят на {year} рік змінено: {country}.",
+        "allSelected": "Усі 12 місяців вибрано для експорту в PDF A3.",
+        "noneSelected": "Вибір усіх місяців знято.",
+        "selectAtLeastOne": "Виберіть хоча б 1 місяць перед експортом у PDF A3.",
+        "loadingPhotos": "Завантаження фото перед експортом ({n})…",
+        "filledAllTheme": "Усі 12 місяців заповнено темою «{theme}».",
+        "resetAllArt": "Усі 12 місяців скинуто до стандартного малюнка.",
+        "filledMonthTheme": "{month} {year} заповнено фото з теми «{theme}».",
+        "resetMonthArt": "{month} {year} скинуто до стандартного малюнка.",
+        "customArrangeOn": "Вільне розташування увімкнено: перетягуйте фото, щоб перемістити, або краї/кути, щоб змінити розмір на сітці 60×12.",
+        "appliedStyleAll": "Відступ {gap} мм і кути {radius} мм застосовано до всіх 12 місяців.",
+        "movedToHero": "Фото #{n} зроблено головним (#1 ★).",
+        "swappedPhotos": "Фото #{a} і #{b} поміняно місцями.",
+        "loadedPhotos": "Завантажено фото: {n} ({month} {year}).",
+        "invalidFiles": "Виберіть файли зображень (JPG, PNG, WebP, SVG).",
+        "enterTitle": "Введіть назву події перед збереженням.",
+        "savedEvent": "«{title}» збережено: {date}.",
+        "savedCellStyle": "Стиль клітинки оновлено: {date}.",
+        "deletedEvent": "Подію видалено з календаря.",
+        "downloadedZip": "Проєкт завантажено.",
+        "yearSwitched": "Календар переведено на {year} рік. Ваші події перенесено.",
+        "noReligiousHolidays": "Дати турецьких релігійних свят на {year} рік ще не оприлюднено — додайте їх у «Події та дати», коли їх оголосять."
+      },
+      "yearLabel": "Рік:",
+      "countryNone": "Без свят",
+      "evm": {
+        "openBtn": "Події та дати",
+        "title": "Події та важливі дати",
+        "subtitle": "Подій у {year} році: {n}",
+        "tabQuick": "Швидке додавання",
+        "tabPaste": "Вставити список",
+        "tabList": "Усі події ({n})",
+        "quickHint": "Додавайте кілька дат одразу. Натисніть Enter у полі назви, щоб перейти до нового рядка. Події отримують стандартний вигляд свого типу; будь-яку з них можна згодом змінити кнопкою «Стиль».",
+        "addRow": "+ Додати рядок",
+        "saveRows": "Додати подій: {n}",
+        "namePlaceholder": "Назва, напр. День народження мами",
+        "pasteHint": "Вставте або введіть одну подію в рядку, напр. з нотаток у телефоні чи таблиці. Роки народження ігноруються, тож той самий список підходить щороку.",
+        "pasteExamples": "12.03 День народження мами\n2027-06-21 Річниця весілля\n5 травня – Дідусь\nАнна; 24/12; день народження",
+        "pastePlaceholder": "Вставте свій список сюди…",
+        "defaultTypeLabel": "Тип для рядків без ключового слова:",
+        "pasteSave": "Додати подій: {n}",
+        "previewNoDate": "Дату не знайдено",
+        "previewNoName": "Немає назви",
+        "previewInvalid": "Недійсна дата в {year} році",
+        "previewDuplicate": "Уже є в календарі",
+        "searchPlaceholder": "Пошук подій…",
+        "exportCsv": "Експорт CSV",
+        "deleteAll": "Видалити всі",
+        "confirmDeleteAll": "Видалити всі події ({n})? Цю дію не можна скасувати.",
+        "styleBtn": "Стиль…",
+        "deleteBtn": "Видалити",
+        "empty": "Подій ще немає. Скористайтеся «Швидким додаванням» або «Вставити список», щоб одразу додати дні народження, річниці та інші дати.",
+        "noMatches": "Немає подій, що відповідають пошуку.",
+        "added": "Додано подій до календаря: {n}.",
+        "nothingToAdd": "Немає що додавати — спершу введіть дату й назву."
+      },
+      "project": {
+        "saveBtn": "Зберегти проєкт",
+        "openBtn": "Відкрити проєкт",
+        "newBtn": "Новий",
+        "saveHint": "Завантажте весь календар (фото, події, макети) одним файлом, який можна відкрити пізніше або на іншому комп'ютері.",
+        "openHint": "Відкрийте раніше збережений файл проєкту календаря.",
+        "saved": "Збережено",
+        "saving": "Збереження…",
+        "notSaved": "Не збережено — сховище браузера недоступне",
+        "downloaded": "Файл проєкту завантажено.",
+        "opened": "Проєкт відкрито.",
+        "openFailed": "Цей файл не є проєктом календаря.",
+        "confirmNew": "Почати новий календар? Поточні фото, події та макети буде видалено з цього браузера. (Спершу скористайтеся «Зберегти проєкт», якщо хочете їх зберегти.)",
+        "restored": "З поверненням — ваш календар відновлено."
+      }
+    } };
+    const I18N_NEW_KEYS = {
+      "en": {
+        "countryES": "Spain",
+        "countryUA": "Ukraine",
+        "countryUS": "USA",
+        "weekStartLabel": "Week starts:",
+        "weekMon": "Mon",
+        "weekSun": "Sun",
+        "evm": {
+          "orderDM": "Day comes before month (12.03 = 12 March).",
+          "orderMD": "Month comes before day (3/12 = March 12)."
+        }
+      },
+      "pl": {
+        "countryES": "Hiszpania",
+        "countryUA": "Ukraina",
+        "countryUS": "USA",
+        "weekStartLabel": "Tydzień od:",
+        "weekMon": "Pon",
+        "weekSun": "Nd",
+        "monthsGenitive": [
+          "stycznia",
+          "lutego",
+          "marca",
+          "kwietnia",
+          "maja",
+          "czerwca",
+          "lipca",
+          "sierpnia",
+          "września",
+          "października",
+          "listopada",
+          "grudnia"
+        ],
+        "evm": {
+          "orderDM": "Najpierw dzień, potem miesiąc (12.03 = 12 marca).",
+          "orderMD": "Najpierw miesiąc, potem dzień (3/12 = 12 marca)."
+        }
+      },
+      "tr": {
+        "countryES": "İspanya",
+        "countryUA": "Ukrayna",
+        "countryUS": "ABD",
+        "weekStartLabel": "Hafta başı:",
+        "weekMon": "Pzt",
+        "weekSun": "Paz",
+        "evm": {
+          "orderDM": "Önce gün, sonra ay yazılır (12.03 = 12 Mart).",
+          "orderMD": "Önce ay, sonra gün yazılır (3/12 = 12 Mart)."
+        }
+      },
+      "es": {
+        "countryES": "España",
+        "countryUA": "Ucrania",
+        "countryUS": "EE. UU.",
+        "weekStartLabel": "La semana empieza:",
+        "weekMon": "Lun",
+        "weekSun": "Dom",
+        "evm": {
+          "orderDM": "El día va antes del mes (12.03 = 12 de marzo).",
+          "orderMD": "El mes va antes del día (3/12 = 12 de marzo)."
+        }
+      },
+      "uk": {
+        "countryES": "Іспанія",
+        "countryUA": "Україна",
+        "countryUS": "США",
+        "weekStartLabel": "Тиждень з:",
+        "weekMon": "Пн",
+        "weekSun": "Нд",
+        "evm": {
+          "orderDM": "Спершу день, потім місяць (12.03 = 12 березня).",
+          "orderMD": "Спершу місяць, потім день (3/12 = 12 березня)."
+        }
+      }
+    };
+
     (function mergeExtraTranslations() {
       const merge = (target, src) => {
         Object.keys(src).forEach((k) => {
@@ -5974,7 +7020,10 @@
           }
         });
       };
+      Object.keys(I18N_NEW_LANGS).forEach((lang) => (I18N[lang] = I18N[lang] || {}));
+      Object.keys(I18N_NEW_LANGS).forEach((lang) => merge(I18N[lang], I18N_NEW_LANGS[lang]));
       Object.keys(I18N_EXTRA).forEach((lang) => merge(I18N[lang], I18N_EXTRA[lang]));
+      Object.keys(I18N_NEW_KEYS).forEach((lang) => merge(I18N[lang], I18N_NEW_KEYS[lang]));
     })();
 
     /* ==========================================================================
@@ -6035,6 +7084,11 @@
       return currentLang === "en" ? `${monthShort} ${d}` : `${d} ${monthShort}`;
     }
 
+    // In the USA, 3/12 means March 12; everywhere else it means 3 December.
+    function monthFirstDates() {
+      return currentCountry === "US";
+    }
+
     /* ==========================================================================
        17. FREE-TEXT / CSV EVENT LIST PARSER
        Accepts lines like "12.03 Mom's birthday", "2027-06-21 Anniversary",
@@ -6046,36 +7100,37 @@
         .normalize("NFD")
         .replace(/[̀-ͯ]/g, "")
         .replace(/ı/g, "i")
-        .replace(/ł/g, "l");
+        .replace(/ł/g, "l")
+        .replace(/і/g, "i"); // Ukrainian і -> Latin i so stems above match
 
     // month-name stems (folded) -> month index. Covers EN, PL (incl. genitive) and TR.
     const MONTH_NAME_STEMS = [
-      ["january", "jan", "styczen", "stycznia", "sty", "ocak", "oca"],
-      ["february", "feb", "luty", "lutego", "lut", "subat", "sub"],
-      ["march", "mar", "marzec", "marca", "mart"],
-      ["april", "apr", "kwiecien", "kwietnia", "kwi", "nisan", "nis"],
-      ["may", "maj", "maja", "mayis"],
-      ["june", "jun", "czerwiec", "czerwca", "cze", "haziran", "haz"],
-      ["july", "jul", "lipiec", "lipca", "lip", "temmuz", "tem"],
-      ["august", "aug", "sierpien", "sierpnia", "agustos", "agu"],
-      ["september", "sep", "sept", "wrzesien", "wrzesnia", "wrz", "eylul", "eyl"],
-      ["october", "oct", "pazdziernik", "pazdziernika", "paz", "ekim", "eki"],
-      ["november", "nov", "listopad", "listopada", "kasim", "kas"],
-      ["december", "dec", "grudzien", "grudnia", "gru", "aralik"]
+      ["january", "jan", "styczen", "stycznia", "sty", "ocak", "oca", "enero", "ene", "сiчень", "сiчня", "сiч"],
+      ["february", "feb", "luty", "lutego", "lut", "subat", "sub", "febrero", "лютии", "лютого", "лют"],
+      ["march", "mar", "marzec", "marca", "mart", "marzo", "березень", "березня", "бер"],
+      ["april", "apr", "kwiecien", "kwietnia", "kwi", "nisan", "nis", "abril", "abr", "квiтень", "квiтня", "квi"],
+      ["may", "maj", "maja", "mayis", "mayo", "травень", "травня", "тра"],
+      ["june", "jun", "czerwiec", "czerwca", "cze", "haziran", "haz", "junio", "червень", "червня", "чер"],
+      ["july", "jul", "lipiec", "lipca", "lip", "temmuz", "tem", "julio", "липень", "липня", "лип"],
+      ["august", "aug", "sierpien", "sierpnia", "agustos", "agu", "agosto", "ago", "серпень", "серпня", "сер"],
+      ["september", "sep", "sept", "wrzesien", "wrzesnia", "wrz", "eylul", "eyl", "septiembre", "setiembre", "вересень", "вересня", "вер"],
+      ["october", "oct", "pazdziernik", "pazdziernika", "paz", "ekim", "eki", "octubre", "жовтень", "жовтня", "жов"],
+      ["november", "nov", "listopad", "listopada", "kasim", "kas", "noviembre", "листопад", "листопада", "лис"],
+      ["december", "dec", "grudzien", "grudnia", "gru", "aralik", "diciembre", "dic", "грудень", "грудня", "гру"]
     ];
     const MONTH_WORD_TO_INDEX = new Map();
-    MONTH_NAME_STEMS.forEach((words, idx) => words.forEach((w) => MONTH_WORD_TO_INDEX.set(w, idx)));
+    MONTH_NAME_STEMS.forEach((words, idx) => words.forEach((w) => MONTH_WORD_TO_INDEX.set(fold(w), idx)));
 
     const TYPE_KEYWORDS = {
-      birthday: ["birthday", "bday", "b-day", "urodziny", "urodzin", "urodzinki", "dogum gunu", "dogumgunu"],
-      special: ["anniversary", "wedding", "rocznica", "rocznicy", "slub", "slubu", "imieniny", "yildonumu", "evlilik", "special", "wazne"],
-      holiday: ["holiday", "vacation", "trip", "swieto", "wakacje", "urlop", "wyjazd", "bayram", "tatil", "gezi"]
+      birthday: ["birthday", "bday", "b-day", "urodziny", "urodzin", "urodzinki", "dogum gunu", "dogumgunu", "cumpleanos", "cumple", "день народження", "народження", "днюха"],
+      special: ["anniversary", "wedding", "rocznica", "rocznicy", "slub", "slubu", "imieniny", "yildonumu", "evlilik", "special", "wazne", "aniversario", "boda", "santo", "рiчниця", "весiлля", "iменини"],
+      holiday: ["holiday", "vacation", "trip", "swieto", "wakacje", "urlop", "wyjazd", "bayram", "tatil", "gezi", "vacaciones", "viaje", "fiesta", "свято", "вiдпустка", "подорож"]
     };
 
     function detectType(text) {
       const folded = ` ${fold(text)} `;
       for (const type of EVENT_TYPES) {
-        if (TYPE_KEYWORDS[type].some((kw) => new RegExp(`(^|[^a-z])${kw.replace("-", "\\-")}([^a-z]|$)`).test(folded))) {
+        if (TYPE_KEYWORDS[type].some((kw) => new RegExp(`(^|[^\\p{L}])${fold(kw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "u").test(folded))) {
           return type;
         }
       }
@@ -6086,7 +7141,7 @@
       const f = fold(field).trim();
       if (!f) return null;
       for (const type of EVENT_TYPES) {
-        if (f === type || TYPE_KEYWORDS[type].includes(f) || f === fold(eventTypeLabel(type))) return type;
+        if (f === type || TYPE_KEYWORDS[type].some((kw) => fold(kw) === f) || f === fold(eventTypeLabel(type))) return type;
       }
       return null;
     }
@@ -6098,16 +7153,15 @@
         const start = m.index + m[0].indexOf(m[1]);
         return { month: Number(m[2]) - 1, day: Number(m[3]), start, end: m.index + m[0].length };
       }
-      m = /(?:^|[^\d])(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2}|\d{4}))?(?![\d])/.exec(text);
+      m = /(?:^|[^\d])(\d{1,2})([./-])(\d{1,2})(?:[./-](\d{2}|\d{4}))?(?![\d])/.exec(text);
       if (m) {
-        let a = Number(m[1]);
-        let b = Number(m[2]);
-        let day = a;
-        let month = b;
-        if (a <= 12 && b > 12) {
-          day = b;
-          month = a;
-        }
+        const a = Number(m[1]);
+        const b = Number(m[3]);
+        // Unambiguous when one number is > 12. Dotted dates (12.03) are always
+        // day-first; slash dates follow the country's order (3/12 in the USA).
+        const monthFirst = a > 12 ? false : b > 12 ? true : m[2] !== "." && monthFirstDates();
+        const day = monthFirst ? b : a;
+        const month = monthFirst ? a : b;
         const start = m.index + m[0].indexOf(m[1]);
         return { month: month - 1, day, start, end: m.index + m[0].length };
       }
@@ -6117,10 +7171,10 @@
       while ((w = wordRe.exec(text))) {
         const idx = MONTH_WORD_TO_INDEX.get(fold(w[0]).replace(/\.$/, ""));
         if (idx === undefined) continue;
-        const before = /(\d{1,2})\s*\.?\s*$/.exec(text.slice(0, w.index));
+        const before = /(\d{1,2})\s*\.?\s*(?:de\s+)?$/i.exec(text.slice(0, w.index));
         if (before) {
           const end = w.index + w[0].length;
-          const yearAfter = /^\s*,?\s*\d{4}(?!\d)/.exec(text.slice(end));
+          const yearAfter = /^\s*,?\s*(?:de\s+)?\d{4}(?!\d)/i.exec(text.slice(end));
           return {
             month: idx,
             day: Number(before[1]),
@@ -6266,7 +7320,7 @@
       document.querySelectorAll(".evm-tab").forEach((b) => (b.textContent = tabs[b.dataset.evmTab]));
       evmEl("evmQuickHint").textContent = t("evm.quickHint");
       evmEl("evmAddRow").textContent = t("evm.addRow");
-      evmEl("evmPasteHint").textContent = t("evm.pasteHint");
+      evmEl("evmPasteHint").textContent = `${t("evm.pasteHint")} ${t(monthFirstDates() ? "evm.orderMD" : "evm.orderDM")}`;
       evmEl("evmPasteExamples").textContent = t("evm.pasteExamples");
       evmEl("evmPasteInput").placeholder = t("evm.pastePlaceholder");
       evmEl("evmPasteDefaultLabel").textContent = t("evm.defaultTypeLabel");
@@ -6650,6 +7704,7 @@
         year: currentYear,
         lang: currentLang,
         country: currentCountry,
+        weekStartsSunday,
         globalThemeId,
         zoom: previewZoomMode,
         events: customEventsByDate,
@@ -6681,7 +7736,8 @@
 
       if (SUPPORTED_YEARS.includes(s.year)) currentYear = s.year;
       if (I18N[s.lang]) currentLang = s.lang;
-      if (["PL", "TR", "NONE"].includes(s.country)) currentCountry = s.country;
+      if (COUNTRIES.some((c) => c.id === s.country)) currentCountry = s.country;
+      if (typeof s.weekStartsSunday === "boolean") weekStartsSunday = s.weekStartsSunday;
       if (s.globalThemeId) globalThemeId = s.globalThemeId;
       if (s.zoom) previewZoomMode = s.zoom;
       customEventsByDate = s.events || {};
@@ -6777,6 +7833,23 @@
         .then(() => window.location.reload());
     }
 
+    // First visit only: match the interface language and holidays to the browser.
+    function applyBrowserLocaleDefaults() {
+      const locales = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map((l) =>
+        String(l).toLowerCase()
+      );
+      const primary = locales[0] || "en";
+      const lang = primary.split("-")[0];
+      const region = (primary.split("-")[1] || "").toUpperCase();
+      const langMap = { en: "en", pl: "pl", tr: "tr", es: "es", uk: "uk", ru: "uk" };
+      const countryByLang = { pl: "PL", tr: "TR", es: "ES", uk: "UA" };
+      const newLang = langMap[lang] && lang !== "ru" ? langMap[lang] : currentLang;
+      let country = countryByLang[lang] || null;
+      if (["PL", "TR", "ES", "UA", "US"].includes(region)) country = region === "UA" ? "UA" : region;
+      if (newLang !== currentLang) setLanguage(newLang);
+      if (country && country !== currentCountry) setHolidayCountry(country, true);
+    }
+
     function initPersistence() {
       // Any interaction may change the project; saving is debounced and cheap.
       ["click", "input", "change", "drop", "pointerup", "keyup"].forEach((type) =>
@@ -6795,6 +7868,7 @@
             applyProjectState(saved.state, saved.blobs);
             showToast(t("project.restored"));
           }
+          if (!saved) applyBrowserLocaleDefaults();
           persistenceReady = true;
           saveState = saved ? "saved" : "idle";
           updateSaveStatus();
